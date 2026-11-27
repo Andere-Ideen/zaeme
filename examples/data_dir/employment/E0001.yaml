@@ -1,0 +1,26 @@
+id: E0001
+ahv_number: 756.1234.5678.97
+bvg: null
+contributions_requested: null
+created: '2026-11-26T23:09:01'
+created_by: beat
+end: null
+expected_units: null
+form11:
+  canteen: false
+  transport_free: false
+function: Dirigent
+hours_per_week: '3'
+iban: CH45 0900 0000 3045 6789 0
+informed_on: '2026-01-05'
+notes: ''
+pay:
+  holiday_pct: null
+  rate: '400.00'
+  type: monthly
+person: P0001
+project: null
+reference_age_from: null
+start: '2026-01-01'
+waives_allowance: false
+withholding: false

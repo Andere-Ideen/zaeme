@@ -1,0 +1,79 @@
+number: L2026-0001
+booked: '2026-11-26T23:09:01'
+booked_by: beat
+catch_up_employer: false
+corrects: null
+created_by: beat
+date: '2026-01-25'
+employment: E0001
+lines:
+  - amount: '400.00'
+    field: '1'
+    rate: '400.00'
+    text: Dirigent, 01.2026
+    type: wage
+    units: '1'
+period:
+  from: '2026-01-01'
+  to: '2026-01-31'
+person: P0001
+rates: 2026
+rates_used:
+  admin: '3'
+  ahv_employee: '5.3'
+  ahv_employer: '5.3'
+  alv_ceiling: '148200'
+  alv_employee: '1.1'
+  alv_employer: '1.1'
+  bgsa_person: '22680'
+  bgsa_tax: '5'
+  bgsa_total: '60480'
+  bu: '0.1'
+  bvg_threshold: '22680'
+  fak: '1.2'
+  fak_threshold: '7560'
+  nbu: '1.2'
+  pensioner_allowance: '16800'
+  small_wage_limit: '2500'
+  sport_uvg_limit: '10080'
+  uvg_max: '148200'
+replaces: null
+result:
+  ahv_wage: '400.00'
+  allowance: '0.00'
+  alv_wage: '400.00'
+  back: false
+  base: '400.00'
+  catch_up: '0.00'
+  crossed: false
+  employee:
+    ahv: '21.20'
+    alv: '4.40'
+    bvg: '0.00'
+    nbu: '0.00'
+    withholding: '0.00'
+  employee_total: '25.60'
+  employer:
+    admin: '1.25'
+    ahv: '21.20'
+    alv: '4.40'
+    bu: '0.40'
+    bvg: '0.00'
+    fak: '4.80'
+    nbu: '0.00'
+  employer_total: '32.05'
+  expenses: '0.00'
+  gross: '400.00'
+  net: '374.40'
+  payout: '374.40'
+  pensioner: false
+  rates_missing: []
+  small_wage: false
+  uvg_wage: '400.00'
+  young: false
+txn: 2026-0018
+warnings:
+  - culture_no_exemption
+year_to_date:
+  ahv_wage: '400.00'
+  gross: '400.00'

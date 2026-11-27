@@ -1,0 +1,11 @@
+key: fest
+name: Festkomitee
+created: '2026-11-26'
+description: Wir organisieren das Sommerfest.
+leaders:
+  - M0003
+members:
+  - M0002
+  - M0004
+  - M0005
+  - M0003

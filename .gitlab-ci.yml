@@ -1,0 +1,97 @@
+# GitLab CI for Zäme: the same checks as on a developer's machine (CONTRIBUTING.md).
+#
+#   check   scripts/check.sh on every merge request and every push to the default branch and main
+#   smoke   scripts/smoke.sh (Docker end to end): by hand from any pipeline, or on a schedule
+#           (CI/CD > Pipeline schedules); needs a runner that allows privileged containers (docker:dind)
+#   pages   the website (site/build.py, site/README.md) on GitLab Pages, on every push to the
+#           default branch; independent of check, so a change of the website is online in a minute
+#           or two
+#
+# Images are pinned by exact version and digest, the same Python as docker/backend.Dockerfile and the
+# same Node as docker/frontend.Dockerfile (Node comes as the official tarball, checked by SHA-256,
+# since there is no official image with both). Update them together with the Dockerfiles
+# (docs/HOSTING.md, "Updating the pins"). Python packages install with docker/constraints.txt, so
+# the pin check in scripts/check.sh sees the versions the images get.
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    # a branch with an open merge request is checked by the merge request pipeline, not twice
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_OPEN_MERGE_REQUESTS && $CI_COMMIT_BRANCH != "main"
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "push" && ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_BRANCH == "main")
+    - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web"
+
+stages: [check, smoke, deploy]
+
+check:
+  stage: check
+  image: python:3.13.18-slim-trixie@sha256:7249d5587b78209a006dc4a3b5340678f84ea729239193aa559962cd8c1fce50
+  interruptible: true
+  timeout: 45 minutes
+  variables:
+    NODE_VERSION: "24.22.3"
+    NODE_SHA256: "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2"   # node-v24.22.3-linux-x64.tar.gz
+    PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+    npm_config_cache: "$CI_PROJECT_DIR/.cache/npm"
+    NODE_TGZ: ".cache/node/node-v${NODE_VERSION}-linux-x64.tar.gz"
+    PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  cache:
+    key:
+      files: [docker/constraints.txt, frontend/package-lock.json]
+    paths: [.cache/pip, .cache/npm, .cache/node]
+  before_script:
+    # poppler-utils: pdftotext, for the steps of scripts/check.sh that read the PDFs in docs/
+    - apt-get update && apt-get install -y --no-install-recommends git poppler-utils && rm -rf /var/lib/apt/lists/*
+    - mkdir -p .cache/node
+    - >-
+      [ -f "$NODE_TGZ" ] || python -c "import sys, urllib.request; urllib.request.urlretrieve(sys.argv[1], sys.argv[2])"
+      "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-x64.tar.gz" "$NODE_TGZ"
+    - echo "$NODE_SHA256  $NODE_TGZ" | sha256sum -c -
+    - tar -xzf "$NODE_TGZ" -C /usr/local --strip-components=1 --no-same-owner
+    - node --version && npm --version
+    - python -m venv .venv
+    - .venv/bin/pip install -c docker/constraints.txt -e 'backend[dev,docs]' -e worker
+  script:
+    - scripts/check.sh
+
+smoke:
+  stage: smoke
+  image: docker:29.10.0-cli@sha256:34507eb5069d8be82c95dd3b6987d4250fd5fee49b82e2509b7d7a7030740d6d
+  services:
+    - name: docker:29.10.0-dind@sha256:4bbc7223f81db790097c6dea42fb93e05b8fead4f0431fbe6ccaba6e8473201c
+      alias: docker
+  needs: []
+  timeout: 30 minutes
+  variables:
+    DOCKER_HOST: "tcp://docker:2376"
+    DOCKER_TLS_CERTDIR: "/certs"
+    DOCKER_TLS_VERIFY: "1"
+    DOCKER_CERT_PATH: "/certs/client"
+    # the stack runs inside the dind service: its published port is on the host "docker"
+    ZAEME_SMOKE_HOST: "docker"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web"
+    - when: manual
+      allow_failure: true
+  before_script:
+    - apk add --no-cache curl
+    - docker version && docker compose version
+  script:
+    - scripts/smoke.sh
+
+pages:
+  stage: deploy
+  image: python:3.13.18-slim-trixie@sha256:7249d5587b78209a006dc4a3b5340678f84ea729239193aa559962cd8c1fce50
+  needs: []
+  interruptible: true
+  timeout: 10 minutes
+  variables:
+    PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && ($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web")
+  script:
+    - pip install -r site/requirements.txt
+    - python site/build.py public
+  artifacts:
+    paths: [public]

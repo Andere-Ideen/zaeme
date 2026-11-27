@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zaeme"
+version = "0.2.0-beta"
+description = "Zäme – association (Verein) management for Swiss associations: JSON API with beancount bookkeeping and git storage"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "AGPL-3.0-or-later"
+dependencies = [
+  "beancount>=3.0",
+  "fastapi>=0.110",
+  "uvicorn>=0.30",   # address ranges in forwarded_allow_ips
+  "python-multipart>=0.0.9",
+  "itsdangerous>=2.1",
+  "qrbill>=1.1",
+  "python-stdnum>=1.19",
+  "defusedxml>=0.7",
+  "pydantic-settings>=2.3",
+  "pyyaml>=6.0",       # only for the instance configuration file (pydantic-settings' YAML source)
+  # the data files (members, settings …) as YAML whose hand-written comments survive a save
+  # (round trip, YAML 1.2); PyYAML drops comments. Pinned exactly: core/datafile.py relies on its
+  # resolver and comment internals.
+  "ruamel.yaml==0.19.1",
+  "reportlab>=4.0",
+  "svglib>=1.5",
+  "cryptography>=44",   # AES-GCM + HKDF for the DAV password at rest (core/secretbox.py); not in the standard library
+  # JWS/JWT for OpenID Connect ID and logout tokens (modules/oidc/core.py): signature checks with RSA,
+  # RSA-PSS and EC keys from a JWKS are what leaks when written by hand; uses cryptography above
+  "PyJWT>=2.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-xdist>=3.6", "httpx>=0.27"]
+docs = ["markdown>=3.5"]
+
+[project.scripts]
+zaeme = "zaeme.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+zaeme = ["locale/*.json", "fonts/*.ttf", "fonts/*.txt", "fonts/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

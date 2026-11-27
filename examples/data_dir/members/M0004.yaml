@@ -1,0 +1,24 @@
+id: M0004
+first_name: Dario
+last_name: Beispiel
+status: active
+address_book:
+  fields:
+    - email
+    - phone
+  visibility: groups
+category: aktiv
+city: Bern
+country: CH
+created: '2026-11-26T23:09:00'
+custom:
+  instrument: Schlagzeug
+  uniform: '14'
+email: dario@example.ch
+function: ''
+house_no: '13'
+iban: CH9300762011623852957
+joined: '2023-01-01'
+postcode: '3000'
+street: Bahnhofstrasse
+updated: '2026-11-26T23:09:01'

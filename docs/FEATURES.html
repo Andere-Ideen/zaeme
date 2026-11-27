@@ -1,0 +1,2046 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zäme – Feature Guide</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<main class="doc">
+<header class="doc-hero">
+<img class="doc-brand" src="assets/wordmark.svg" alt="Zäme">
+<h1 id="zame-feature-guide">Zäme – Feature Guide</h1>
+<p>Modern, open-source association management built for Swiss <em>Vereine</em>: members, self-service, double-entry bookkeeping, Swiss QR-bills, general assemblies, expense claims, donations, and annual accounts — all stored as plain text files in one private git repository.</p>
+<p class="badges"><strong>AGPL-3.0</strong> <code>DE · FR · IT · EN</code> <code>Beancount + git</code> <code>19 optional modules</code> <code>Docker ready</code></p>
+<p class="lang"><strong>English</strong> · <a href="FEATURES.de.html">Deutsch</a> · <a href="FEATURES.fr.html">Français</a> · <a href="COMPARISON.html">Software comparison</a></p>
+</header>
+<div class="toc">
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#signing-in">Signing in</a><ul>
+<li><a href="#login-with-openid-connect">Login with OpenID Connect</a></li>
+<li><a href="#the-dashboard">The dashboard</a></li>
+</ul>
+</li>
+<li><a href="#member-self-service">Member self-service</a><ul>
+<li><a href="#resignation-according-to-art-70-zgb">Resignation according to Art. 70 ZGB</a></li>
+<li><a href="#what-a-member-cannot-see">What a member cannot see</a></li>
+</ul>
+</li>
+<li><a href="#roles-and-permissions">Roles and permissions</a></li>
+<li><a href="#managing-members">Managing members</a><ul>
+<li><a href="#custom-member-fields">Custom member fields</a></li>
+<li><a href="#households">Households</a></li>
+<li><a href="#inventory">Inventory</a></li>
+</ul>
+</li>
+<li><a href="#bookkeeping">Bookkeeping</a><ul>
+<li><a href="#recording-an-entry">Recording an entry</a></li>
+<li><a href="#vouchers-reversals-and-the-account-ledger">Vouchers, reversals and the account ledger</a></li>
+<li><a href="#chart-of-accounts">Chart of accounts</a></li>
+<li><a href="#projects-cost-centres">Projects (cost centres)</a></li>
+</ul>
+</li>
+<li><a href="#invoices-and-qr-bill">Invoices and QR-bill</a><ul>
+<li><a href="#annual-membership-fees-in-one-click">Annual membership fees in one click</a></li>
+<li><a href="#qr-payment-slip">QR payment slip</a></li>
+<li><a href="#pdf-letters-and-batch-printing">PDF letters and batch printing</a></li>
+<li><a href="#reminders">Reminders</a></li>
+<li><a href="#bank-file-import">Bank file import</a></li>
+<li><a href="#sending-by-e-mail">Sending by e-mail</a></li>
+<li><a href="#circulars-to-a-selection-of-members">Circulars to a selection of members</a></li>
+</ul>
+</li>
+<li><a href="#online-membership-application">Online membership application</a></li>
+<li><a href="#groups-and-meetings">Groups and meetings</a></li>
+<li><a href="#events">Events</a></li>
+<li><a href="#address-books">Address books</a></li>
+<li><a href="#general-assembly">General assembly</a></li>
+<li><a href="#expense-claims">Expense claims</a><ul>
+<li><a href="#billing-work-external-people">Billing work, external people</a></li>
+</ul>
+</li>
+<li><a href="#donations">Donations</a><ul>
+<li><a href="#supporters">Supporters</a></li>
+</ul>
+</li>
+<li><a href="#twint">TWINT</a></li>
+<li><a href="#employment-and-pay">Employment and pay</a></li>
+<li><a href="#documents">Documents</a></li>
+<li><a href="#api-tokens">API tokens</a></li>
+<li><a href="#annual-accounts-and-year-end-closing">Annual accounts and year-end closing</a><ul>
+<li><a href="#budget">Budget</a></li>
+</ul>
+</li>
+<li><a href="#modules">Modules</a><ul>
+<li><a href="#extensions">Extensions</a></li>
+</ul>
+</li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#data-backup-and-sharing">Data, backup and sharing</a><ul>
+<li><a href="#what-runs-in-the-background">What runs in the background</a></li>
+<li><a href="#command-line-for-whoever-runs-the-server">Command line (for whoever runs the server)</a></li>
+</ul>
+</li>
+<li><a href="#running-zame">Running Zäme</a></li>
+<li><a href="#legal-background-in-brief">Legal background in brief</a></li>
+<li><a href="#editing-this-document">Editing this document</a></li>
+</ul>
+</div>
+<h2 id="overview">Overview</h2>
+<p>Zäme ("together" in Swiss German) takes the paperwork out of running a Swiss association — simple forms for volunteer boards and treasurers on the surface, open standards and Swiss law underneath.</p>
+<ul class="highlights">
+<li><strong>Built for volunteers, trusted by auditors</strong> Day-to-day income and expense forms backed by real double-entry <a href="https://beancount.github.io/">beancount</a> bookkeeping, numbered vouchers, attached receipts, and reversals instead of silent edits.</li>
+<li><strong>Swiss law built in</strong> Statutory resignation dates (Art. 70 ZGB), 5-year former-member retention (Art. 61a ZGB), general assembly notice &amp; majority rules (Art. 64–68 ZGB), self-service data export (Art. 25 DSG), and tamper-evident git history (GeBüV).</li>
+<li><strong>The chained-Z mark (<em>Kette</em>)</strong> The logo is a <strong>Z drawn as a chain</strong> of four linked points: every change in Zäme is one git commit chained to the last, and nothing is ever taken out of the chain.</li>
+<li><strong>Modular &amp; lock-in free</strong> Members and bookkeeping are always on; nineteen optional modules (and extensions of your own) switch on when needed (see <a href="#modules">Modules</a>). Self-host with Docker and back up with a single click.</li>
+</ul>
+<p>At a glance, Zäme covers the full administration of a Swiss association:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Members</strong></td>
+<td>Member register with categories, status, joining and leaving dates, custom fields, CSV export, deletion after the retention period</td>
+</tr>
+<tr>
+<td><strong>Self-service</strong></td>
+<td>Every member can get a login, keeps their own address up to date, sees their invoices, exports their data, and can declare their resignation online</td>
+</tr>
+<tr>
+<td><strong>Permissions</strong></td>
+<td>Roles for board, treasurer, auditor and administrator. A plain member login sees and edits <strong>only its own data</strong>. Optional two-factor login</td>
+</tr>
+<tr>
+<td><strong>Login with OpenID Connect</strong></td>
+<td>Optional sign-in with the account of a login service (Keycloak, Authentik, Nextcloud, Microsoft, Google or the hosting service), linked to the Zäme login; roles and two-factor login stay in Zäme</td>
+</tr>
+<tr>
+<td><strong>Bookkeeping</strong></td>
+<td>Simple income/expense entry with real double-entry bookkeeping underneath (<a href="https://beancount.github.io/">beancount</a>), receipts attached to vouchers, reversals instead of deletions</td>
+</tr>
+<tr>
+<td><strong>Invoices</strong></td>
+<td>Annual membership fees in one click, Swiss <strong>QR-bill</strong> payment slips, PDF letters, payment tracking, reminders with fees</td>
+</tr>
+<tr>
+<td><strong>Bank import</strong></td>
+<td>camt files from any Swiss e-banking: payments are matched to their invoices, payouts to their expense claims and payslips, the rest is booked to the account you pick</td>
+</tr>
+<tr>
+<td><strong>E-mail</strong></td>
+<td>Invoices, reminders, login invitations, group messages, assembly invitations and event confirmations by e-mail, and circulars to a filtered member list (optional, needs a mail server)</td>
+</tr>
+<tr>
+<td><strong>Online application</strong></td>
+<td>A public form at <code>/apply</code>; the board accepts or rejects each application</td>
+</tr>
+<tr>
+<td><strong>Groups</strong></td>
+<td>Working groups with leaders, messages (kept and by e-mail), meetings with yes / no / maybe, date polls, attendance lists and a personal calendar subscription</td>
+</tr>
+<tr>
+<td><strong>General assembly</strong></td>
+<td>Agenda, invitation by letter or e-mail within the notice period, replies, attendance, votes and elections, minutes kept in git</td>
+</tr>
+<tr>
+<td><strong>Annual accounts</strong></td>
+<td>Income statement and balance sheet with prior-year figures, ready to print for the auditors and the general assembly. Year-end closing locks the period</td>
+</tr>
+<tr>
+<td><strong>Projects</strong></td>
+<td>Cost centres (an event, a section, a fund) chosen when booking; income, expenses and result per project in the annual accounts and as CSV</td>
+</tr>
+<tr>
+<td><strong>Budget</strong></td>
+<td>Budget per fiscal year and account, copied from last year if you like; budget and variance in the annual accounts</td>
+</tr>
+<tr>
+<td><strong>Expense claims</strong></td>
+<td>Members and external people submit expenses with a photo of the receipt and bills for work; the treasurer approves, books and pays them with a pain.001 file for e-banking</td>
+</tr>
+<tr>
+<td><strong>Households</strong></td>
+<td>Members who live together (a family, a couple) get one fee invoice to a contact person; a family category counts once per household</td>
+</tr>
+<tr>
+<td><strong>Donations</strong></td>
+<td>Donations per donor (members and external donors), the year at a glance, a yearly donation receipt as PDF for tax-exempt associations, all receipts in one print run</td>
+</tr>
+<tr>
+<td><strong>TWINT</strong></td>
+<td>TWINT codes from the TWINT portal per group, event or purpose: the QR code on the page and as a poster, payouts booked per code with fee and project</td>
+</tr>
+<tr>
+<td><strong>Employment &amp; pay</strong></td>
+<td>For associations that pay a few people (conductor, coach, cleaning): employments, hours and events, payslips with AHV/IV/EO, ALV, accident insurance and the small-wage rules, booking, payout with a pain.001 file, the AHV wage declaration and the salary certificate figures</td>
+</tr>
+<tr>
+<td><strong>Inventory</strong></td>
+<td>Instruments, costumes and equipment with serial number, value and location; who has borrowed what since when, with the history of earlier loans</td>
+</tr>
+<tr>
+<td><strong>Documents</strong></td>
+<td>Statutes, regulations, minutes and annual reports with all their versions, for the board only or for all members; the settings can link the statutes in force</td>
+</tr>
+<tr>
+<td><strong>Address books</strong></td>
+<td>One address book per group to download (vCard) for phone and mail program, or on your CalDAV/CardDAV server together with the groups' calendars; each member decides who besides the board sees their contact details</td>
+</tr>
+<tr>
+<td><strong>Events</strong></td>
+<td>Public events (a concert, a course, the summer party) with sign-up also for non-members, limited places and a waiting list, the list as CSV; guests' data is deleted after the event</td>
+</tr>
+<tr>
+<td><strong>API tokens</strong></td>
+<td>Read-only access for other programs (a spreadsheet, a script, the website), limited to chosen permissions and an expiry date, revocable at any time</td>
+</tr>
+<tr>
+<td><strong>Data &amp; backup</strong></td>
+<td>Every change is a git commit with author and timestamp. Back up with <code>git clone</code> or a one-file download. Share through any private git remote. A background worker sends, archives and tidies up</td>
+</tr>
+<tr>
+<td><strong>Running it</strong></td>
+<td>One instance per association: self-hosted with Docker, or run by a hosting service</td>
+</tr>
+</tbody>
+</table></div>
+<p>The interface speaks <strong>English, German, French and Italian</strong>. Every person picks their language with
+the switch in the menu bar (DE · FR · IT · EN), and the choice is remembered in the browser. The
+Italian texts have not yet been reviewed by a native speaker. Without a choice,
+Zäme follows the browser's language, then the association's default language. Screenshots in this
+guide come from the built-in demo association (<code>zaeme demo --lang en</code>), so all names are fictitious.</p>
+<blockquote>
+<p><strong>Try it yourself:</strong> <code>zaeme demo ~/zaeme-demo --lang en &amp;&amp; zaeme serve ~/zaeme-demo</code> starts the
+demo's server; <code>npm run dev</code> in the folder <code>frontend/</code> then serves the app at
+http://localhost:5173. Sign in with <code>anna</code> (administrator and board), <code>beat</code> (treasurer), <code>carla</code>
+(auditor), <code>dario</code> or <code>erika</code> (members; they share a household, whose fee invoice goes to dario),
+password <code>demo-passwort-1</code>.</p>
+</blockquote>
+<h2 id="signing-in">Signing in</h2>
+<figure><img alt="Login page" src="screenshots/en/01-login.png" title="Sign-in page. Members can use their username or e-mail address." /><figcaption>Sign-in page. Members can use their username or e-mail address.</figcaption></figure>
+<ul>
+<li>Members sign in with their <strong>username or e-mail address</strong>.</li>
+<li>There is no self-registration. An <strong>administrator</strong> creates the login on the member's page, in
+  the <strong>Login</strong> card: a username (suggested from the name; 2–40 characters, only a–z, 0–9, dot,
+  hyphen and underscore) and any <strong>additional roles</strong>. With e-mail set up and an address on file,
+  tick <em>Send the invitation by e-mail</em>; otherwise the page shows the <strong>personal invitation link</strong>
+  once, to pass on in person. The link is valid for 14 days and works once. Until the member has
+  chosen a password, the login is marked <em>Invitation pending</em>. For an existing login the same card
+  offers <em>Create new invitation/reset link</em> (by e-mail or shown) and <em>Edit roles</em>.</li>
+<li>A password needs <strong>at least 10 characters</strong> and must not consist only of lowercase letters: add
+  a digit or a capital letter.</li>
+<li><strong>Forgot your password?</strong> on the sign-in page sends a one-time link by e-mail, valid for two
+  hours. The page doesn't reveal whether a login exists: the answer and the steps behind it are the
+  same for a known and an unknown login (the link arrives a few seconds later). At most five
+  requests an hour are sent; further ones get the same answer, but nothing goes out. A link you
+  requested yourself does not cancel an invitation from the board; once a password is set with
+  either, both stop working. Without e-mail, the page asks the member to contact the board, and an
+  administrator creates a new reset link. The sign-in page shows <em>Forgot your password?</em> only where
+  the link can be sent (e-mail on and a public address).</li>
+<li>Links in e-mails (reset, invitations, circulars, group messages, expense claims) always use the
+  instance's public address <code>ZAEME_BASE_URL</code>, never the address a request names; without it, only
+  on the server's own computer (<code>localhost</code>), otherwise the request is refused with a note to set it.</li>
+<li><strong>Two-factor login</strong> (offered, never required): under <em>Change password</em>, anyone can add a code
+  from an authenticator app (Aegis, FreeOTP, Google or Microsoft Authenticator …). Setup shows a QR
+  code and eight one-time <strong>recovery codes</strong>, shown <strong>only once</strong>: print or save them. The page then
+  says how many are left; for new ones, switch two-factor login off and on again. Switching it off
+  needs your password and a current code (or a recovery code). While it is on, saving sensitive settings asks for the current code too (for
+  example <em>Login with OpenID Connect</em> or <em>Calendars and address books</em>). The secrets stay on the
+  server, never in git or the backup: after a restore on another server everyone signs in with the
+  password alone and sets up the app again. Switching on and off is recorded in the event log. If
+  somebody loses both phone and recovery codes, an administrator resets it under <strong>Administration →
+  Logins</strong> (page <em>Logins &amp; roles</em>, <em>Reset 2FA</em>); not their own, which goes off only as above.</li>
+<li>After repeated failed attempts, sign-in is blocked for 15 minutes.</li>
+<li>A sign-in lasts about <strong>8 hours</strong>; then Zäme shows the sign-in page again (the operator can
+  change this with <code>ZAEME_SESSION_MAX_AGE</code>, in seconds).</li>
+<li>Changing the password, also with an invitation or reset link, signs out every other session of
+  that login; any invitation or reset link still open stops working, and the login's API tokens end.</li>
+</ul>
+<h3 id="login-with-openid-connect">Login with OpenID Connect</h3>
+<p>With the <strong>Login with OpenID Connect</strong> module (off by default) members sign in with the account of
+a login service that speaks OpenID Connect: Keycloak, Authentik, Zitadel, Nextcloud, Microsoft
+Entra, Google, or the account of the hosting service that runs the instance. Zäme is a plain,
+generic client; nothing is specific to one product.</p>
+<figure><img alt="Login with OpenID Connect" src="screenshots/en/49-oidc.png" title="'Login with OpenID Connect': the login service's address, client ID and secret, and the addresses to register at the service." /><figcaption>'Login with OpenID Connect': the login service's address, client ID and secret, and the addresses to register at the service.</figcaption></figure>
+<ul>
+<li>The sign-in page shows <strong>Log in with <name></strong> (the button label set on the settings page, otherwise
+  the service's name). Zäme never creates a login from it: a login is
+  <em>linked</em> to one account at the service. A member links it once under <strong>My data → Login with …</strong>
+  (own password and, if on, the code from the app first, then the service's sign-in page) and can
+  remove the link there again. A hosting service links the logins of its instances itself.</li>
+<li>Roles, permissions and the member record stay in Zäme. With two-factor login on, Zäme still
+  asks for the code after the service. An inactive login or a member who has left cannot sign in
+  this way either; an unknown account gets one neutral answer.</li>
+<li>Optionally (<strong>link by e-mail</strong>, off by default) the first sign-in links the login automatically,
+  but only if the service confirms the e-mail address and exactly one active login has it.</li>
+<li>Optionally <strong>password login off for linked logins</strong>: they then sign in only through the service,
+  and the password form is folded on the sign-in page. Logins without a link keep their password,
+  so nobody is locked out.</li>
+<li>Signing out of Zäme also signs out at the service when it offers that (RP-initiated logout); a
+  service that supports back-channel logout ends the Zäme session when the person signs out there.</li>
+<li>Set up by an administrator under <strong>Administration → Login with OpenID Connect</strong> (saving needs the own
+  password and second factor), by the operator in the instance configuration (<code>ZAEME_OIDC__ISSUER</code>,
+  <code>__CLIENT_ID</code>, <code>__CLIENT_SECRET</code> …), or by a hosting service through <code>PUT /api/instance/oidc</code>
+  (<a href="HOSTING.md">HOSTING.md</a>); the last two are shown read-only, and the module can then not be
+  switched off on the <em>Modules</em> page.</li>
+<li>The page asks for the service's address (<strong>issuer</strong>), the <strong>client ID</strong> and the <strong>client secret</strong>;
+  leave the secret empty for a <strong>public client</strong> (PKCE only, client authentication <em>none</em>). It also
+  sets the <strong>button label</strong>, the scopes (default <code>openid email profile</code>) and how Zäme authenticates at
+  the token endpoint (<code>client_secret_basic</code>, <code>client_secret_post</code> or none). When you switch to another
+  service or client, enter the secret again. The secret is stored encrypted on the server and never
+  shown again.</li>
+<li><strong>Test the connection</strong> checks that the service answers, that its signing keys can be read and
+  that the stored secret can still be decrypted. The page also shows how many logins are linked.</li>
+<li><strong>Remove the login service</strong>: everyone signs in with username and password again. The links are
+  kept in case the service is set up again later.</li>
+<li>A login without a password (one a hosting service created) cannot link or unlink itself under
+  <em>My data</em>, because that asks for the password; an administrator creates a reset link so it gets one.</li>
+<li>Linking and unlinking are events in the log; the personal data export shows the linked account.</li>
+</ul>
+<p><strong>Registering Zäme at the service</strong> (the settings page shows these addresses): a client with
+<em>Authorization Code</em> and PKCE (S256), normally confidential (with a client secret), or public without
+one; scopes <code>openid email profile</code>,</p>
+<ul>
+<li>redirect URI <code>https://&lt;instance&gt;/login/oidc</code>,</li>
+<li>post-logout redirect URI <code>https://&lt;instance&gt;/</code>,</li>
+<li>optional back-channel logout URI <code>https://&lt;instance&gt;/api/auth/oidc/backchannel-logout</code>.</li>
+</ul>
+<p>The instance needs its public address (<code>ZAEME_BASE_URL</code>). The issuer must be entered exactly as the
+service names it in <code>/.well-known/openid-configuration</code> (in Keycloak the realm's address). Zäme
+accepts only ID tokens signed with RS256, PS256 or ES256, reaches the service only over https and
+never in a private network (unless the operator allows it). Details: <a href="ARCHITECTURE.md">ARCHITECTURE.md</a> and, for a hosting service, <a href="HOSTING.md">HOSTING.md</a>.</p>
+<h3 id="the-dashboard">The dashboard</h3>
+<figure><img alt="Dashboard for a board member" src="screenshots/en/02-dashboard-admin.png" title="The dashboard adapts to the roles of the person signed in. Board and treasurer see member and finance figures." /><figcaption>The dashboard adapts to the roles of the person signed in. Board and treasurer see member and finance figures.</figcaption></figure>
+<p>The start page (<strong>Overview</strong>) shows what matters to the person signed in:</p>
+<ul>
+<li><strong>Everyone:</strong> their own membership card (with a declared leaving date) and any open invoices;
+  with the Groups module, the next meetings and open date polls of their groups.</li>
+<li><strong>Board, treasurer, administrator</strong> (whoever sees the member list): current members, applications
+  and declared resignations, members per category, and the pending resignations with their dates.</li>
+<li><strong>Treasurer / board / auditor:</strong> cash and bank balances, the result for the current year, and
+  open receivables. If someone edited the books by hand and broke them, a warning shows here.</li>
+<li><strong>With the General assembly module:</strong> the next assembly you are invited to, with date, place and
+  your answer (or a reminder to reply), and a link to the invitation and agenda.</li>
+<li><strong>With the Households module:</strong> the open household invoices that cover you, marked as going to
+  the household's contact person (read-only).</li>
+<li><strong>With the Expenses module</strong> (treasurer, administrator): <em>Open expense claims</em>, the oldest claims
+  still to check with how many and how much, and the approved claims not yet paid.</li>
+<li><strong>With the Employment &amp; pay module:</strong> for treasurer, auditor and administrator a <em>Pay</em> card with
+  the main warnings, the drafts and the wages not paid yet; employees with a login see their newest
+  payslip.</li>
+<li><strong>With the Inventory module:</strong> what you have borrowed; for those who read the member list, what
+  is lent out now, the longest first, with links to the items.</li>
+<li><strong>With the Documents module:</strong> the newest documents you may see, with a link to the file.</li>
+</ul>
+<h2 id="member-self-service">Member self-service</h2>
+<p>Every member, even with no extra role, can do the following under <strong>My data</strong>:</p>
+<figure><img alt="My data" src="screenshots/en/03-me.png" title="'My data': members keep their contact details up to date and see their invoices." /><figcaption>'My data': members keep their contact details up to date and see their invoices.</figcaption></figure>
+<ul>
+<li><strong>Update their contact details</strong>: name, address (the country as a two-letter code such as CH),
+  e-mail, phone, date of birth, the <strong>language for letters and e-mails</strong> (invoices, reminders and
+  invitations then come in that language, otherwise in the association's), with the Expenses module
+  the <strong>IBAN for expense refunds</strong> (Zäme checks it), and the custom fields the board made editable
+  for members (for example their instrument).</li>
+<li><strong>See their membership</strong>: number, category, status, joining and leaving dates, function, the
+  custom fields that are only visible, their <strong>household</strong> (and who receives its invoices) and their
+  login with its roles. These fields are <strong>read-only</strong> for members; only the board changes them, and
+  the server enforces this, not just the form. The board's internal notes and the <em>No reminders</em>
+  flag are not shown in the app (but they are part of the data export, see below).</li>
+<li><strong>See their invoices</strong> and open each one with its QR payment slip, to print or scan in e-banking;
+  with the Households module also the invoices to their household that cover them, read-only.</li>
+<li><strong>Change their password</strong> and switch on <strong>two-factor login</strong>.</li>
+<li><strong>Turn off circulars</strong> (<em>No circulars by e-mail</em>), the e-mails the board sends to many members.</li>
+<li><strong>With the modules on:</strong> <em>My groups</em> with links to <em>My dates</em> and to <em>Address books and who sees
+  my contact details</em>; their expense claims (see <em>Expense claims</em>); <em>Borrowed by me</em> (Inventory);
+  the association's documents for all members (Documents); <em>My donations</em> per year with the
+  donation receipt as PDF for the tax return (Donations); their payslips and yearly figures
+  (Employment &amp; pay); linking their login to the login service (Login with OpenID Connect).</li>
+<li><strong>Export all their data</strong> (<em>Export my data</em>) as a JSON file. It contains the complete member
+  record, the login (roles and creation date, never the password), all bookings that concern them,
+  the event-log entries about them (reminders, e-mails, two-factor on/off …), the circulars they were
+  sent, and what every module keeps about them, also modules that are switched off: groups with their
+  messages, answers and poll votes, the calendar subscription, assembly invitations with reply and
+  attendance, event sign-ups, expense claims, household, loans, donations and receipts, API tokens,
+  the linked OpenID account and payroll. If a module's part cannot be read, the export still comes
+  and names the module that is missing. This implements the right of access under Art. 25 of the Data
+  Protection Act (DSG). <strong>Note for the board:</strong> the export contains everything in the member file,
+  including the <em>internal notes</em> and board-only custom fields. Write there only what you could show
+  the member.</li>
+<li><strong>Declare their resignation</strong> online, while the membership is active; the leaving date then
+  shows under <em>Membership</em> and on the dashboard.</li>
+</ul>
+<h3 id="resignation-according-to-art-70-zgb">Resignation according to Art. 70 ZGB</h3>
+<figure><img alt="Declaring a resignation" src="screenshots/en/04-resign.png" title="Before confirming, the member sees exactly when the resignation takes effect." /><figcaption>Before confirming, the member sees exactly when the resignation takes effect.</figcaption></figure>
+<p>By law, a member can always resign with <strong>six months' notice to the end of the calendar year</strong>,
+or of the administrative period (Art. 70 para. 2 ZGB). The statutes may shorten this notice but
+not lengthen it. Zäme calculates the effective date automatically and shows it before the member
+confirms. For example:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Declared on</th>
+<th>Notice</th>
+<th>Effective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30 June 2026</td>
+<td>6 months</td>
+<td>31 Dec 2026</td>
+</tr>
+<tr>
+<td>1 July 2026</td>
+<td>6 months</td>
+<td>31 Dec 2027</td>
+</tr>
+<tr>
+<td>any day</td>
+<td>0 months (statutes allow leaving at any time)</td>
+<td>same day</td>
+</tr>
+</tbody>
+</table></div>
+<p>The notice period and the fiscal year are set in <strong>Settings</strong>. The board sees
+pending resignations on the dashboard. Once the date has passed, the member's status changes
+automatically to "Resigned".</p>
+<h3 id="what-a-member-cannot-see">What a member cannot see</h3>
+<figure><img alt="Access denied" src="screenshots/en/19-forbidden.png" title="A plain member who tries to open the member list gets 'No access'." /><figcaption>A plain member who tries to open the member list gets 'No access'.</figcaption></figure>
+<p>Pages a member has no right to are not shown in their navigation. Opening one by URL anyway
+returns <strong>"No access"</strong>. The same check applies to every action, including invoices
+and QR slips of other members.</p>
+<p>The menu bar at the top shows <strong>Overview</strong>, <strong>My data</strong> and, with its module on, <strong>Expenses</strong> to
+everyone. A member without a board role finds the association's pages right next to them: <em>AGM</em>,
+<em>Documents</em>, <em>Groups</em>, <em>Dates</em>, <em>Events</em> and <em>Address books</em> (each only with its module on). The
+board, the treasurer, the auditors and the administrators get drop-down sections instead:</p>
+<ul>
+<li><strong>Association</strong>: AGM, Documents, Groups, Dates, Events, Address books</li>
+<li><strong>Members</strong>: Members, Inventory</li>
+<li><strong>Finances</strong>: Bookkeeping, Invoices, Annual accounts, Pay</li>
+<li><strong>Administration</strong>: Logins, Settings, Modules, Calendars and address books, Login with OpenID
+  Connect, Data &amp; backup, API tokens</li>
+</ul>
+<p>Everyone sees only the entries they may open; a section with a single entry is a plain link. One
+section opens at a time and closes when you pick a page, click elsewhere or press Escape. On a phone
+everything is behind the ☰ button, and the sections open in place.</p>
+<figure><img alt="Mobile view" src="screenshots/en/18-mobile.png" title="The interface works on phones. The menu collapses behind the ☰ button." /><figcaption>The interface works on phones. The menu collapses behind the ☰ button.</figcaption></figure>
+<h2 id="roles-and-permissions">Roles and permissions</h2>
+<p>Every login is linked to exactly one member record and always has the role <strong>Member</strong>.
+Further roles add rights:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Permission</th>
+<th style="text-align: center;">Member</th>
+<th style="text-align: center;">Board</th>
+<th style="text-align: center;">Treasurer</th>
+<th style="text-align: center;">Auditor</th>
+<th style="text-align: center;">Administrator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Own data, own invoices, data export, resignation</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>See the member list</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Create and edit members</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Read bookkeeping and reports</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Book entries, issue invoices, record payments, close the year</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Backup and git synchronisation</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Create groups, choose their leaders, write to the automatic groups (module <em>Groups</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Send circulars by e-mail (module <em>E-mail</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Prepare general assemblies, invite, record attendance, decisions and minutes (module <em>General assembly</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Keep the inventory and lend items (module <em>Inventory</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>File association documents and read the board's (module <em>Documents</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Download every member's address book (module <em>Address books</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Create read-only API tokens for other programs (module <em>API tokens</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Announce events and see every sign-up list (module <em>Events</em>; group leaders for their group's events)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>See employments and payslips (module <em>Employment &amp; pay</em>; employees see their own)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Add employments, run and book payroll (module <em>Employment &amp; pay</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Manage logins and roles, change settings</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img alt="Logins and roles" src="screenshots/en/15-logins-roles.png" title="'Logins &amp; roles': administrators assign roles with checkboxes. The table below explains each role." /><figcaption>'Logins &amp; roles': administrators assign roles with checkboxes. The table below explains each role.</figcaption></figure>
+<ul>
+<li><em>Manage logins and roles, change settings</em> also covers switching modules on and off, the pages
+  <em>Login with OpenID Connect</em> and <em>Calendars and address books</em>, and setting the git remote.</li>
+<li>The <strong>auditor</strong> can read all books and reports but cannot change anything and does not see the
+  member list. What the audit needs stays visible: the names on bookings, expense claims and
+  donations, and with Employment &amp; pay the employees' details (address, birth date, AHV number, IBAN).</li>
+<li>The table <em>What can each role do?</em> on <em>Logins &amp; roles</em> lists only the permissions of the modules
+  that are on. The badge <em>2FA</em> marks logins with two-factor login, <em>Invitation pending</em> those whose
+  password has not been set yet.</li>
+<li>The last active administrator cannot be removed, so you cannot lock yourself out.</li>
+<li>Deactivating a login (untick <em>Active</em>) takes effect immediately, even for sessions that are already
+  open. Its personal calendar link stops working and its API tokens end for good.</li>
+</ul>
+<h2 id="managing-members">Managing members</h2>
+<figure><img alt="Member list" src="screenshots/en/05-members.png" title="Member list with search, status and category filters, and CSV export." /><figcaption>Member list with search, status and category filters, and CSV export.</figcaption></figure>
+<p>The member list (<strong>Members</strong>) shows the <strong>current members</strong> (status <em>Member</em> and <em>Resignation
+declared</em>) unless you pick another status or <em>All</em>, and can be filtered by category. The search
+looks at number, name, place, e-mail, phone and the values of the custom fields (for example every
+<em>Trumpet</em>). Each row shows the category, the status (with the leaving date), the function and the
+login name, if there is one. With the E-mail module, <strong>E-mail this selection</strong> opens a circular to
+the members of the chosen status and category.</p>
+<p><strong>CSV export</strong> downloads <strong>all</strong> members of every status (not only the filtered list), with all
+fields except the internal notes and with the custom fields as columns <code>custom.&lt;key&gt;</code>. It opens
+directly in Excel; filter by the status column there, for example for invitations or attendance and
+voting lists.</p>
+<p><strong>+ Add member</strong> (board, administrator) opens an empty member form. Only first and last name are
+required; a new member starts as <em>Member</em> in the first category, with today as joining date and the
+country CH, and gets the next free number (<code>M0001</code>, <code>M0002</code> …). An e-mail address can belong to only
+one member, also within a family, because it is also used to sign in.</p>
+<figure><img alt="Member detail page" src="screenshots/en/06-member-detail.png" title="Member page: personal details, membership, login, invoices and a full change history." /><figcaption>Member page: personal details, membership, login, invoices and a full change history.</figcaption></figure>
+<p>On a member's page:</p>
+<ul>
+<li>the <strong>board</strong> edits personal details and membership data (category, status, joining and leaving
+  dates, function such as "President", internal notes, <em>No reminders</em>) and the <strong>custom fields</strong>,</li>
+<li>an <strong>administrator</strong> creates the <strong>login</strong> (see <em>Signing in</em>): a suggested username, optional
+  extra roles, and the invitation by e-mail or as a link shown once; <em>Create new invitation/reset
+  link</em> and <em>Edit roles</em> for an existing login,</li>
+<li>the <strong>treasurer</strong> (or an administrator) issues an <strong>individual invoice</strong> (text, amount, date, due
+  date), for example for a trip registration, with the Membership fees module. It gets a QR-bill, is
+  archived and reminded like a fee invoice; its income is booked to <em>Membership fees</em> (book a
+  transfer to show it elsewhere),</li>
+<li>everyone who sees the member list sees the <strong>change history</strong>: the last 20 changes to this record,
+  with who made them and when, taken from git (the full history stays in the data repository).</li>
+</ul>
+<p><strong>Statuses:</strong> Application · Member · Resignation declared · Resigned · Excluded · Deceased · External (not a member, see <em>Expense claims</em>).</p>
+<p><strong>Retention:</strong> former members' data can only be deleted once the retention period has passed.
+By default that is 5 years after leaving, matching Art. 61a ZGB for registered associations. The
+period counts from the <strong>leaving date</strong>: for an excluded or deceased member, enter it on the member
+page, otherwise it never starts. Once it is over, the member's page shows <strong>Delete personal data</strong>
+(board, administrator). In one commit it removes the member file, the login with its two-factor
+setup and API tokens, and what the modules keep about the person (group memberships, household
+links, returned loans, calendar link, OpenID Connect link). The deletion is refused, with the reason,
+while the person still has an item of the association (module <em>Inventory</em>: the loan is the record
+of who holds it), has a running employment or payslips that must be kept 10 years (module
+<em>Employment &amp; pay</em>), or while a module that holds data about them is missing. Their bookings and
+vouchers remain, including the archived invoice PDFs with name and address, because books and
+vouchers must be kept for 10 years (Art. 958f OR); bookings keep the member number. Earlier versions
+of the record stay in the git history, the tamper-evident record of the books, and in existing
+backups, which is why access to the repository must stay limited to the board.</p>
+<p><strong>Importing members</strong> in bulk is done once, by whoever runs the server, on the command line:
+<code>zaeme import-members &lt;data directory&gt; members.csv</code>. The file is UTF-8 (as Excel saves <em>CSV UTF-8</em>),
+separated by semicolons, commas or tabs, with a header row using the column names of the CSV export
+(<code>first_name</code>, <code>last_name</code>, <code>street</code>, <code>postcode</code>, <code>city</code>, <code>email</code>, <code>category</code>, <code>joined</code> …, and
+<code>custom.&lt;key&gt;</code>). Unknown columns and <code>id</code> are ignored: every member gets a new number. Dates may be
+written <code>2026-03-01</code> or <code>01.03.2026</code>. The import is all or nothing: if one row is invalid (an unknown
+category, a wrong date, an e-mail address already used), nothing is imported and the error names the
+problem. There is no import in the web app.</p>
+<h3 id="custom-member-fields">Custom member fields</h3>
+<p>Under <strong>Settings → Custom member fields</strong> the administrator adds the fields the association needs,
+for example <em>Instrument</em>, <em>Licence number</em> or <em>T-shirt size</em>. Each field has a label, a type
+(text, number, date, or a choice from a list separated by commas) and says what the member gets:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>For the member</th>
+<th>Board</th>
+<th>Member</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>board only</td>
+<td>sees and edits</td>
+<td>does not see it in the app</td>
+</tr>
+<tr>
+<td>visible</td>
+<td>sees and edits</td>
+<td>sees it under <em>Membership</em></td>
+</tr>
+<tr>
+<td>visible and editable</td>
+<td>sees and edits</td>
+<td>changes it under <em>My data</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>The fields appear on the member page and as columns <code>custom.&lt;key&gt;</code> in the <strong>CSV export</strong>; the same
+columns are read by <code>zaeme import-members</code>. A member's personal data export (Art. 25 DSG) always
+contains every value, also those of board-only fields. To remove a field, clear its label: the
+values already entered stay in the member files, in the CSV export and in the data export, and the
+member page lists them as values of removed fields. If the options of a choice or the type of a
+field change, a value entered before stays until someone changes it.</p>
+<h3 id="households">Households</h3>
+<figure><img alt="Households" src="screenshots/en/32-households.png" title="'Households': members living together receive one consolidated fee invoice addressed to their contact person." /><figcaption>'Households': members living together receive one consolidated fee invoice addressed to their contact person.</figcaption></figure>
+<p>With the <strong>Households</strong> module on, the board links members who live together, such as a family or
+a couple, into a <strong>household</strong> (<em>Members → Households</em>). Each household has a name and a
+<strong>contact person</strong> who gets the household's invoice; the board can change both at any time.</p>
+<ul>
+<li>A member belongs to <strong>one household at a time</strong>. <em>Create household</em> on a member's page or on the
+  households page starts one with that member as contact; further members are added on the
+  household's page.</li>
+<li><strong>Taking a member out</strong> (<em>Remove</em>) keeps the link with an end date: the household's page lists
+  former members with <em>since</em> and <em>until</em>, and the change log shows every step. If the contact
+  leaves, the next member becomes the contact.</li>
+<li>The member page shows the household and its members, and the invoices that went to the household
+  for this member. The member sees their household under <em>Membership</em> and in the personal data
+  export. A member who is not the contact also sees the household invoices that cover them, under
+  <em>My invoices</em> and, while open, on the <em>Overview</em>: read-only, with the contact as addressee (the
+  invoice itself, its QR code and PDF stay with the contact, who pays it).</li>
+<li>Under <strong>Settings → Membership categories &amp; fees</strong> a category can be marked <strong>per household</strong> (for
+  example a <em>Family membership</em>): its fee is invoiced once per household instead of once per member
+  (how the household invoice is made up: see <em>Annual membership fees in one click</em>).</li>
+<li>The household's page lists the <strong>invoices to the household</strong> (for those who see the books) and its
+  last 20 changes. Households nobody belongs to any more are listed apart as <em>Dissolved households</em>.</li>
+<li>When a former member's data is deleted after the retention period, their links go too; a
+  household left without anybody is removed.</li>
+</ul>
+<h3 id="inventory">Inventory</h3>
+<p>With the <strong>Inventory</strong> module on, the board keeps a list of what the association owns
+(<em>Members → Inventory</em> in the menu): instruments, costumes, uniforms, equipment. Each item has a number
+(<code>I0001</code>), a name, a category, a serial number, a value (for example for the insurance), a location
+and notes. The list can be searched and filtered by category and by <em>lent out</em>, <em>available</em> or
+<em>retired</em>; it shows the total value and can be exported as CSV.</p>
+<figure><img alt="Inventory" src="screenshots/en/38-inventory.png" title="'Inventory': the association's items with category, value and who has borrowed them." /><figcaption>'Inventory': the association's items with category, value and who has borrowed them.</figcaption></figure>
+<ul>
+<li><strong>Lending</strong>: on an item's page choose the member and the start date (and a note such as <em>with
+  case</em>). An item is lent to one member at a time, only to current members, and never with dates in
+  the future.</li>
+<li><strong>Taking back</strong>: <em>Record return</em> with the date. The loan stays on the item's page with <em>since</em>
+  and <em>until</em>, so the page shows who had it before; every step is also a commit.</li>
+<li><strong>Retiring</strong> instead of deleting: an item that was sold, broken or lost is <em>retired</em> (only once it
+  is back). It keeps its page and history and can be taken back into the inventory.</li>
+<li>The <strong>member page</strong> lists what the member has borrowed and had borrowed. The member sees their
+  own loans under <strong>My data</strong> (item, serial number, since, until; not the value or the board's
+  notes) and in the personal data export, also while the module is off.</li>
+<li>Reading the inventory needs the member list (board, treasurer); changing it needs the permission
+  <em>Keep the inventory and lend items</em> (board, administrator). The inventory is not part of the
+  bookkeeping: a purchase is booked as usual, the value here is for information.</li>
+</ul>
+<h2 id="bookkeeping">Bookkeeping</h2>
+<figure><img alt="Bookkeeping overview" src="screenshots/en/07-finance.png" title="'Bookkeeping': balances of all accounts for the selected fiscal year and the latest bookings." /><figcaption>'Bookkeeping': balances of all accounts for the selected fiscal year and the latest bookings.</figcaption></figure>
+<p>The bookkeeping is <strong>real double-entry accounting</strong> stored in the open
+<a href="https://beancount.github.io/">beancount</a> format. Most associations only need simple bookkeeping
+(Art. 957 para. 2 OR), so day-to-day entry is just <strong>Income</strong> or <strong>Expense</strong>.
+The balance sheet and income statement then follow automatically.</p>
+<h3 id="recording-an-entry">Recording an entry</h3>
+<figure><img alt="Recording an expense" src="screenshots/en/08-book-expense.png" title="Recording an expense: date, amount, text, which account paid it, and the kind of expense. A receipt can be attached." /><figcaption>Recording an expense: date, amount, text, which account paid it, and the kind of expense. A receipt can be attached.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Asks for</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Income</strong></td>
+<td>money account received into + kind of income</td>
+<td>donations, event income, subsidies</td>
+</tr>
+<tr>
+<td><strong>Expense</strong></td>
+<td>money account paid from + kind of expense</td>
+<td>rent, material, bank charges</td>
+</tr>
+<tr>
+<td><strong>Transfer (debit/credit)</strong></td>
+<td>debit account + credit account</td>
+<td>opening balances, cash deposited at the bank, accruals</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Amounts can be typed Swiss-style, for example <code>1'234.50</code> or <code>12,30</code>.</li>
+<li>Attach a <strong>receipt</strong>: a PDF, a photo (JPEG, PNG, WebP) or a text file (TXT, XML, CSV), up to
+  15 MB. It is stored with the voucher under <code>documents/&lt;year&gt;/</code> and versioned in git. Photos (JPEG, PNG, WebP) are turned upright and scaled down to at most
+  2000 pixels, so ten years of retention don't bloat the archive; PDFs are kept as uploaded.
+  Location, camera and other metadata are removed. HEIC photos (the iPhone's own format) are
+  refused with a hint to upload JPG or PDF: Zäme could neither shrink them nor remove the location.
+  An iPhone sends a photo picked in the browser as JPEG anyway.</li>
+<li><strong>Partner (optional)</strong> names the other party (the municipality, a supplier); the journal shows it
+  next to the text.</li>
+<li><strong>Book &amp; next</strong> saves and opens an empty form for the next entry.</li>
+<li>The voucher page shows a photo receipt directly and has <strong>Open</strong> and <strong>Download</strong> for any receipt.
+  In the journal, a 📎 marks entries with a receipt.</li>
+</ul>
+<h3 id="vouchers-reversals-and-the-account-ledger">Vouchers, reversals and the account ledger</h3>
+<figure><img alt="Voucher" src="screenshots/en/10-voucher.png" title="Every entry is a numbered voucher showing debit and credit, who entered it, and where it is stored in the ledger." /><figcaption>Every entry is a numbered voucher showing debit and credit, who entered it, and where it is stored in the ledger.</figcaption></figure>
+<ul>
+<li>Every entry gets a <strong>sequential voucher number</strong> (<code>2026-0001</code>, <code>2026-0002</code>, …).</li>
+<li>Entries are <strong>never edited or deleted</strong>. A mistake is corrected with <strong>Reverse</strong>,
+  which books the exact opposite entry, and then the entry is made again correctly. This keeps
+  the books verifiable, as the principles of proper bookkeeping require (Art. 957a OR).</li>
+<li><strong>Reverse</strong> asks for a <strong>reason</strong> (it becomes part of the reversal's text) and a <strong>date</strong> (today by
+  default; it must lie in an open period). The voucher and its reversal link to each other, and the
+  journal shows reversed entries struck through. A reversal itself can't be reversed: book the entry
+  again instead. Some entries made by a module refuse to be reversed while something depends on
+  them, for example the approval of an expense claim or a payslip already paid out (reverse the
+  payout first).</li>
+<li>Before any change is saved, beancount checks it. If an entry would make the books invalid
+  (unbalanced, unknown account, period already closed), it is refused and nothing is stored.</li>
+</ul>
+<figure><img alt="Account ledger" src="screenshots/en/09-account-ledger.png" title="Account ledger of the bank account with opening balance and running balance." /><figcaption>Account ledger of the bank account with opening balance and running balance.</figcaption></figure>
+<p>The <strong>Journal</strong> lists all entries of a fiscal year. Choosing an account shows its ledger with
+opening balance and running balance. Both can be exported as CSV. With a project chosen as well,
+the ledger lists only that project's entries and therefore shows no balance.</p>
+<h3 id="chart-of-accounts">Chart of accounts</h3>
+<p>The default chart of accounts follows the numbering of the Swiss <strong>Kontenrahmen KMU</strong>, which
+treasurers and auditors know: 1xxx assets, 2xxx liabilities and association capital,
+3xxx income, 4xxx–6xxx expenses (except 6950 <em>Financial income</em>, which is income, as in the KMU
+chart), 8xxx taxes and extraordinary items. New accounts (a number of 3 to 6 digits, not yet used)
+can be opened at any time under <strong>Chart of accounts</strong>; renaming or closing an account is not
+possible in the app. Receivables are tracked per member automatically.</p>
+<p>The forms <em>Received into</em> / <em>Paid from</em>, recording a payment, the bank import and paying out expense
+claims offer only the association's <strong>money accounts</strong>: 1000 <em>Cash</em> and 1020 <em>Bank</em> in the default
+chart. A second bank or savings account opened under <em>Chart of accounts</em> is available in the
+<strong>Transfer</strong> form but is not a money account. To make it one, whoever looks after the data directory
+adds the line <code>role: "money"</code> under its <code>open</code> entry in <code>ledger/accounts.beancount</code>.</p>
+<h3 id="projects-cost-centres">Projects (cost centres)</h3>
+<figure><img alt="Projects" src="screenshots/en/33-projects.png" title="'Projects': income, expenses and result per project or cost centre for the fiscal year, plus CSV export." /><figcaption>'Projects': income, expenses and result per project or cost centre for the fiscal year, plus CSV export.</figcaption></figure>
+<p>A project is anything whose result the board wants to see on its own: the summer party, the
+annual concert, the youth section, a fund for new uniforms. The treasurer lists them under
+<em>Bookkeeping → Projects</em> (a name; the key, e.g. <code>summer-party</code>, is made from it) and then picks
+one in the <strong>Project</strong> field when recording an income or expense, when booking a line of the bank
+import or when approving an expense claim. The field only appears once there are projects.</p>
+<ul>
+<li>The project is stored in the ledger as the beancount tag <strong><code>#projekt-&lt;key&gt;</code></strong> on the entry, so
+  other beancount tools (Fava, <code>bean-query</code>) can filter by it as well.</li>
+<li><em>Bookkeeping → Projects</em> and the <strong>annual accounts</strong> show <strong>income, expenses and result per
+  project</strong> for the fiscal year, then the line <em>No project</em> and the total, which equals the income
+  statement. <strong>CSV</strong> exports the same table; a click on a project opens its entries in the journal,
+  which can also be filtered by project (and its CSV export has a project column).</li>
+<li>Entries are never changed, so the project isn't either. A wrong project is corrected on the
+  voucher with <strong>Change project</strong>: the entry is reversed (the reversal keeps the old project, so it
+  nets to zero there) and booked again with the new project, in one commit. Within an open period
+  both carry the date of the original entry; in a closed one they are booked today. Invoices,
+  payments and other entries made by a module are corrected by reversing and booking again by hand.</li>
+<li>A project that is over is <strong>closed</strong> (untick <em>active</em>): it is no longer offered when booking but
+  stays in the reports of the years it has entries in. A project with entries can't be removed.</li>
+<li>Board and auditors read the results; only the treasurer (and the administrator) edits the list
+  and books.</li>
+</ul>
+<h2 id="invoices-and-qr-bill">Invoices and QR-bill</h2>
+<figure><img alt="Invoices" src="screenshots/en/11-invoices.png" title="'Invoices': open or all invoices, and the annual fee run." /><figcaption>'Invoices': open or all invoices, and the annual fee run.</figcaption></figure>
+<h3 id="annual-membership-fees-in-one-click">Annual membership fees in one click</h3>
+<p>Under <strong>Invoice membership fees</strong> the treasurer picks the period, invoice date, due date
+and member categories. Zäme then creates an invoice for every member of those categories who is a
+current member on the <strong>invoice date</strong>, using the fee defined for each category. Running it twice for the same period does
+nothing for members who were already invoiced.</p>
+<ul>
+<li>The <strong>period</strong> is free text (<code>2026</code>, or <code>2025/26</code> for a fiscal year that doesn't follow the
+  calendar year); it is what <em>already invoiced</em> refers to.</li>
+<li>The categories with a fee are ticked in advance. A category with fee 0 (honorary members, for
+  example) never gets an invoice.</li>
+<li>The text is <em>Membership fee <period></em> unless you write your own. Without a due date, reminders
+  count from 30 days after the invoice date.</li>
+<li>Single invoices are made elsewhere: an <strong>individual invoice</strong> on the member page, or the fee
+  invoice when an online application is accepted.</li>
+</ul>
+<p>With the <strong>Households</strong> module on, the members of a household get <strong>one invoice to the contact
+person</strong>, listing their names. A category marked <em>per household</em> counts once (the highest such fee
+if members are in different household categories), any other category once per member, all on the
+same invoice. A member who joins a household later in the year in a <em>per household</em> category is
+already covered. Members in no household get their own invoice as before.</p>
+<p>Each invoice is a booking (receivable from the member, income "membership fees"). Its status is
+always derived from the books: <strong>open</strong> · <strong>overdue</strong> · <strong>partly paid</strong> · <strong>paid</strong> · <strong>cancelled</strong>.</p>
+<p><strong>Cancelling an invoice:</strong> an invoice is never deleted. Open its booking (the voucher number on the
+invoice page) and click <strong>Reverse</strong>, with a reason. The invoice is then <em>cancelled</em>, and any reminder
+fees on it are reversed in the same step. A cancelled invoice is no longer in the open list, the
+batch print or the reminders, and the bank import no longer matches its reference. The next fee run
+for the same period invoices that member again.</p>
+<h3 id="qr-payment-slip">QR payment slip</h3>
+<figure><img alt="Invoice with QR-bill" src="screenshots/en/12-invoice-qr.png" title="Invoice with Swiss QR-bill. Members see the same page for their own invoices and can print it or scan the code in e-banking." /><figcaption>Invoice with Swiss QR-bill. Members see the same page for their own invoices and can print it or scan the code in e-banking.</figcaption></figure>
+<ul>
+<li>The payment part follows the Swiss QR-bill standard and is labelled in the reader's language. With a normal IBAN it carries an
+  <strong>RF creditor reference (ISO 11649)</strong>. With a <strong>QR-IBAN</strong> it carries a <strong>QR reference</strong>.</li>
+<li>Members open their own invoices under <strong>My data</strong> and can pay by scanning the code.</li>
+<li><strong>PDF</strong> on the invoice gives the A4 letter with the payment part at the bottom, <strong>Original</strong> the
+  copy archived when it was issued, and <strong>Print</strong> prints the page as shown.</li>
+<li>QR-bills need the association's address and a valid IBAN or QR-IBAN in <em>Settings</em>, and work in
+  CHF or EUR. Until then the invoice list shows a warning with a link to the settings, and invoices
+  are not archived.</li>
+<li>Next to the letter, the invoice page shows the reference, the booking, the reminders sent (each
+  with its <em>Original</em>), the e-mails sent and the payments, each linked to its voucher.</li>
+<li>The treasurer records incoming payments on the invoice: <strong>Record payment</strong> suggests the open
+  amount and the <em>Bank</em> account; change the amount for a partial payment.</li>
+</ul>
+<h3 id="pdf-letters-and-batch-printing">PDF letters and batch printing</h3>
+<ul>
+<li><strong>PDF</strong> on an invoice gives an A4 letter: sender, the recipient's address placed for a Swiss
+  window envelope (window right or left, see <em>Settings</em>), the amounts, and the QR payment part at
+  the bottom, ready to cut off. The letter uses the DejaVu Sans font, so names like <em>Čapek</em> or
+  <em>Łukasz</em> print correctly; the payment part uses Liberation Sans, as the QR-bill rules require.
+  Long addresses are set smaller so they stay inside the window.</li>
+<li><strong>Print open invoices (PDF)</strong> on the invoice list puts all open invoices into one PDF, sorted by
+  postcode and name, with a cover page giving the count and total. When e-mail is set up, this
+  button prints only the letters for members without an e-mail address.</li>
+<li>Each letter is written in the member's language (<em>Language for letters and e-mails</em> on the
+  member page), else in the association's language.</li>
+<li>Printing and e-mail always produce the letter fresh from the books (with any reminder fees and
+  payments). In addition, every new invoice is <strong>archived once as issued</strong>: the worker stores its
+  PDF as a voucher under <code>documents/&lt;year&gt;/invoices/</code> (committed, kept 10 years like all vouchers).
+  <strong>Original</strong> on the invoice opens it, and the invoice booking shows it as its voucher. For
+  invoices from before this feature, <code>zaeme archive-invoices &lt;data dir&gt;</code> creates the missing PDFs,
+  marked on the page as archived later (reminder letters too). While the IBAN or the association's address is missing,
+  the worker waits, so the original always has its QR payment part.</li>
+</ul>
+<figure><img alt="PDF letter" src="screenshots/en/21-invoice-pdf.png" title="PDF letter for a window envelope, with the QR payment part at the bottom." /><figcaption>PDF letter for a window envelope, with the QR payment part at the bottom.</figcaption></figure>
+<h3 id="reminders">Reminders</h3>
+<p><strong>Invoices → Reminders</strong> lists the open invoices whose next reminder level is due. The default
+levels are a <em>payment reminder</em> 10 days after the due date (free), then a <em>first</em> and <em>second
+reminder</em> 20 days after the previous deadline each, with fees of 5.00 and 10.00. Levels, days and
+fees are set under <em>Settings</em>.</p>
+<ul>
+<li>Tick the invoices, pick the date and click <strong>Create reminders</strong>. Zäme records each reminder,
+  books any fee onto the invoice (it is part of the open amount and is paid through the same QR
+  reference; the income goes to <em>Other income</em>), sets a new deadline and offers the letters as one
+  PDF (<strong>Open the reminder letters</strong>).</li>
+<li>The invoice page shows the reminders sent; a level is never sent twice. Each reminder letter is
+  archived as sent (<code>documents/&lt;year&gt;/reminders/</code>, <strong>Original</strong> next to it), and a reminder fee
+  booking shows it as its voucher.</li>
+<li>After a reminder the member has a <strong>new payment period</strong> of 20 days by default (<em>Settings</em>, 1–90
+  days); the next level counts from that deadline. An invoice without a due date counts as due 30
+  days after its invoice date.</li>
+<li>Each level can have its own <strong>name</strong> in <em>Settings</em>, and a further level can be added in the empty
+  row.</li>
+<li>Each letter is in the member's language. With <em>Send by e-mail where an address is known</em> ticked
+  (E-mail module), members with an address get it by e-mail, and the PDF holds only the letters to
+  post.</li>
+<li>The list <strong>Sent</strong> on the reminders page keeps the latest batches: a click prints a batch again,
+  with the invoices as they stand now (payments since then included). The archived <strong>Original</strong> on
+  the invoice shows the letter as it went out.</li>
+<li>Members marked <strong>No reminders</strong> (member page) are skipped.</li>
+<li>Swiss law has no statutory reminder steps. Charge reminder fees only if the statutes or the
+  fee regulations provide for them.</li>
+</ul>
+<figure><img alt="Reminders" src="screenshots/en/20-reminders.png" title="'Reminders' lists the overdue invoices with their next level and fee." /><figcaption>'Reminders' lists the overdue invoices with their next level and fee.</figcaption></figure>
+<h3 id="bank-file-import">Bank file import</h3>
+<figure><img alt="Bank file import" src="screenshots/en/30-bank.png" title="'Import bank file': upload camt.052/053/054 XML files from any Swiss e-banking and preview matched invoice payments before booking." /><figcaption>'Import bank file': upload camt.052/053/054 XML files from any Swiss e-banking and preview matched invoice payments before booking.</figcaption></figure>
+<p>With the <strong>Bank import</strong> module on, the treasurer downloads the account statement (camt.053), the
+credit notification (camt.054) or the intraday report (camt.052) as an XML file from any Swiss
+e-banking and uploads it under <em>Bookkeeping → Import bank file</em>. Before anything is booked, Zäme
+shows every line with a proposal:</p>
+<ul>
+<li><strong>Invoice payment</strong>: recognised by its QR or RF reference, by the invoice number in the text, or
+  by amount and name; the page says which. A batch credit with many QR payments becomes one line
+  per payment.</li>
+<li><strong>Expense payment</strong> (with the Expenses module on): money paid out for an approved expense
+  claim, recognised by the claim number that the pain.001 payment file gave the bank as its
+  reference (or found in the text), or by the amount and the member's IBAN. It is booked as the
+  payment of the claim, which is then <em>paid</em>. A claim whose payment was already booked by hand is
+  pointed out, so the line isn't booked twice. An amount that differs from the approved claim is
+  left for you to book by hand.</li>
+<li><strong>Wage payout</strong> (with the Employment &amp; pay module on): the payout of a booked payslip, recognised
+  by the payslip number (<code>L2026-0001</code>) that the pain.001 file gave as its reference, or by amount and
+  the employee's IBAN. It is booked as the payout, and the payslip is then <em>paid</em>.</li>
+<li><strong>Other booking</strong>: booked to the account you pick, an income or expense account or a balance sheet
+  account (a transfer from savings, for example), optionally on a project.</li>
+<li><strong>Already imported</strong>: skipped. Each bank line is booked only once, also when weekly and monthly
+  exports overlap.</li>
+<li><strong>Not bookable</strong>: for example a foreign currency, or a date in a closed fiscal year.</li>
+</ul>
+<p>Notes on a line say what needs a look: a <strong>partial payment</strong> (what stays open), an <strong>overpayment</strong>
+(the difference is credited to the member), an invoice that is <strong>already paid</strong> (left unticked:
+paid twice, or recorded by hand?) or <strong>cancelled</strong> (book the money as income or pay it back).</p>
+<p>For the association's own IBAN from the settings, <em>Bank</em> (1020) is selected already. The first time
+a file comes from another IBAN, you pick the bank account in the books and can let Zäme remember it.
+Tick the lines and book them: all in one commit, and the bank file is stored once as the <strong>voucher</strong>
+of all those bookings under <code>documents/&lt;year&gt;/bank/</code>, so each booking opens its statement. Invoices
+are only matched while the Membership fees module is on. <strong>Cancel</strong> deletes an upload you don't want
+to book; an upload that is never confirmed is deleted after a week and never committed. The upload
+page lists the latest imported bookings.</p>
+<h3 id="sending-by-e-mail">Sending by e-mail</h3>
+<p>When the server operator has configured SMTP (see <code>config/zaeme.example.yaml</code>), Zäme can send:</p>
+<ul>
+<li><strong>invoices</strong>: <em>Send open invoices by e-mail</em> mails each open invoice as a PDF to the member's address,</li>
+<li><strong>reminders</strong>: tick <em>Send by e-mail where an address is known</em> when creating them,</li>
+<li><strong>invitations</strong> for a new login, with the link to set a password, and the links from
+  <em>Forgot your password?</em>,</li>
+<li><strong>circulars</strong> to a selection of members (see below),</li>
+<li><strong>group messages, meetings and date polls</strong> (see <em>Groups and meetings</em>),</li>
+<li><strong>general assembly</strong> invitations with the calendar file, and cancellations,</li>
+<li><strong>event</strong> confirmations, waiting-list notes, moving up and cancellations,</li>
+<li>the confirmation to an <strong>applicant</strong> and a notice to the association's address,</li>
+<li>a notice of each new <strong>expense claim</strong> to the treasurers.</li>
+</ul>
+<p>Each e-mail is written in the member's language (<em>Language for letters and e-mails</em>). The background
+worker sends the mails and retries if the mail server is unavailable. The settings page shows the
+mail status, failed messages and a <strong>Send test e-mail</strong> button. Which member got which mail (no
+message bodies) is recorded in the history. Without SMTP everything works by printing.</p>
+<h3 id="circulars-to-a-selection-of-members">Circulars to a selection of members</h3>
+<figure><img alt="Circulars" src="screenshots/en/34-circular.png" title="'Circulars': filter recipients by status, category and group, preview who gets the mail or has no address, and send." /><figcaption>'Circulars': filter recipients by status, category and group, preview who gets the mail or has no address, and send.</figcaption></figure>
+<p><strong>Members → E-mail this selection</strong> (board and administrator, with the E-mail module) opens the
+circular page with the member list's filter. Pick the recipients by <strong>status</strong> (current members by
+default), <strong>membership category</strong> and, with the Groups module, one <strong>group</strong>. Before anything is
+sent, the page shows how many members get the e-mail, who matches but has <strong>no e-mail address</strong>
+(they need a letter) and who has <strong>unsubscribed</strong>. Then write the subject and text and send. You
+can tick several statuses and categories; deceased members are never mailed. The button on the
+member list takes over its status and category filter (not a text search).</p>
+<ul>
+<li>Every e-mail ends with a short note, in the member's language, on how to unsubscribe under
+  <em>My data</em>. Replies go to the association's address.</li>
+<li>Members opt out themselves with <em>No circulars by e-mail</em> under <em>My data</em>. The same tick keeps
+  them out of messages to the automatic groups. The choice, and the circulars they were sent, are part of
+  their data export.</li>
+<li>The worker sends the mails like invoices. The history records each circular (author, subject,
+  filter and the member numbers of the recipients, not the text) and each delivery, and the page
+  lists the circulars sent so far with how many were delivered.</li>
+</ul>
+<h2 id="online-membership-application">Online membership application</h2>
+<p>When the <strong>Online application</strong> module is switched on, anyone can apply at <code>/apply</code> (the settings
+page shows the full address to put on your website). The form asks for first and last name, street,
+postcode, place and e-mail (required), and optionally house number, phone, date of birth and the
+language for letters and e-mails; each category is shown with its fee, and there is room for a
+message to the board. The consent to the statutes is asked only when a statutes link is set, the
+consent to data processing always (with your privacy notice linked when you set one); the time of
+each consent is kept with the application. Spam is kept out by a hidden field, a minimum filling
+time and a limit per address, with no third-party service.</p>
+<figure><img alt="Application form" src="screenshots/en/22-apply.png" title="The public application form at /apply, with links to the statutes and privacy notice." /><figcaption>The public application form at /apply, with links to the statutes and privacy notice.</figcaption></figure>
+<ul>
+<li>The application appears as a member with status <em>Application</em> (the dashboard counts them). If
+  e-mail is set up, the applicant gets a confirmation and the association's address a notice.</li>
+<li>On their page the board <strong>accepts</strong> it with the entry date. The treasurer or an administrator can
+  at the same time invoice this year's fee (only when the category has one); a board member without
+  the treasurer role accepts without it, and the treasurer invoices later.</li>
+<li>If the e-mail address already belongs to a member, the public form says nothing (it must not
+  reveal who is a member), but the application shows a warning and can only be accepted once that
+  is cleared up.</li>
+<li><strong>Rejecting</strong> deletes the applicant's record (they never became a member, so there is nothing to
+  keep); the event log notes the rejection with the number only.</li>
+</ul>
+<figure><img alt="Open application" src="screenshots/en/23-application.png" title="An application on the member page: the board accepts it, optionally with the fee invoice, or rejects it." /><figcaption>An application on the member page: the board accepts it, optionally with the fee invoice, or rejects it.</figcaption></figure>
+<h2 id="groups-and-meetings">Groups and meetings</h2>
+<p>Working groups, teams and committees (the choir, the juniors, the summer-party committee) get their
+own space under <strong>Groups</strong>. The board creates a group and picks one or more <strong>leaders</strong>; the board
+or the leaders choose its members (leaders are always members). Leaders write to their group, plan
+its meetings and keep its member list; only the board renames a group, picks its leaders, sets its
+list address and deletes it. Members read the messages, answer the meetings and vote in date polls.
+Every member sees the groups they belong to; the group page shows the last 50 messages and the 20
+most recent past meetings.</p>
+<figure><img alt="Groups" src="screenshots/en/24-groups.png" title="'Groups': the hand-made groups and the automatic groups for all members, the board and each category." /><figcaption>'Groups': the hand-made groups and the automatic groups for all members, the board and each category.</figcaption></figure>
+<p>Besides the hand-made groups there are <strong>automatic groups</strong> that build themselves from the member
+list: <em>all members</em>, <em>the board</em> and one per membership category. Only the board writes to them.
+<em>The board</em> contains the current members whose login has the role <strong>Board</strong>; a treasurer or
+administrator without that role is not in it.
+Members who don't want circulars tick <em>No circulars by e-mail</em> under <em>My data</em>; messages from
+their own working groups always reach them.</p>
+<figure><img alt="A group" src="screenshots/en/25-group.png" title="A group seen by its leader: write a message, plan a meeting or a date poll, choose the members." /><figcaption>A group seen by its leader: write a message, plan a meeting or a date poll, choose the members.</figcaption></figure>
+<ul>
+<li><strong>Messages</strong> are kept in Zäme, so members who joined later can read them too. With the E-mail
+  module, the box <em>Also send to the group by e-mail</em> (ticked by default) mails a message, a new
+  meeting or date poll, a change, the date fixed from a poll and a cancellation to everyone in the
+  group with an address except the author, with the author's address as <em>Reply-To</em>. Untick it to
+  keep the message only in Zäme. The author of a message, or the board, can delete it; deleting a
+  group removes its messages and meetings from the app (the git history keeps them).</li>
+<li>A <strong>meeting</strong> has a title, date, start and end time, place and agenda. Members answer <em>yes</em>, <em>no</em>
+  or <em>maybe</em>, with a note if they like. <strong>Everyone in the group sees who answered what, with the
+  notes</strong>, so write in a note only what the group may read. Anyone in the group can print the
+  <strong>attendance list</strong> (<em>Print attendance list</em>): name, answer and a signature column, with three
+  empty lines for people who come unannounced. Every meeting can be added to a calendar app (<code>.ics</code>
+  file); invitations, changes and cancellations by e-mail carry the calendar file too.</li>
+<li>A <strong>date poll</strong> offers up to 20 dates. Everybody ticks the dates that suit them, the best date is
+  highlighted, and the leader fixes it with one click: the poll becomes a meeting and the group is
+  invited.</li>
+<li>A meeting can be a <strong>series</strong>: <em>weekly</em>, <em>every two weeks</em>, <em>monthly on the same date</em> or
+  <em>monthly on the same weekday</em> (the second Tuesday, the last Friday) until a date you choose, at
+  most 104 dates. Dates that don't take place (holidays) go into <em>Not on</em>. The group page shows the
+  next date, the calendar subscription lists every date, and the downloaded calendar file carries
+  the series as a repeat rule. Answers apply to the whole series; for a single changed date plan a
+  separate meeting.</li>
+</ul>
+<figure><img alt="A meeting" src="screenshots/en/26-meeting.png" title="A meeting seen by a member: details, add to calendar, my answer, everybody's answers." /><figcaption>A meeting seen by a member: details, add to calendar, my answer, everybody's answers.</figcaption></figure>
+<figure><img alt="Date poll" src="screenshots/en/27-poll.png" title="A date poll: each member ticks the dates that suit them; the leader fixes the date." /><figcaption>A date poll: each member ticks the dates that suit them; the leader fixes the date.</figcaption></figure>
+<p><strong>Dates</strong> lists the upcoming meetings and open polls of all your groups. There you create a personal
+<strong>calendar subscription</strong>: a private link that your phone, Outlook or Thunderbird subscribes to. It
+shows the meetings of all your groups (from three months back; date polls once a date is fixed), the
+<strong>general assemblies</strong> you were invited to and the <strong>events</strong> you signed up for, in your language,
+and stays up to date. The link is shown <strong>only once</strong>, when you create it: copy it or use <em>Subscribe
+in calendar</em>, and treat it like a password. <em>Create new link</em> stops the old one; the link also
+stops working when your login is deactivated.</p>
+<figure><img alt="Dates" src="screenshots/en/28-dates.png" title="'Dates': upcoming meetings of all my groups and the personal calendar subscription." /><figcaption>'Dates': upcoming meetings of all my groups and the personal calendar subscription.</figcaption></figure>
+<p>Groups, messages and meetings are plain YAML files in the data repository (<code>groups/&lt;key&gt;/</code>), and
+every change is a commit with its author, like everything else in Zäme.</p>
+<h2 id="events">Events</h2>
+<p>With the <strong>Events</strong> module on (it needs <em>Groups</em>, and is off until an administrator switches it
+on) the association announces its events (<em>Anlässe</em>): the annual concert, an open rehearsal, a
+course, the summer party. <strong>Events</strong> in the menu bar (for the board under <em>Association</em>) lists the upcoming events for every member, also
+those for members only; whoever manages events also sees the past ones.</p>
+<figure><img alt="Events" src="screenshots/en/40-events.png" title="'Events': upcoming events with free places, and the form for a new event." /><figcaption>'Events': upcoming events with free places, and the form for a new event.</figcaption></figure>
+<figure><img alt="An event" src="screenshots/en/41-event.png" title="An event: sign-ups with CSV export, your own reply, the public sign-up link, and cancelling or deleting the event." /><figcaption>An event: sign-ups with CSV export, your own reply, the public sign-up link, and cancelling or deleting the event.</figcaption></figure>
+<figure><img alt="Public sign-up" src="screenshots/en/42-signup.png" title="The public sign-up page: guests sign up without a login and agree to the privacy notice." /><figcaption>The public sign-up page: guests sign up without a login and agree to the privacy notice.</figcaption></figure>
+<ul>
+<li>An event has a title, date, start and end time, place, description and a number of <strong>places</strong>
+  (counted in people; 0 is no limit). With the <strong>waiting list</strong> on, sign-ups beyond the places wait
+  and move up first come, first served as soon as someone signs off, signs up fewer people or the event
+  gets more places. An optional <strong>sign-up deadline</strong> closes the list earlier than the start.</li>
+<li>Each event is organised by the <strong>association (board)</strong> or by one <strong>group</strong> (<em>Organised by</em>); the
+  board announces events for the association, the <strong>leaders of a group</strong> for the groups they lead.
+  Both see the <strong>sign-up list</strong> (name, e-mail, people, note, status), remove a sign-up and <strong>export
+  the list as CSV</strong> (for the caterer or the door).</li>
+<li>The event's page shows the <strong>public sign-up link</strong> to put on the website, a flyer or an e-mail.</li>
+<li><strong>Cancel event</strong> keeps the event and its list and can mail the cancellation to everyone signed up;
+  <strong>Delete event</strong> removes it with all sign-ups (git keeps the history).</li>
+<li><strong>Members</strong> sign up while logged in (with the number of people and a note), change the number
+  or sign off on the event's page. One sign-up is for 1 to 10 people; a member who wants more places
+  while others are on the waiting list waits their turn too. Their sign-ups appear in their calendar
+  subscription and in their data export.</li>
+<li>A <strong>public</strong> event also has a sign-up page <strong>without login</strong> at <code>/signup/&lt;event&gt;</code> (all public
+  events: <code>/signup</code>): guests give name, e-mail and the number of people and confirm the privacy
+  note. It is protected like the online application: a hidden field that only bots fill in, a form
+  that must be a few seconds old, and at most 10 sign-ups per address and hour. Members find a link
+  there to sign up with their login instead.</li>
+<li>With <strong>e-mail</strong> on, every sign-up gets a confirmation (with the event as calendar file) or the
+  note that it is on the waiting list; moving up and a cancellation of the event are mailed too.
+  Guests' mails carry a link to <strong>sign off</strong> themselves.</li>
+<li><strong>Privacy (DSG):</strong> the sign-ups of non-members are <strong>deleted automatically</strong> a number of days
+  after the event (<em>Settings</em>, default 30). The worker does this; the event keeps only how many
+  sign-ups there were, and the event log records the deletion (without names). Members' sign-ups
+  stay with the event, like their answers to meetings.</li>
+</ul>
+<h2 id="address-books">Address books</h2>
+<p>With the <strong>Address books</strong> module on (it needs <em>Groups</em>), every group has an <strong>address book</strong> to
+download as a vCard file (<code>.vcf</code>, vCard 4.0): open it on the phone, in Thunderbird or Outlook and
+the group's contacts are there. <strong>Address books</strong> in the menu bar (for the board under <em>Association</em>) lists the books you may download;
+a group's page links its own.</p>
+<figure><img alt="Address books" src="screenshots/en/43-address-books.png" title="'Address books': one vCard address book per group to download, and who may see your own contact details." /><figcaption>'Address books': one vCard address book per group to download, and who may see your own contact details.</figcaption></figure>
+<figure><img alt="Calendars and address books" src="screenshots/en/44-dav.png" title="'Calendars and address books': the connection to a CalDAV/CardDAV server; the password is stored encrypted and never shown again." /><figcaption>'Calendars and address books': the connection to a CalDAV/CardDAV server; the password is stored encrypted and never shown again.</figcaption></figure>
+<ul>
+<li><strong>Who sees whom.</strong> The board (everyone who sees the member list) gets every member of a group
+  with name, e-mail, phone and address, and one address book of all current members. Other
+  members of a group see only those who chose to share, and only what they chose.</li>
+<li><strong>Your choice, on the page <em>Address books</em></strong> (<em>Who sees my contact details?</em>): <em>only the board</em>
+  (the default), <em>my groups</em> (the working groups you are in, and the board) or <em>all members</em> (also
+  the automatic groups: all members, categories), and which details: e-mail, phone, address. When
+  you share, e-mail and phone are ticked by default, the address only if you add it; at least one
+  detail must be ticked. Only you can change it; the board cannot. Each change is a commit.</li>
+<li>Address books contain only what they need: never the birth date, notes, IBAN or anything
+  financial. A member who leaves disappears from all address books at once.</li>
+<li>The files are generated from the member list and read-only: corrections are made in Zäme, so
+  every change keeps its author.</li>
+<li>A group can have a <strong>list address</strong> (the part before the @, for example <code>festkomitee</code>), set on
+  the group's page by the board. Zäme does not deliver mail to it itself: it is handed to the
+  mail server together with the group's members.</li>
+</ul>
+<p><strong>Calendars and address books on a server (CalDAV/CardDAV).</strong> Instead of downloading files, the
+address books and the groups' calendars can go to a <strong>CalDAV and CardDAV server</strong> your
+association already has or likes: Nextcloud, Radicale, Baïkal, Stalwart, mailbox.org or any other
+standard one. Phones (iOS, Android with DAVx⁵) and mail programs (Thunderbird, Outlook with a
+plugin) then fetch them from there and stay up to date. An administrator sets it up under
+<strong>Administration → Calendars and address books</strong> (also linked from the <em>Address books</em> page):</p>
+<ul>
+<li><strong>Server address</strong> (the server or your account on it, for example
+  <code>https://cloud.example.ch/remote.php/dav</code>; a separate address for address books only if your
+  server has one), <strong>username</strong> and <strong>password</strong>. Use an <strong>app password</strong> that only works for
+  Zäme (in Nextcloud: Settings → Security): your main password then never sits in Zäme, and you
+  can revoke the access on the server at any time. Only <code>https://</code> addresses are accepted.</li>
+<li>The password is <strong>write-only</strong>: the page shows only <em>set on …</em>, never the password. Zäme stores
+  it encrypted, outside git and the backups, and never writes it into the event log or an error
+  message. Saving or removing the connection asks for <strong>your own Zäme password</strong> (and the code
+  of your authenticator app, if two-factor login is on). Leave the password field empty to keep the
+  stored one (same server and user only). If the server's key changed (after a move), the page asks
+  you to enter the password again.</li>
+<li><strong>Test the connection</strong> runs in the background: Zäme finds your calendars and address books by
+  itself (the standard discovery) and lists them. Then choose <strong>per group</strong> an existing
+  address book and calendar, <strong>create new</strong>, or <em>don't sync</em>; with <em>create one per group</em>, every
+  group without a choice gets its own. Each collection belongs to one group only (two groups
+  in one book would keep overwriting each other). The board's book <em>All members (board)</em> has everything;
+  a group's book only those members who share their details with the group (above).</li>
+<li>A group's <strong>calendar</strong> has its meetings from one year back (date polls once a date is fixed); the
+  calendar of <em>All members</em> also has the general assemblies the members were invited to and the
+  events.</li>
+<li><strong>One way only:</strong> Zäme writes and keeps what it writes up to date (shortly after each change,
+  and once a day in full). Something changed or deleted on the server is put back on the next
+  sync; corrections belong in Zäme. Zäme never touches entries it did not write, and when a
+  member leaves, their cards disappear. The page shows per group how many entries were written
+  and any error.</li>
+<li>Zäme writes with <strong>one account</strong>. Who may see the collections is set on the server with its
+  sharing settings: share <em>All members (board)</em> with the board only.</li>
+<li><em>Sync switched on</em> pauses and resumes the sync without removing the connection. <strong>Remove the
+  connection</strong>: Zäme stops syncing and forgets the password; what it wrote stays on the server.
+  Setting and removing the connection are recorded in the event log (the server's host, never the
+  password).</li>
+<li><strong>Hosted:</strong> if your hosting service provides the server, the connection is already set up and
+  shown read-only; you still choose the groups.</li>
+</ul>
+<p><strong>For operators.</strong> The network rules are yours: only the worker connects; https only; servers in
+a private network or on the same machine (a Radicale on the LAN) need <code>dav.allow_private</code>,
+plain http <code>dav.allow_http</code>; no redirects to other hosts. Instead of the page,
+<code>ZAEME_DAV__URL</code>, <code>ZAEME_DAV__USERNAME</code>, <code>ZAEME_DAV__PASSWORD</code> or the hosting call
+<code>PUT /api/instance/dav</code> set the connection (<a href="HOSTING.md">HOSTING.md</a>). <code>provider.kind: files</code>
+writes the same state (groups, accounts, list addresses, address books, calendars) into a folder
+instead, for a script of yours; administrators see the last sync on the <em>Address books</em> page and
+can start one. Background: <a href="ARCHITECTURE.md">ARCHITECTURE.md</a>.</p>
+<h2 id="general-assembly">General assembly</h2>
+<figure><img alt="General assembly" src="screenshots/en/35-assembly.png" title="'General assembly': agenda, attendance, votes and elections under Art. 67 ZGB, and approved minutes archived in git." /><figcaption>'General assembly': agenda, attendance, votes and elections under Art. 67 ZGB, and approved minutes archived in git.</figcaption></figure>
+<p>The general assembly is the supreme body of the association (Art. 64 ZGB). With the <strong>General
+assembly</strong> module on, the board prepares it under <strong>Association → AGM</strong>:</p>
+<ul>
+<li><strong>Plan</strong>: title, ordinary or extraordinary, date and time, place and notes for the invitation.
+  A new assembly can start with the usual agenda of an ordinary general assembly (minutes, annual
+  report, accounts and auditors' report, discharge, budget and fees, elections, motions, any other
+  business). Items (up to 40) are <em>information</em>, <em>vote</em> or <em>election</em>, can be moved up and down and
+  can carry a text, for example the wording of a motion or of a change to the statutes; each vote
+  can have its own majority. Members see an assembly only once they are invited; until then it stays
+  with the board.</li>
+<li><strong>Invite</strong>: <em>Sample invitation (PDF)</em> shows the letter first. One click then invites every current
+  member (active or resigning: they have a vote), by e-mail to everyone with an address (with the
+  E-mail module, the calendar file attached, in each member's language). The invitation is not a
+  circular: it also reaches members who ticked <em>No circulars by e-mail</em>. Afterwards print <em>Letters
+  for members without e-mail</em> or <em>Letters for everyone</em>, sorted by postcode. Zäme checks the
+  <strong>notice period</strong> (20 days unless the settings say otherwise, 0–180) and refuses a late invitation.
+  Each invitation, also a repeated one, is kept as its own document, exactly as sent. If the date,
+  place or agenda change afterwards, Zäme asks you to invite again.</li>
+<li><strong>Replies</strong>: members open the assembly, read the agenda and answer <em>I'm coming</em> or <em>Apologies</em>,
+  with a note if they like, until the day of the assembly. The board sees the answers and how many
+  are expected. Once invited, members see the next assembly on their <strong>Overview</strong> and in their
+  personal <strong>calendar subscription</strong>; a cancellation shows there too.</li>
+<li><strong>Attendance list</strong>: once invited, <em>Attendance list for signing (PDF)</em> prints every member with
+  a vote, numbered, with place, answer and an empty <strong>signature column</strong>, and lines for the number
+  present and the guests at the end, to lay out at the door.</li>
+<li><strong>Attendance</strong>: on the day, tick who is present (the answers are filled in) and count the guests
+  without voting rights.</li>
+<li><strong>Decisions</strong>: for each vote or election, enter the yes, no and abstain counts; Zäme refuses more
+  votes than voting members present and shows the result the majority rule gives:
+  <em>majority of the members present</em> (the default, Art. 67 ZGB: more than half of those present must
+  say yes, so abstentions count like no), <em>majority of votes cast</em> (more yes than no, abstentions
+  don't count) or <em>two thirds</em> (of the yes and no votes). A different result, for example a casting
+  vote, needs a note. Only items that were on the invitation can be decided (Art. 67 para. 3 ZGB); an
+  item renamed afterwards counts as new, and after a change of date or time nothing can be recorded
+  until the members are invited again. Until the minutes are approved, a decision can be <strong>changed or
+  removed</strong>; once decisions are recorded, the date can no longer change.</li>
+<li><strong>Cancel the assembly</strong> while no decision is recorded; the invited members get the cancellation
+  by e-mail if you like. A cancelled assembly stays in the list with its invitations.</li>
+<li><strong>Minutes</strong>: Zäme prepares a draft with attendance and all decisions; add the chair, the
+  minute-taker and the discussion. When approving them, enter the date they were approved (by the
+  board or the next assembly, as your statutes say). Once the minutes are <strong>approved</strong>, the assembly
+  is closed and can no longer be changed.</li>
+</ul>
+<p>Members see the invitations, the agenda, the decisions and the approved minutes (also as PDF);
+the minutes draft stays with the board. Invitation and minutes are Markdown files under
+<code>documents/&lt;year&gt;/assembly/</code>, the assembly itself <code>assembly/&lt;id&gt;.yaml</code>, each change a commit.</p>
+<h2 id="expense-claims">Expense claims</h2>
+<figure><img alt="Expense claims" src="screenshots/en/36-expenses.png" title="'Expense claims': submitted and approved claims with receipts, ready to export as an ISO 20022 pain.001 payment file." /><figcaption>'Expense claims': submitted and approved claims with receipts, ready to export as an ISO 20022 pain.001 payment file.</figcaption></figure>
+<p>With the <strong>Expenses</strong> module on, every member finds <strong>Expenses</strong> in the menu: date, amount,
+what it was for and the receipt (a PDF or a phone photo, made small like every receipt). Members
+see only their own claims, with their status (<em>submitted</em>, <em>approved</em>, <em>paid</em>, <em>rejected</em> with the
+reason, <em>withdrawn</em>). For the payment, the member enters their <strong>IBAN</strong> under <em>My data</em>; Zäme checks it.
+As long as a claim is not decided, the member can <strong>withdraw</strong> it (a typo, a receipt that belongs
+elsewhere); nothing is booked, the claim keeps its number and stays on file as <em>withdrawn</em>.</p>
+<p>Every new claim shows on the treasurer's <strong>dashboard</strong> in the card <em>Open expense claims</em> (the
+claims to check, with links, and the approved ones still to pay). With the E-mail module on, the
+treasurers also get a short <strong>e-mail</strong> with a link to the claim (in their own language; when no
+treasurer login has an e-mail address, the association's address gets it).</p>
+<p>The treasurer opens <em>Bookkeeping → Expenses</em> (board and auditors can read along):</p>
+<ul>
+<li><strong>Approve</strong>: pick the expense account, the booking date and, if there are projects, the
+  project. Zäme books <em>expense to liabilities
+  towards the member</em> (<code>Liabilities:2000-…:&lt;member number&gt;</code>), with the receipt as the voucher of
+  the booking. Until it is paid, the amount shows as a liability in the balance sheet.</li>
+<li><strong>Reject</strong> with a reason, which the member sees. Nothing is booked; the receipt stays on file.</li>
+<li><strong>Payment file</strong>: one click downloads a <strong>pain.001</strong> file (ISO 20022, Swiss Payment Standards)
+  with every approved, unpaid claim whose member has an IBAN, debited to the association's
+  account (not the QR-IBAN). Upload it in the e-banking and release the payments there; Zäme pays
+  nothing by itself. The file asks the bank for one booking per claim, so each payment shows up
+  on its own in the statement. You choose the <strong>IBAN to debit</strong> (offered: the association's IBAN and
+  those the bank import remembered; a QR-IBAN is refused because it can only receive) and the
+  <strong>execution date</strong> (today or later). Approved claims whose member has no IBAN are listed and left
+  out of the file. The file needs the association's address and a two-letter country code (CH) in
+  <em>Settings</em>, and works in CHF or EUR.</li>
+<li><strong>Book the payments</strong> once the bank has made them: with the Bank import module, simply import
+  the statement; Zäme recognises each payment by its claim number (or amount and IBAN) and books
+  it. Or by hand: tick the claims, pick the bank account and the date. One booking per claim; the
+  claim is then <em>paid</em>.</li>
+</ul>
+<p>Like invoices, the status comes from the bookings: reversing the payment makes a claim unpaid
+again. Reversing the approval cancels it, but only while it is unpaid: for a claim already paid out,
+reverse the payment first. A treasurer who approves or pays their own claim may
+do so (often one person keeps the books), but for the auditors the claim is marked <em>self-approved</em>
+or <em>self-paid</em> in the list and on the claim. A treasurer can also enter a claim for a member. The
+claims are stored as <code>expenses/&lt;number&gt;.yaml</code>, the receipts under <code>documents/&lt;year&gt;/expenses/</code>.</p>
+<h3 id="billing-work-external-people">Billing work, external people</h3>
+<p>Under <em>Expenses</em> you choose what you bill: <strong>expenses</strong> (money spent, with the receipt) or
+<strong>work</strong>: the date, what work, the <strong>hours</strong> and an <strong>hourly rate</strong> (the amount is then hours ×
+rate) or an amount directly. Your own bill (PDF or photo) can be attached; without one, Zäme makes
+a <strong>work report</strong> PDF from the details, which is the voucher of the booking (Art. 957a OR). The
+bill goes the same way as expenses: approve (any expense account, e.g. fees), payment file,
+payout. The booking and the transfer say <em>work</em> instead of <em>expenses</em>.</p>
+<p>Whoever bills says whether they are <strong>self-employed</strong> (registered with the AHV). If not, Zäme
+shows the treasurer a note before approving: the payment is then a wage. Up to CHF 2,500 a year,
+AHV contributions are only settled at the person's request; above that it belongs in payroll
+(module <em>Employment &amp; pay</em>). The limit does not apply to associations with dance or theatre
+productions, orchestras or schools in the arts. Next to the note is what the person has already
+billed for work in the same year.</p>
+<p><strong>External people.</strong> Someone who works for the association, lent it money or is otherwise paid by
+it without being a member is entered by the board as a member record with the status <strong>External
+(not a member)</strong> and gets a login like any member. External people see <em>My data</em> (with the IBAN
+for payouts) and <em>Expenses</em>, and bill expenses and work there. They do not count as members: no
+fee invoice, no general assembly (no invitation, agenda or minutes), no documents for members
+(only the statutes in force), no circulars (unless the filter <em>External</em> is chosen), not in the
+automatic groups <em>All members</em> and the categories. The member list shows them with the filter
+<em>External</em> or <em>All</em>. The board can add them to other groups, and an external person with the board
+role (a board member who is not a member of the association) is in the group <em>Board</em>. When the work ends, the board enters the <strong>leaving
+date</strong>; the retention period then counts from it as for former members.</p>
+<h2 id="donations">Donations</h2>
+<figure><img alt="Donations" src="screenshots/en/37-donations.png" title="'Donations': yearly totals per donor (members and external donors), booking form and PDF donation receipts." /><figcaption>'Donations': yearly totals per donor (members and external donors), booking form and PDF donation receipts.</figcaption></figure>
+<p>With the <strong>Donations</strong> module on, <em>Bookkeeping → Donations</em> shows the donations of a calendar year
+(the tax year) per donor, and every donation one by one.</p>
+<ul>
+<li><strong>Book a donation</strong>: pick the donor, the date, the amount, the account the money came in on and
+  the income account (by default <em>3100 Donations and patron contributions</em>), optionally a text and a
+  project. Each donation is an ordinary booking marked as a donation; a wrong one is reversed on its
+  voucher and then no longer counts.</li>
+<li><strong>Donors</strong> are members or <strong>external donors</strong>: people or organisations who are not members,
+  entered under <em>Donors</em> with name and address (<code>donors/D0001.yaml</code>). Their details are visible to
+  whoever may see the member list (board, treasurer, administrator), not to the auditors and not to
+  members; the auditors see the donations with names and amounts and can print the receipts issued (as vouchers, like invoices). Once the retention period of the
+  settings has passed since the last donation, an external donor's details can be deleted; the
+  bookings keep the name, as the books must.</li>
+<li><strong>Donation receipt</strong>: one PDF letter per donor and year with every donation, the total, the note
+  that they were given without anything in return, and the <strong>tax exemption text</strong> from the
+  settings, signed by the person named there. Without that text the letter is only a thank-you:
+  donations are tax-deductible only for associations the cantonal tax office has exempted.</li>
+<li><strong>Issuing</strong>: a receipt goes to the tax office, so its number always stands for the same letter.
+  <em>Issue receipts</em> gives every donor of the year who has none (or an outdated one) a numbered
+  receipt (<code>2026-D0001</code>), dated as you choose; a minimum amount leaves out small donors (many
+  cantons only allow a deduction from CHF 100 a year). The worker then stores each PDF <strong>once</strong> as
+  a voucher under <code>documents/&lt;year&gt;/donations/</code>, and printing it again always gives that file.
+  Until a receipt is issued, its link gives a <strong>draft</strong>, marked as such and without a number.
+  Single donors can be issued from their row or their donor page.</li>
+<li><strong>Corrections</strong>: a donation reversed or added after issuing makes the receipt <strong>outdated</strong> (it
+  still prints as it went out). <em>Issue again</em> gives a new number (<code>2026-D0001-2</code>) that <strong>replaces</strong>
+  the old one; both stay in the list of issued receipts with their state (valid, outdated,
+  replaced by …, withdrawn), each with its PDF. If every donation of the year was reversed, issuing
+  again <strong>withdraws</strong> the receipt: it is marked as withdrawn (the archived PDF stays as it went
+  out), its link no longer offers it, and you tell the donor. The donor page shows such a year as
+  <em>all reversed</em> with a <strong>Withdraw</strong> button of its own. A receipt left outdated because its
+  new total is below the minimum of the run is named in the message, not withdrawn.</li>
+<li><strong>Batch print</strong>: after issuing, <em>Open the receipts just issued</em> gives those in one PDF with a
+  cover page, sorted by postcode; <em>Print all issued receipts</em> gives every receipt of the year still
+  standing and matching the books (issue the outdated ones again first).</li>
+<li>Members who donated find their <strong>own receipts</strong> under <em>My data</em> (the issued one, else a draft);
+  the member page links to the member's donations. The donations and the receipts issued are part
+  of the member's personal data export.</li>
+</ul>
+<h3 id="supporters">Supporters</h3>
+<p>Under <em>Donations → Supporters</em> the treasurer sets <strong>levels</strong>: key, label, minimum amount, period in
+months (default 12) and optionally a <strong>project</strong>. A donor has a level when they gave at least the
+amount in the period; with a project only donations on that project count, for example for a
+working group. Zäme works the level out from the donation bookings (a reversed donation does not
+count) and shows who has which level and <strong>until when</strong> it holds unless they give again. The level
+is also on the donor's page.</p>
+<p>Other systems of the association read the same list with an <strong>API token</strong> (scope <em>read the books</em>,
+module <em>API tokens</em>): <code>GET /api/donations/supporters</code> gives per donor the name, organisation,
+level, counted amount and the last day it holds; the e-mail address only when the token may also
+<em>see the member list</em> (like the donors' addresses). The website or platform of a working group can then,
+for example, give an organisation that donated its <em>supporter</em> status and what goes with it. Zäme
+itself sends nothing out.</p>
+<h2 id="twint">TWINT</h2>
+<p>With the module <strong>TWINT</strong>, Zäme shows the association's TWINT codes where people pay and books what
+comes in through them. Zäme does not make TWINT codes itself: TWINT has no public interface for it.
+The association makes the <strong>QR code (sticker)</strong> or <strong>payment link</strong> for free in the TWINT portal
+or with TWINT's offer for clubs (it pays a fee per payment, about 1.3%), best <strong>one per purpose</strong>:
+a cake sale, the summer party, donations, a working group.</p>
+<ul>
+<li><strong>Enter a code</strong> (<em>Bookkeeping → TWINT</em>): name, payment link (Zäme draws the QR code from it) or
+  TWINT's picture or PDF, optionally a <strong>group</strong> or an <strong>event</strong>, the <strong>income account</strong> (suggested:
+  event income for an event, else donations) and a <strong>project</strong>. The treasurer sets account and
+  project.</li>
+<li><strong>Groups and events</strong>: a group's leaders and whoever organises an event add a code on its page
+  themselves (without choosing account and project). The group's members see it there; an event
+  shows it to every login and, when public, on the public sign-up page.</li>
+<li><strong>Poster</strong>: <em>To print (PDF)</em> gives an A4 page with the association's name, the code's name and a
+  large QR code for the stall or the till. On a phone, <em>Pay with TWINT</em> opens the app directly.</li>
+<li><strong>Book a payout</strong> (<em>TWINT payouts</em>): TWINT pays out one sum weekly (or daily), fees already taken
+  off; the split is in the statement in the TWINT portal. The treasurer enters per code the <strong>gross
+  amount</strong> and the <strong>fee</strong> and uploads the statement as the voucher. Zäme books per code <em>1090 TWINT
+  (clearing account) and 6900 financial expenses to the income account</em>, with the code's project;
+  the clearing account is opened the first time. The <strong>bank import</strong> suggests the same clearing
+  account for TWINT's credit; it is then back at zero (<em>Not at the bank yet</em> shows the rest).</li>
+<li>A code no longer used is <strong>archived</strong>, not deleted: its bookings refer to it. The codes are stored
+  as <code>twint/&lt;number&gt;.yaml</code>, their pictures under <code>twint/images/</code>, the statements under
+  <code>documents/&lt;year&gt;/twint/</code>.</li>
+</ul>
+<h2 id="employment-and-pay">Employment and pay</h2>
+<figure><img alt="Employment &amp; pay" src="screenshots/en/45-employment.png" title="'Employment &amp; pay': employments, open drafts and payouts, and the deadlines for the wage declaration and salary certificates." /><figcaption>'Employment &amp; pay': employments, open drafts and payouts, and the deadlines for the wage declaration and salary certificates.</figcaption></figure>
+<figure><img alt="A payslip" src="screenshots/en/46-payslip.png" title="A payslip: gross wage, AHV/IV/EO and ALV deductions, net wage, the association's contributions, and correcting a paid payslip." /><figcaption>A payslip: gross wage, AHV/IV/EO and ALV deductions, net wage, the association's contributions, and correcting a paid payslip.</figcaption></figure>
+<figure><img alt="The pay year" src="screenshots/en/47-employment-year.png" title="The year: figures per person for the wage declaration to the compensation office (PDF, CSV) and the salary certificates." /><figcaption>The year: figures per person for the wage declaration to the compensation office (PDF, CSV) and the salary certificates.</figcaption></figure>
+<p>Many associations pay a few people a little money: the conductor, a trainer, the person who cleans
+the club house. With the <strong>Employment &amp; pay</strong> module on (it is off until an administrator switches
+it on, also in older data directories), the treasurer keeps their pay in Zäme, with the Swiss rules
+that go wrong most often in spreadsheets. Menu <strong>Finances → Pay</strong> (treasurer, auditors, administrator; the rest
+of the board sees only the bookings in the journal, with name and total):</p>
+<ul>
+<li><strong>The pages</strong>: <em>Pay</em> has four tabs: <strong>Employments</strong> (the list, <em>Add employment</em>), <strong>Pay run and
+  payout</strong>, <strong>Year, wage declaration, salary certificates</strong> and <strong>Settings and rates</strong>. The overview
+  also shows the open drafts, the payslips booked but not paid yet (with their total) and the
+  <strong>deadlines</strong>: the wage declaration to the compensation office by 30 January, the salary
+  certificates to the employees by 31 January. A new employer registers with a compensation office
+  within 30 days of the first employment.</li>
+<li><strong>Is this a job?</strong> Before a new employment, three questions: only real costs or flat expenses
+  within the usual limits are expenses (an expense claim or an ordinary booking); a self-employed
+  musician booked for one concert sends an invoice; anything else paid for the work is AHV wage,
+  also when it is called an allowance or a fee.</li>
+<li><strong>Settings and rates → The association as employer</strong> (treasurer, administrator): the kind of
+  association (<strong>culture</strong>, <strong>sport</strong> or other: it decides the small-wage and sport UVG rules), the
+  procedure (<strong>ordinary</strong> or <strong>simplified</strong>), the compensation office and your member number there,
+  the canton, the family compensation fund, the accident insurer and policy, the pension fund (empty:
+  nobody in the BVG), who signs the salary certificate (field I), the expense regulation (field 15),
+  the <strong>wage account</strong> (default 5000) and whether <strong>the association pays the NBU premium</strong> (otherwise
+  it is deducted from the wage).</li>
+<li><strong>Rates per year</strong> (<code>employment/rates/&lt;year&gt;.yaml</code>, on the same page) start from the shipped
+  defaults, each with its source (Merkblatt 2.01, 2.04, 2.07, the Federal Council's amounts for
+  2027); the treasurer enters what the compensation office and the accident insurer set (FAK,
+  administration costs, BU, NBU). For a year without defaults last year's values are taken, with a
+  warning to check them. <em>Restore defaults</em> takes back the shipped values but keeps those of the
+  office and the insurer. A booked payslip keeps the rates it used.</li>
+<li><strong>Employments</strong> of members or of external persons (<code>employment/people/P0001.yaml</code>, with name,
+  address, birthdate and IBAN): function, start and end, pay per month, per hour (with an optional
+  holiday supplement shown on its own line), per event or as a yearly allowance, hours per week,
+  AHV number, the IBAN for the wage (taken from the person when left empty), BVG amounts from the
+  pension fund, a project. Further fields: the <strong>expected hours or events per year</strong> (with the rate
+  they give the expected yearly wage, which decides the small-wage and BVG rules), the day the
+  <strong>reference age</strong> is reached when it is not the 65th birthday (women of the transition years under
+  AHV 21), <em>waives the allowance past reference age</em>, <em>subject to withholding tax (ordinary
+  procedure)</em>, the salary certificate boxes <strong>F</strong> (free transport) and <strong>G</strong> (canteen), <strong>informed in
+  writing on</strong> (Art. 330b CO) and an internal note. The AHV number and the wage IBAN are in the
+  employment, not in the member file the board reads; the person of an employment never changes.
+  When function, pay, hours or start and end change, Zäme reminds you to give the person the new
+  terms in writing and enter the date. <strong>Hours and events</strong> are entered per employment and day.</li>
+<li><strong>Pay run</strong> (<em>Pay run and payout</em>): pick the month and the payment date (empty: the last day of
+  the month); <em>Create drafts</em> makes one draft per running employment: the monthly wage, the hours or
+  events of the month, a yearly allowance in December or in the month the employment ends. An
+  employment that already has a payslip for that month, or no hours or events, is skipped and named.
+  A single payslip is made on the employment's page (<em>Create a payslip</em>). Each draft shows its
+  computation and its warnings and can be changed line by line (period, payment date, wage, holiday
+  pay, board fees, irregular payments, other payments, expenses, withholding tax), then <em>Save and
+  recompute</em>; <em>PDF (draft)</em> shows it, <em>Discard</em> throws it away. Book drafts one by one (<em>Save and
+  book</em>) or together (<em>Book selected</em>; a draft that may not be booked is not ticked). A payslip gets
+  the next number (<code>L2026-0001</code>) only when it is booked, so the numbers have no gaps. The period may
+  lie in the year before (December paid in January): the payslip counts for the year it is paid,
+  with a note to check with the compensation office.</li>
+<li><strong>The computation</strong> follows the rules for associations, every amount rounded to 5 Rappen:
+  AHV/IV/EO and ALV (ALV up to its ceiling), from 1 January after the 17th birthday; from the month
+  after the reference age (the 65th birthday, or the date entered in the employment) no ALV and the
+  allowance of CHF 1'400 a month counted year to date (unless waived); <strong>small wages</strong> of up to
+  CHF 2'500 a year without contributions, unless the employee asks for them or more is expected,
+  and the payslip that takes the year above it makes the whole year liable and catches up the
+  earlier contributions (a box on the draft lets <strong>the association carry the person's share of the
+  catch-up</strong>); never for <strong>culture</strong> associations (choirs, orchestras, theatre, dance, museums):
+  there contributions are due from the first franc; NBU from 8 hours a week; FAK, administration
+  costs and BU from the employer; BVG as fixed amounts; 5% withholding tax in the <strong>simplified
+  procedure</strong>. On a small wage no UVG premiums are charged; the person is insured all the same.</li>
+<li><strong>Contributions on a small wage</strong>: the employee's request is recorded on the employment page with
+  its date (an informal request is enough); contributions are charged from that day on, not back,
+  and the record cannot be undone.</li>
+<li><strong>Warnings</strong> on each draft and payslip (and in the pay run's list of drafts): the year passed
+  CHF 2'500, the BVG threshold, the simplified-procedure limits, the sport UVG limit, a possible family
+  allowance claim, ordinary withholding tax, no IBAN for the payout, a <strong>negative payout</strong> (the person
+  owes the association the amount: book the repayment as a payment), a period in the year before,
+  hints for people under 18, past reference age and in culture associations, the Art. 330b CO
+  information not given within a month. The overview and the dashboard show the general ones: no
+  accident insurer, culture association, rates missing (counted as 0) or copied from last year, a
+  birthdate or AHV number missing. A missing <strong>birthdate blocks</strong> booking: the age rules need it.</li>
+<li><strong>Bookings</strong>: one booking per payslip (<em>wage, social insurance expense / social insurance,
+  accident insurance, pension fund, withholding tax and what is owed to the person</em>,
+  <code>Liabilities:2000-…:&lt;person&gt;</code>); the accounts 5700, 5800, 2270, 2271, 2272 and 2279 are opened on
+  first use. The bookings carry no document, so the journal never shows the breakdown. When you pay a
+  bill of the compensation office (AHV/IV/EO, ALV, FAK), the accident insurer, the pension fund or the
+  withholding tax, book it under <em>Pay run and payout → Bill of the compensation office or insurer
+  paid</em> (amount, money account, date and a text such as <em>Advance invoice Q1</em>); it lowers the matching
+  liability.</li>
+<li><strong>Payout</strong> as for expense claims: a <strong>pain.001</strong> file with every booked, unpaid payslip (the payslip
+  number is the end-to-end reference); payslips without an IBAN are listed apart and left out, and
+  the execution date can't lie in the past. The <strong>bank import</strong> recognises the payouts by that number
+  or by amount and IBAN; or book them by hand, also one by one on the payslip's page (<em>Book the
+  payout</em>).</li>
+<li><strong>Corrections</strong>: a booked payslip is never edited. Not paid yet: <em>Correct</em> reverses its booking
+  and opens a new draft. Already paid: a correction payslip with the old lines negated and the right
+  ones; the difference is paid out (a paid payslip's booking can't be reversed in the journal until
+  its payout is reversed). A correction gives back contributions on the amount it takes away (AHV,
+  ALV and UVG only down to what the year still owes, the ceilings included) and books no BVG again:
+  the fund's monthly amounts were booked with the payslip. A year back at or below CHF 2'500 after
+  contributions stays liable, with a warning that the compensation office decides.</li>
+<li><strong>Payslip PDF</strong> in the person's language (the written statement of Art. 323b CO), archived once
+  by the worker under <code>documents/&lt;year&gt;/employment/</code> as the voucher.</li>
+<li><strong>The year</strong>: a summary per person, the <strong>AHV wage declaration</strong> (PDF and CSV, in the order the
+  compensation offices ask for; small wages listed apart) with <em>mark as submitted</em>, and the figures
+  of every <strong>salary certificate</strong> (Form 11) in the official field order, to copy onto the form or
+  into the ESTV's fillable certificate. The figures also come as a PDF per employment and year (in
+  the person's language, also from the employment page). A person with several employments gets one
+  sheet each, marked <em>one of n salary certificates</em>; the expense regulation goes into field 15; in
+  the cantons BS, BE, FR, JU, NE, SO, VD and VS the sheet reminds you that the canton wants a copy.
+  The sheet is not the certificate itself.</li>
+<li><strong>Employees with a login</strong> find their payslips and certificate figures under <em>My data</em> and the
+  newest payslip on the dashboard (<em>My pay</em>). The treasurer, auditors and the administrator see a
+  <strong>Pay</strong> card there with the main warnings, the drafts and the wages not paid yet. External persons
+  have no login; they get paper or the PDF.</li>
+<li><strong>Privacy and retention</strong>: no API token reads payroll. The member's export (Art. 25 DSG) has their
+  employments, payslips and entries, also while the module is off. An external person's data is a
+  JSON file the treasurer can only fetch from the address <code>/api/employment/people/P0001/export</code>; the
+  app has no button for it, and an external person's details can't be changed or deleted in
+  the app. Payroll data is kept until 31 December of the tenth year after the last payslip
+  (Art. 958f OR): until then, and while an employment is still running, the person can't be deleted.
+  The bookings stay in any case. Anyone allowed <em>Data &amp; backup</em> downloads the whole data directory,
+  payroll included.</li>
+</ul>
+<p>Not in the module: ELM/Swissdec transmission, ordinary withholding tax by cantonal rates (only a
+manual line with a warning), BVG computation, sick pay and family allowance payouts, the official
+Form 11 layout. Beyond a few employees, a payroll program or a fiduciary is the better choice.</p>
+<h2 id="documents">Documents</h2>
+<p>With the <strong>Documents</strong> module on, the association keeps its statutes, regulations, minutes, annual
+reports and other documents in one place (<em>Documents</em> in the menu bar, for the board under <em>Association</em>). Each document has a number
+(<code>DOK0001</code>), a title, a kind (statutes, regulations, minutes, annual report, other), a date (adopted,
+the meeting) and a visibility: <strong>board only</strong> or <strong>all members</strong>.</p>
+<figure><img alt="Documents" src="screenshots/en/39-documents.png" title="'Documents': statutes, regulations and minutes with their versions, for the board or for all members." /><figcaption>'Documents': statutes, regulations and minutes with their versions, for the board or for all members.</figcaption></figure>
+<ul>
+<li><strong>Uploading</strong>: the board files a document with its first file and an optional note such as
+  <em>adopted by the general assembly</em>. Accepted are PDF, ODT/ODS/ODP, DOCX/XLSX/PPTX, DOC/XLS, TXT,
+  Markdown, PNG and JPG, up to 15 MB. PDFs, pictures and TXT files open in the browser, the others
+  are downloaded.</li>
+<li>The list can be searched by title or file name and filtered by kind and by archived or not. The
+  board can change a document's title, kind, date and <strong>visibility</strong> later on its page (for example
+  to show approved minutes to all members).</li>
+<li><strong>New versions</strong> keep the old ones: on the document's page, <em>Upload a new version</em> (with a new
+  date, for revised statutes). Every version stays listed with its date, file, who uploaded it and
+  when, and can still be opened; each upload is also a commit in the data repository (the board sees
+  them as the change history on the page).</li>
+<li><strong>Members</strong> see the documents shown to all members, with their earlier versions. Board documents
+  are only seen by the board and administrators (the permission <em>File association documents and
+  read the board's</em>); to everyone else they don't exist.</li>
+<li><strong>Archiving</strong> instead of deleting: a regulation that no longer applies is archived. It keeps its
+  versions and history and can be taken back; until then it gets no new version.</li>
+<li><strong>Statutes in force</strong>: the newest statutes for all members that are not archived. Under
+  <strong>Settings → Statutes &amp; law</strong> the statutes link can point to them instead of a web address; the
+  public online application form then links to them too, and an application keeps the link to the
+  version the applicant confirmed. While the settings link them, their address works without a
+  login, so it can also be linked from the association's website.</li>
+<li>Files are part of the data repository, so of every backup and <code>git clone</code>.</li>
+<li><strong>General assemblies</strong>: with the General assembly module on, the page also lists every
+  invitation as it was sent and the minutes (kept under <code>documents/&lt;year&gt;/assembly/</code>), read-only:
+  members see the invitations and the approved minutes, the board also minutes still in draft.
+  They are changed on the assembly's page.</li>
+<li>The documents for all members are also on <strong>My data</strong>, and the newest ones on the dashboard.</li>
+</ul>
+<h2 id="api-tokens">API tokens</h2>
+<p>With the <strong>API tokens</strong> module on (off by default), another program can read data from Zäme
+without a password: a spreadsheet that pulls the member list, a script that exports the journal,
+the association's website showing the number of members. Board members, treasurers and
+administrators find <strong>API tokens</strong> under <strong>Administration</strong>.</p>
+<figure><img alt="API tokens" src="screenshots/en/48-tokens.png" title="'API tokens': read-only access for another program, limited to the chosen areas and an expiry date." /><figcaption>'API tokens': read-only access for another program, limited to the chosen areas and an expiry date.</figcaption></figure>
+<ul>
+<li><strong>Creating</strong>: a name (<em>member list for the website</em>), what the token may read (<em>See the member
+  list</em>, <em>Read bookkeeping and reports</em>: only read permissions your own login has) and an expiry
+  date (90 days suggested, at most 366). The token is shown <strong>once</strong>, with an example request;
+  Zäme keeps only a fingerprint (SHA-256 hash) of it, in <code>.zaeme/tokens.json</code> on the server, never
+  in git or a backup.</li>
+<li><strong>Using</strong>: the program sends <code>Authorization: Bearer &lt;token&gt;</code> with each request, e.g.
+  <code>curl -H "Authorization: Bearer zaeme_…" https://verein.example.ch/api/members</code>. A token answers
+  <strong>GET requests only</strong>, and only on the pages of its permissions (member list and CSV export,
+  journal, reports, invoices list …). With <em>Read bookkeeping and reports</em> it also reads an
+  invoice and its PDF; with <em>See the member list</em> the documents for all members, the general
+  assemblies the members see and the groups of the login that created it. A token never has the
+  board's managing rights there: no board documents, no assembly still being planned, no group
+  the login is not in. Any change (POST, PUT, DELETE) with a token is refused (<code>403</code>), as are your
+  own data, the dashboard and the personal data export.</li>
+<li><strong>Never more than the login</strong>: a token reads with the permissions of its scope that the login
+  that created it <em>still</em> has. It <strong>ends for good</strong> (<code>401</code>, <em>ended</em> in the list) when that login's
+  password changes (also with a reset link), when two-factor login is switched on, off or reset,
+  or when the login loses the role that may create tokens. A deactivated or deleted login's tokens
+  answer <code>401</code> too (<em>Login inactive</em> in the list), as do expired and revoked ones. A program that
+  keeps sending wrong tokens is blocked for 15 minutes (<code>429</code>). Expired and ended tokens stay listed until revoked, but no
+  longer count toward the limit of 20 tokens per login.</li>
+<li><strong>The list</strong> shows each token with what it may read, its expiry date and when it was <strong>last
+  used</strong>. <em>Revoke</em> ends it at once. Administrators see and revoke the tokens of all logins (for
+  example when someone leaves the board).</li>
+<li><strong>Audit trail</strong>: creating and revoking are events in the association's log (<code>token-created</code>,
+  <code>token-revoked</code>, with the token's number and name, never the token) and commits in the data
+  repository. The personal data export lists your tokens with their last use.</li>
+<li>Switching the module off stops all tokens at once; they work again when it is switched on.
+  After restoring a backup on another server the tokens are gone and have to be created again.</li>
+</ul>
+<h2 id="annual-accounts-and-year-end-closing">Annual accounts and year-end closing</h2>
+<figure><img alt="Annual accounts" src="screenshots/en/13-annual-accounts.png" title="Annual accounts: income statement and balance sheet, each with prior-year figures, plus signature lines for the treasurer and auditor." /><figcaption>Annual accounts: income statement and balance sheet, each with prior-year figures, plus signature lines for the treasurer and auditor.</figcaption></figure>
+<p><strong>Annual accounts</strong> shows, for any fiscal year:</p>
+<ul>
+<li>the <strong>income statement</strong> with prior-year comparison,</li>
+<li>the <strong>balance sheet</strong> with prior-year comparison and the result for the year,</li>
+<li>the <strong>result per project</strong>, once there are projects (see <a href="#projects-cost-centres">Projects</a>),</li>
+<li>signature lines for the treasurer and auditor.</li>
+</ul>
+<p>Use <strong>Print / PDF</strong> for the auditors and the general assembly. For a year still in progress,
+the report is marked <em>provisional</em>.</p>
+<h3 id="budget">Budget</h3>
+<figure><img alt="Budget" src="screenshots/en/29-budget.png" title="'Budget': planned income and expenses per account next to last year's budget and actuals." /><figcaption>'Budget': planned income and expenses per account next to last year's budget and actuals.</figcaption></figure>
+<p>With the <strong>Budget</strong> module on, <em>Bookkeeping → Budget</em> (also linked from the annual accounts) shows
+one fiscal year's budget per income and expense account, next to last year's budget and last
+year's actual figures. The treasurer enters the amounts (positive numbers, expenses too; empty
+fields count as 0) and saves; the totals and the planned result are worked out on saving. The year
+picker also offers the coming year, so the budget can be prepared for the general assembly.</p>
+<ul>
+<li><strong>Copy last year's budget</strong>: for a year without a budget, one click takes over last year's
+  amounts as a starting point (accounts closed since are left out). Adjust and save.</li>
+<li>In the <strong>annual accounts</strong>, the income statement then gets two more columns: <em>Budget</em> and
+  <em>Variance</em> (actual minus budget). Less income or more expense than planned is shown in red. For
+  a year still in progress, the budget still is the one for the whole year.</li>
+<li>The budget is a plan, not a booking: it is stored as <code>budget/&lt;year&gt;.yaml</code> (account: amount) in
+  the data repository, one commit per change, and the ledger stays untouched. The budget of a
+  closed fiscal year can no longer be changed. Board and auditors can read it, the treasurer edits it.</li>
+</ul>
+<figure><img alt="Year-end closing" src="screenshots/en/14-year-close.png" title="Year-end closing checks the books before locking the period." /><figcaption>Year-end closing checks the books before locking the period.</figcaption></figure>
+<p><strong>Year-end closing</strong> first checks that:</p>
+<ul>
+<li>the books contain no errors,</li>
+<li>the fiscal year is over,</li>
+<li>the balance sheet balances,</li>
+<li>the git data passes its integrity check.</li>
+</ul>
+<p>Open invoices are only flagged as a note, because they stay in the balance sheet as receivables.
+After the treasurer confirms by typing the year:</p>
+<ul>
+<li>entries dated in the closed year are refused from then on (corrections go into the next year),</li>
+<li>a git tag <code>abschluss-&lt;year&gt;</code> permanently marks the state of the closed books. Any later change
+  to them can be detected (GeBüV Art. 3). For a fiscal year that doesn't follow the calendar year,
+  the tag is named after both years, e.g. <code>abschluss-2025-26</code>; it also records the year's result.</li>
+</ul>
+<p>Years are closed <strong>one at a time, oldest first</strong>: the page always offers the first year that isn't
+closed yet and says up to which date the books are closed. No closing entries are needed: the
+balance sheet carries the result forward on its own, as <em>Prior years' results</em> and <em>Result
+<year></em> under the association's capital. An opening balance is only booked once, when you start
+with Zäme (a <em>Transfer</em> against <em>Association capital</em>).</p>
+<h2 id="modules">Modules</h2>
+<figure><img alt="Modules" src="screenshots/en/31-modules.png" title="'Modules': toggle optional modules per association; switching off hides a module without deleting any data." /><figcaption>'Modules': toggle optional modules per association; switching off hides a module without deleting any data.</figcaption></figure>
+<p>Members and bookkeeping are always there. Everything else is a <strong>module</strong> that an administrator
+switches on under <strong>Administration → Modules</strong> when the association needs it, so a small club sees only what it uses:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it adds</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Membership fees</td>
+<td>fee invoices with QR-bill, PDF letters, payments</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Reminders</td>
+<td>reminder levels, fees and letters</td>
+<td>Membership fees</td>
+</tr>
+<tr>
+<td>Bank import</td>
+<td>camt bank files, matching to invoices, expense claim and payslip payouts; a line is booked only once, also from overlapping exports</td>
+<td>–</td>
+</tr>
+<tr>
+<td>E-mail</td>
+<td>invoices, reminders, login invitations, group messages, assembly invitations, event confirmations and circulars by e-mail</td>
+<td>SMTP on the server</td>
+</tr>
+<tr>
+<td>Online application</td>
+<td>the public form at <code>/apply</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Groups &amp; dates</td>
+<td>groups, messages, meetings, date polls, calendar feed</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Budget</td>
+<td>budget per fiscal year, budget and variance in the annual accounts</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Expenses</td>
+<td>claims with receipt, approval and booking, pain.001 payment file</td>
+<td>–</td>
+</tr>
+<tr>
+<td>General assembly</td>
+<td>agenda, invitation within the notice period, attendance, votes and elections, minutes</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Households</td>
+<td>members linked into households, one fee invoice per household to its contact, family category fee</td>
+<td>Membership fees</td>
+</tr>
+<tr>
+<td>Donations</td>
+<td>donations per donor (members and external donors), yearly donation receipt as PDF, batch print</td>
+<td>–</td>
+</tr>
+<tr>
+<td>TWINT</td>
+<td>TWINT codes from the TWINT portal per group, event or purpose, the QR code on the page and as a poster, payouts booked per code with fee and project (also off in data directories from before modules)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Employment &amp; pay</td>
+<td>employments, hours and events, payslips with AHV/IV/EO, ALV, UVG, FAK and the small-wage rules, bookings, pain.001 payouts and bank matching, wage declaration, salary certificate figures (off also in data directories from before modules)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>items with serial number, value and location, lending to members with a history</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Documents</td>
+<td>statutes, regulations, minutes with versions, for the board or all members; link to the statutes in force</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Address books</td>
+<td>vCard address book per group, each member's visibility, list addresses, address books and calendars on a CalDAV/CardDAV server</td>
+<td>Groups &amp; dates</td>
+</tr>
+<tr>
+<td>API tokens</td>
+<td>read-only tokens for other programs, with scope, expiry, last use and revocation (off also in data directories from before modules)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Events</td>
+<td>events with sign-up also without login, places, waiting list, CSV list, confirmation by e-mail, guests' data deleted after the event (off also in data directories from before modules)</td>
+<td>Groups &amp; dates</td>
+</tr>
+<tr>
+<td>Login with OpenID Connect</td>
+<td>sign-in with the account of a login service (Keycloak, Authentik, Nextcloud, Microsoft, Google, a hosting service), linked to the Zäme login; set up by the board, the operator or a hosting service (off also in data directories from before modules)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Switching off deletes nothing.</strong> The data stays in the data repository and is back as soon as
+  the module is switched on again. Bookings a module made (invoices, payments, reminder fees) stay
+  in the journal and the annual accounts.</li>
+<li>A switched-off module disappears completely: menu entries, dashboard cards, settings, its pages
+  and public links (<code>/apply</code>, <code>/signup</code>, calendar feed). Queued e-mails are not sent any more.</li>
+<li>The <strong>personal data export</strong> of a member still contains everything stored about them, also data
+  of switched-off modules.</li>
+<li>A module that needs another one can only be switched on together with it; Zäme explains instead
+  of switching anything silently.</li>
+<li><strong>Login with OpenID Connect</strong> can't be switched off here when the operator or the hosting service
+  set it up: some people may then have no password at all. An administrator can switch it off only
+  when it was set up on the page <em>Login with OpenID Connect</em>.</li>
+<li>Every change is a commit, like any other settings change. A new association starts with
+  membership fees only (<code>zaeme init --modules invoices,groups</code> to choose others).</li>
+<li>The in-app <strong>Help</strong> page follows the modules too: next to the basics it has a short card for
+  each module that is on (groups, budget, circulars, expenses, general assembly, households,
+  inventory, documents, donations, employment and pay, address books, API tokens, events, login
+  with OpenID Connect), for projects (for those who see the books) and for two-factor login.
+  <em>Help → About Zäme</em> shows the version and links the source code of this instance, as the AGPL
+  licence requires, and lists the extensions with their source.</li>
+</ul>
+<h3 id="extensions">Extensions</h3>
+<p>A module that only your association needs (a tournament draw, a cantonal reporting form) can be
+written outside Zäme as a Python package: an <strong>extension</strong>. Whoever runs Zäme installs it and
+allows it; then it appears on the <strong>Modules</strong> page like the others, marked <em>Extension</em>, with the
+package, its version, a link to its source code and the permissions it adds, and stays off until
+you switch it on. Extensions see all of the association's data, so switch one on only if you trust
+where it comes from. An extension that doesn't fit this version of Zäme or breaks a rule is shown
+with the reason and can't be switched on; everything else keeps working. Its data, its settings
+and your choice stay when it is uninstalled and are back when it is installed again.</p>
+<p>Once it is on, an extension can add menu entries, dashboard cards, a help card, sections on <em>My
+data</em> and the member page, and a card in <em>Settings</em>. Its server-side settings are part of the
+instance configuration (<code>ZAEME_MODULES__&lt;KEY&gt;__…</code>), set by whoever runs Zäme. If an extension that
+stored data is uninstalled or can't be loaded, a member's data export is still delivered, with a
+note naming the module whose data is missing, and members it holds data about can't be deleted
+until it is back, so no one is half deleted. For developers: <a href="MODULES-AUTHORS.md">MODULES-AUTHORS.md</a>.</p>
+<h2 id="settings">Settings</h2>
+<figure><img alt="Settings" src="screenshots/en/16-settings.png" title="Association details, IBAN for QR-bills, statutory options, and membership categories with their fees." /><figcaption>Association details, IBAN for QR-bills, statutory options, and membership categories with their fees.</figcaption></figure>
+<p>Only administrators change the settings (<strong>Administration → Settings</strong>); every save is one commit to
+<code>settings.yaml</code>.</p>
+<ul>
+<li>Name, address and <strong>e-mail address</strong> of the association, and the <strong>IBAN or QR-IBAN</strong> used on
+  QR-bills. The <strong>country</strong> is a two-letter code (CH, DE, FR …), as the QR-bill and the payment file
+  require. E-mails are sent from the association's address unless the server configuration names
+  another sender, in which case replies still go to it; it also gets the notices of new
+  applications, and of expense claims when no treasurer has an address. If something is missing for
+  QR-bills (IBAN, address, a currency other than CHF/EUR), a warning at the top of the page says what.</li>
+<li>The <strong>default language</strong> for the sign-in page and new visitors.</li>
+<li><strong>Fiscal year start month</strong>, for associations whose year doesn't follow the calendar year.</li>
+<li><strong>Resignation notice</strong> (0–6 months, see Art. 70 ZGB) and <strong>retention period</strong> for former
+  members' data.</li>
+<li>Whether the association is <strong>registered in the commercial register</strong>.</li>
+<li><strong>Membership categories</strong> and their annual fees, for example active, passive, junior, honorary
+  (with Households: <em>per household</em>).</li>
+<li><strong>Custom member fields</strong> (see <em>Managing members</em>).</li>
+<li><strong>Reminder levels</strong> (with the Reminders module): name, days and fee per level, and the new
+  payment period after a reminder.</li>
+<li><strong>Notice period and majority</strong> of the general assembly (with the General assembly module), as
+  your statutes say.</li>
+<li>The <strong>tax exemption text</strong> and the <strong>signature</strong> of the donation receipts (with the Donations
+  module).</li>
+<li>After how many <strong>days</strong> the sign-ups of non-members are deleted after an event (with the Events
+  module, default 30).</li>
+<li>The <strong>address window</strong> of your envelopes (right or left) for PDF letters.</li>
+<li>Links to the <strong>statutes</strong> and the <strong>privacy notice</strong> (shown on the online application form). With
+  the Documents module the statutes link can be the statutes in force under <em>Documents</em>. With the
+  Online application module, the page shows the address of the public form.</li>
+<li><strong>E-mail sending</strong> (with the E-mail module): the server and sender, how many e-mails are waiting,
+  the latest failures with their error, the most recently sent ones, and <em>Send test e-mail</em>. SMTP
+  itself is part of the server configuration. In test mode (set by the operator) Zäme only writes
+  each message as a file on the server; the status says so.</li>
+<li>Extensions that have settings add their own card at the bottom of the page.</li>
+</ul>
+<p>Settings that have their own page: <em>Logins &amp; roles</em>, <em>Modules</em>, <em>Login with OpenID Connect</em>,
+<em>Calendars and address books</em> (administrators) and, for the treasurer, <em>Pay → Settings and rates</em>.</p>
+<h2 id="data-backup-and-sharing">Data, backup and sharing</h2>
+<figure><img alt="Data and backup" src="screenshots/en/17-data-backup.png" title="'Data &amp; backup': one-click full backup, integrity check, private git remote and the complete change log." /><figcaption>'Data &amp; backup': one-click full backup, integrity check, private git remote and the complete change log.</figcaption></figure>
+<p>All data lives in one directory of plain text files, which is also a git repository:</p>
+<pre><code>settings.yaml               settings of the association: projects, module choice, reminder levels,
+                            git remote and each module's own settings (e.g. employment:)
+members/M0001.yaml          one file per member (with the custom fields)
+access/users.yaml           logins (password hashes only) and roles
+ledger/main.beancount       bookkeeping (beancount)
+ledger/accounts.beancount   chart of accounts
+ledger/years/2026.beancount entries of the year (the project as tag #projekt-&lt;key&gt;)
+documents/2026/…            receipts; invoices/ and reminders/: letters as sent; bank/: imported
+                            bank files; expenses/: receipts of expense claims; donations/: donation
+                            receipts as issued; employment/: payslips; assembly/: invitations, minutes
+groups/&lt;key&gt;/               a group with its messages and meetings (Groups module)
+events/&lt;id&gt;/event.yaml      an event; its sign-ups in signups.yaml (Events module)
+budget/2026.yaml            budget of the fiscal year (Budget module)
+expenses/S2026-0001.yaml    an expense claim (Expenses module)
+assembly/A2027-01.yaml      a general assembly (General assembly module)
+households/H0001.yaml       a household with contact person and membership history (Households module)
+donors/D0001.yaml           an external donor with name and address (Donations module)
+inventory/I0001.yaml        an item with its loans (Inventory module)
+documents/association/DOK0001/  an association document: document.yaml and its versions v1.pdf,
+                            v2.odt … (Documents module)
+employment/E0001.yaml       an employment; people/ external employees, entries/&lt;year&gt;/ hours and
+                            events, payslips/&lt;year&gt;/, rates/&lt;year&gt;.yaml (Employment &amp; pay module)
+log/2026.jsonl              event log: reminders, e-mails, circulars, applications, donation
+                            receipts, API tokens, two-factor and OpenID Connect on/off, the calendar
+                            server connection, deleted event sign-ups, payroll steps (member numbers
+                            only, one JSON line per event)
+</code></pre>
+<ul>
+<li><strong>Every change is a commit.</strong> Its author is the signed-in person (name and e-mail from their
+  member record), and the message ends with their login, e.g. <code>Einstellungen geändert [anna]</code>.
+  Changes nobody signed in for are committed under the name <em>Zäme</em> and marked <code>[system]</code>: the
+  worker's work, public forms such as the online application or an event sign-up, and resignations
+  taking effect. A file edited by hand on the server is committed on its own as <em>Manuelle Änderungen
+  übernommen</em> (manual changes taken over) before the next save in the app, so it is never lost or
+  credited to someone else. Commit messages stay in German whatever the interface language, because
+  they are the audit trail.</li>
+<li><strong>Who may do what:</strong> treasurers and administrators open <em>Data &amp; backup</em>: download the backup,
+  check integrity, push and pull. Only an administrator enters or changes the remote.</li>
+<li><strong>Backup:</strong> "Download full backup" downloads one file with the full history.
+  Restore it with <code>git clone zaeme-backup-….bundle</code>. A plain copy of the directory, or
+  <code>git clone</code>, works too.</li>
+<li><strong>Sharing:</strong> enter a <strong>private</strong> git remote, for example on GitHub, GitLab or Gitea. Changes
+  can be pushed automatically after every save, and pushed or pulled by hand. The address starts
+  with <code>git@</code>, <code>ssh://</code> or <code>https://</code> (or is a folder on the server); Zäme refuses an address with a
+  password or token in it, because <code>settings.yaml</code> is committed and pushed: use an SSH deploy key of
+  the server or a git credential helper instead. <strong>Pull</strong> only takes changes that follow on from
+  yours (fast-forward); if both sides changed, git's message is shown and nothing is merged. Push
+  also sends the closing tags. If an automatic push fails (remote not reachable, key revoked), the
+  page shows the error in red, and the worker tries again every 15 minutes until it works.</li>
+<li><strong>Integrity check:</strong> runs <code>git fsck</code>, validates the books and reports changes in the directory
+  that are not committed yet. Use it regularly, as GeBüV Art. 10 asks for storage media to be
+  checked.</li>
+<li>The page also lists the <strong>closings</strong> (git tags such as <code>abschluss-2026</code>), the <strong>change history</strong>
+  (the newest 40 changes, with author and time) and, when something is waiting or has failed, the
+  <strong>background tasks</strong> with their attempt number and error.</li>
+<li><strong>Open format:</strong> the books can be opened with other beancount tools such as Fava or
+  <code>bean-query</code>. Members, settings and the modules' records are plain YAML files.</li>
+<li><strong>Editing by hand:</strong> the YAML files can be opened in any text editor. A comment (<code># …</code>) written
+  into a file stays when the app saves it later; a typo is reported with the file and the line
+  instead of breaking a page. Put a text that looks like a number, a date or yes/no in quotes
+  (<code>postcode: '0123'</code>); the app does the same when it writes. Directories of older versions
+  (JSON files) are converted once, in one commit, at the next start.</li>
+<li><strong>Described interface:</strong> every answer of the app's JSON interface has a fixed, documented shape
+  (OpenAPI, amounts always as text such as "12.50"). The web app is checked against it before each
+  release, so an update cannot leave a page with empty fields.</li>
+<li><strong>One click, one change:</strong> while a save is running its button is greyed out, and a double click
+  never books a payment, imports a bank file or sends a circular twice.</li>
+<li><strong>Kept on the server only, never committed:</strong> <code>.zaeme/</code> holds the session key, the two-factor
+  secrets, the fingerprints of the API tokens, the calendar subscription links, the CalDAV/CardDAV
+  connection and the OpenID Connect client with the account links (passwords encrypted), the queue
+  of background tasks and uploads waiting for confirmation. None of this is in the backup file or on
+  the git remote. <strong>After a restore from a backup file or a remote alone</strong>, everyone sets up
+  two-factor login again, API tokens and calendar subscriptions are created anew, and the calendar
+  server and the OpenID Connect login (if used) are connected again; members, books and documents are
+  complete. To keep everything, the operator snapshots the whole data directory (or the Docker
+  volume).</li>
+</ul>
+<blockquote class="warn"><p>The data contains personal data. Store it only in <strong>private</strong> repositories and give access
+only to the board.</p>
+</blockquote>
+<h3 id="what-runs-in-the-background">What runs in the background</h3>
+<p>A second program, the <strong>worker</strong>, runs next to the app and does everything that is slow or must be
+retried. Nobody has to start it by hand: Docker starts it together with the app.</p>
+<ul>
+<li>It sends e-mails (invoices, reminders, circulars, invitations, password links), archives invoice,
+  reminder, donation-receipt and payslip PDFs as vouchers, pushes to the git remote, tests and syncs
+  the calendar/address book server, and deletes the sign-ups of non-members after events.</li>
+<li><strong>Once an hour</strong> it tidies up: resignations whose date has passed take effect (status
+  <em>Resigned</em>), uploaded bank files nobody confirmed are deleted after a week, finished task records
+  after 30 days.</li>
+<li>A task that fails (mail server down, remote not reachable) is retried up to six times, at growing
+  intervals from 30 seconds up to one hour. Failed tasks are listed with their error under <em>Data &amp;
+  backup</em>.</li>
+<li>If a module is switched off, its waiting tasks are dropped (queued e-mails are not sent). A task
+  of an extension that is not installed at the moment waits until it is back.</li>
+</ul>
+<h3 id="command-line-for-whoever-runs-the-server">Command line (for whoever runs the server)</h3>
+<p>Most work happens in the app. On the server, <code>zaeme</code> also has these commands (<code>zaeme --help</code>
+lists them):</p>
+<ul>
+<li><code>zaeme init &lt;dir&gt; --name "…" --lang fr --modules invoices,groups</code>: a new association with its
+  first administrator; categories and chart of accounts come in the chosen language (modules:
+  a list, <code>all</code> or <code>none</code>; default: membership fees only). Without a password it prints an
+  invitation link.</li>
+<li><code>zaeme reset-password &lt;dir&gt; &lt;login&gt;</code>: a new reset link, for example when the only administrator
+  forgot the password and e-mail is not set up. <code>zaeme adduser &lt;dir&gt; M0001 anna --roles admin,board</code>
+  creates a login with an invitation link.</li>
+<li><code>zaeme check &lt;dir&gt;</code>: the integrity check (books, git, uncommitted changes).</li>
+<li><code>zaeme import-members &lt;dir&gt; members.csv</code>: bulk import (see <em>Managing members</em>).</li>
+<li><code>zaeme archive-invoices &lt;dir&gt;</code>: archives the PDFs of older invoices and reminders (<code>--dry-run</code>
+  lists them first).</li>
+<li><code>zaeme migrate &lt;dir&gt;</code>: converts the JSON files of an older data directory to YAML in one commit
+  (otherwise this happens at the next start; <code>--dry-run</code> lists them).</li>
+<li><code>zaeme modules list</code>: every module with its state (built in, extension, broken, not allowed).</li>
+<li><code>zaeme demo &lt;dir&gt; --lang en</code>: the demo association; <code>zaeme serve &lt;dir&gt;</code> starts the server.
+  <code>zaeme-worker &lt;dir&gt; --once</code> runs due background tasks once.</li>
+</ul>
+<h2 id="running-zame">Running Zäme</h2>
+<p>Each association has its own Zäme: its own data, logins and server process. Nothing is shared with
+other associations.</p>
+<ul>
+<li><strong>Self-hosted with Docker:</strong> <code>docker compose up -d</code> starts three small containers (the web app,
+  the server and the background worker) sharing one data volume. With <code>ZAEME_DOMAIN</code> set, the web
+  server gets an HTTPS certificate by itself; behind your own proxy, set <code>ZAEME_BASE_URL</code> to the
+  public address. On the first start, <code>ZAEME_SEED__NAME</code>, <code>__FIRST_NAME</code> and <code>__LAST_NAME</code> create
+  the association, and the first administrator's invitation link is in the server's log. E-mail is
+  set up with <code>ZAEME_SMTP__*</code>.</li>
+<li><strong>With a hosting service:</strong> the service creates the association and sends the first administrator
+  an invitation link (valid 14 days, single use); it never learns the password. It can choose the
+  first modules and provide the calendar/address book server and the OpenID Connect login, which are
+  then shown read-only. Details: <a href="HOSTING.md">HOSTING.md</a>.</li>
+<li><em>Help → About Zäme</em> shows the version and, if the operator changed Zäme, where the source code of
+  this instance is (AGPL-3.0, <code>ZAEME_SOURCE_URL</code>), plus the source of every extension.</li>
+</ul>
+<h2 id="legal-background-in-brief">Legal background in brief</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Rule</th>
+<th>In Zäme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who keeps the books</td>
+<td>The board, applying the bookkeeping rules of the OR (Art. 69a ZGB)</td>
+<td>Treasurer role</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>Associations not obliged to register: income, expenses and assets only (Art. 957 para. 2 OR)</td>
+<td>Simple income/expense entry, double-entry underneath</td>
+</tr>
+<tr>
+<td>Principles</td>
+<td>Complete, truthful, every entry backed by a receipt, verifiable (Art. 957a OR)</td>
+<td>Numbered vouchers, attached receipts, reversals instead of deletions</td>
+</tr>
+<tr>
+<td>Retention</td>
+<td>Books and receipts kept 10 years (Art. 958f OR), electronic records tamper-evident (GeBüV)</td>
+<td>git history, closing tags, integrity check</td>
+</tr>
+<tr>
+<td>Audit</td>
+<td>Formal audit only above 2 of: CHF 10 m balance sheet, CHF 20 m revenue, 50 full-time staff (Art. 69b ZGB); otherwise as the statutes require</td>
+<td>Auditor role with read-only access, printable annual accounts</td>
+</tr>
+<tr>
+<td>Resignation</td>
+<td>6 months' notice to year end, statutes may shorten (Art. 70 ZGB)</td>
+<td>Online resignation with automatic date</td>
+</tr>
+<tr>
+<td>Fees</td>
+<td>Only if the statutes provide for them (Art. 71 ZGB)</td>
+<td>Fee categories in settings</td>
+</tr>
+<tr>
+<td>General assembly</td>
+<td>Supreme body; decisions by the majority of members present unless the statutes say otherwise, only on announced items (Art. 64, 67 ZGB)</td>
+<td>Notice period and majority in Settings, only announced items can be decided, minutes kept in git</td>
+</tr>
+<tr>
+<td>Member list</td>
+<td>Registered associations: kept for 5 years after leaving (Art. 61a ZGB)</td>
+<td>Deletion only after the retention period</td>
+</tr>
+<tr>
+<td>Pay</td>
+<td>Written payslip (Art. 323b CO), written information on the employment (Art. 330b CO), social insurance contributions</td>
+<td>Payslip PDF in the person's language, archived as voucher, kept 10 years; reminder to inform in writing</td>
+</tr>
+<tr>
+<td>Right of access</td>
+<td>Every person may ask what is stored about them (Art. 25 DSG)</td>
+<td>Self-service export of all own data, also from switched-off modules</td>
+</tr>
+<tr>
+<td>Data protection</td>
+<td>Data minimisation and data security (DSG)</td>
+<td>Own-data-only access, guests' event sign-ups deleted after the event, event log with member numbers only, hashed passwords</td>
+</tr>
+</tbody>
+</table></div>
+<p>Details and sources: <a href="RESEARCH.md">RESEARCH.md</a>. This is not legal advice. The association's
+statutes and the current law take precedence.</p>
+<h2 id="editing-this-document">Editing this document</h2>
+<p>This guide is plain Markdown (<code>docs/FEATURES.md</code>). After editing it, rebuild the HTML and PDF
+versions, which use the app's stylesheet (<code>docs/assets/docs.css</code>):</p>
+<pre><code>.venv/bin/pip install -e 'backend[docs]'
+.venv/bin/python docs/build_docs.py --no-shots   # HTML + PDF only
+.venv/bin/python docs/build_docs.py              # also retake all screenshots
+</code></pre>
+<p>The guide exists in English (<code>FEATURES.md</code>), German (<code>FEATURES.de.md</code>) and French (<code>FEATURES.fr.md</code>);
+<code>--lang en</code> limits a build to one language. Images use their Markdown title as the caption:
+<code>![alt text](screenshots/en/file.png "Caption shown under the image")</code>.
+Screenshots are always taken from a freshly generated demo association in the guide's language.
+Screenshots show the real app (<code>frontend/dist</code>, built first with <code>npm run build</code>; <code>--no-build</code>
+keeps the existing build). Taking them needs Chromium or Chrome, and <code>pdftoppm</code> for the PDF letter.</p>
+<p>The interface texts themselves live in <code>frontend/src/locale/fr.json</code>, <code>it.json</code> and <code>en.json</code> (German
+is the source language; the Italian texts are not yet reviewed by a native speaker; <code>npm run i18n</code> lists missing translations), the server's messages in
+<code>backend/src/zaeme/locale/</code> (<code>python -m zaeme.core.i18n</code>).</p>
+</main>
+</body>
+</html>

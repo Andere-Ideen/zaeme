@@ -1,0 +1,2192 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zäme – Funktionsübersicht</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<main class="doc">
+<header class="doc-hero">
+<img class="doc-brand" src="assets/wordmark.svg" alt="Zäme">
+<h1 id="zame-funktionsubersicht">Zäme – Funktionsübersicht</h1>
+<p>Moderne Open-Source-Vereinsverwaltung für Schweizer Vereine: Mitglieder, Selbstbedienung, doppelte Buchhaltung, Schweizer QR-Rechnungen, Generalversammlungen, Spesen, Spenden und Jahresrechnung – alles als einfache Textdateien in einem privaten git-Repository.</p>
+<p class="badges"><strong>AGPL-3.0</strong> <code>DE · FR · IT · EN</code> <code>Beancount + git</code> <code>19 optionale Module</code> <code>Docker-ready</code></p>
+<p class="lang"><a href="FEATURES.html">English</a> · <strong>Deutsch</strong> · <a href="FEATURES.fr.html">Français</a> · <a href="COMPARISON.de.html">Software-Vergleich</a></p>
+</header>
+<div class="toc">
+<ul>
+<li><a href="#uberblick">Überblick</a></li>
+<li><a href="#anmelden">Anmelden</a><ul>
+<li><a href="#anmeldung-mit-openid-connect">Anmeldung mit OpenID Connect</a></li>
+<li><a href="#die-ubersicht">Die Übersicht</a></li>
+</ul>
+</li>
+<li><a href="#selbstbedienung-fur-mitglieder">Selbstbedienung für Mitglieder</a><ul>
+<li><a href="#austritt-nach-art-70-zgb">Austritt nach Art. 70 ZGB</a></li>
+<li><a href="#was-ein-mitglied-nicht-sieht">Was ein Mitglied nicht sieht</a></li>
+</ul>
+</li>
+<li><a href="#rollen-und-berechtigungen">Rollen und Berechtigungen</a></li>
+<li><a href="#mitglieder-verwalten">Mitglieder verwalten</a><ul>
+<li><a href="#zusatzfelder-fur-mitglieder">Zusatzfelder für Mitglieder</a></li>
+<li><a href="#haushalte">Haushalte</a></li>
+<li><a href="#inventar">Inventar</a></li>
+</ul>
+</li>
+<li><a href="#buchhaltung">Buchhaltung</a><ul>
+<li><a href="#buchung-erfassen">Buchung erfassen</a></li>
+<li><a href="#belege-storno-und-kontoblatt">Belege, Storno und Kontoblatt</a></li>
+<li><a href="#kontenplan">Kontenplan</a></li>
+<li><a href="#projekte-kostenstellen">Projekte (Kostenstellen)</a></li>
+</ul>
+</li>
+<li><a href="#rechnungen-und-qr-rechnung">Rechnungen und QR-Rechnung</a><ul>
+<li><a href="#mitgliederbeitrage-mit-einem-klick">Mitgliederbeiträge mit einem Klick</a></li>
+<li><a href="#qr-zahlteil">QR-Zahlteil</a></li>
+<li><a href="#pdf-briefe-und-sammeldruck">PDF-Briefe und Sammeldruck</a></li>
+<li><a href="#mahnungen">Mahnungen</a></li>
+<li><a href="#bankimport">Bankimport</a></li>
+<li><a href="#versand-per-e-mail">Versand per E-Mail</a></li>
+<li><a href="#rundschreiben-an-eine-auswahl-von-mitgliedern">Rundschreiben an eine Auswahl von Mitgliedern</a></li>
+</ul>
+</li>
+<li><a href="#online-mitgliedschaftsantrag">Online-Mitgliedschaftsantrag</a></li>
+<li><a href="#gruppen-und-termine">Gruppen und Termine</a></li>
+<li><a href="#anlasse">Anlässe</a></li>
+<li><a href="#adressbucher">Adressbücher</a></li>
+<li><a href="#generalversammlung">Generalversammlung</a></li>
+<li><a href="#spesen">Spesen</a><ul>
+<li><a href="#arbeit-abrechnen-externe-personen">Arbeit abrechnen, externe Personen</a></li>
+</ul>
+</li>
+<li><a href="#spenden">Spenden</a><ul>
+<li><a href="#unterstutzerinnen">Unterstützer/innen</a></li>
+</ul>
+</li>
+<li><a href="#twint">TWINT</a></li>
+<li><a href="#anstellungen-und-lohne">Anstellungen und Löhne</a></li>
+<li><a href="#dokumente">Dokumente</a></li>
+<li><a href="#api-tokens">API-Tokens</a></li>
+<li><a href="#jahresrechnung-und-jahresabschluss">Jahresrechnung und Jahresabschluss</a><ul>
+<li><a href="#budget">Budget</a></li>
+</ul>
+</li>
+<li><a href="#module">Module</a><ul>
+<li><a href="#erweiterungen">Erweiterungen</a></li>
+</ul>
+</li>
+<li><a href="#einstellungen">Einstellungen</a></li>
+<li><a href="#daten-backup-und-teilen">Daten, Backup und Teilen</a><ul>
+<li><a href="#was-im-hintergrund-lauft">Was im Hintergrund läuft</a></li>
+<li><a href="#kommandozeile-fur-den-betrieb-des-servers">Kommandozeile (für den Betrieb des Servers)</a></li>
+</ul>
+</li>
+<li><a href="#zame-betreiben">Zäme betreiben</a></li>
+<li><a href="#rechtlicher-hintergrund-in-kurze">Rechtlicher Hintergrund in Kürze</a></li>
+<li><a href="#dieses-dokument-bearbeiten">Dieses Dokument bearbeiten</a></li>
+</ul>
+</div>
+<h2 id="uberblick">Überblick</h2>
+<p>Zäme nimmt ehrenamtlichen Vorständen und Kassier/innen die Routinearbeit ab – einfache Formulare an der Oberfläche, offene Standards und Schweizer Vereinsrecht im Hintergrund.</p>
+<ul class="highlights">
+<li><strong>Für Ehrenamtliche gemacht, für die Revision gebaut</strong> Im Alltag einfache Einnahmen- und Ausgaben-Formulare, darunter echte doppelte Buchhaltung (<a href="https://beancount.github.io/">beancount</a>) mit nummerierten Belegen, angehängten Quittungen und Storno statt Löschen.</li>
+<li><strong>Schweizer Recht eingebaut</strong> Gesetzliche Austrittsfrist (Art. 70 ZGB), 5-jährige Aufbewahrung ehemaliger Mitglieder (Art. 61a ZGB), Einladungsfrist und Mehrheiten der GV (Art. 64–68 ZGB), Selbstbedienungs-Datenexport (Art. 25 DSG) und unveränderbare git-Historie (GeBüV).</li>
+<li><strong>Das Ketten-Z als Logo (<em>Kette</em>)</strong> Das Logo ist ein <strong>Z aus einer Kette</strong> von vier verbundenen Punkten: Jede Änderung in Zäme ist ein git-Commit, der an den vorherigen anschliesst, und aus der Kette wird nie etwas herausgenommen.</li>
+<li><strong>Modular und ohne Anbieterbindung</strong> Mitglieder und Buchhaltung sind immer aktiv; neunzehn optionale Module (und eigene Erweiterungen) schaltest du bei Bedarf ein (siehe <a href="#module">Module</a>). Selbst gehostet mit Docker, Komplett-Backup mit einem Klick.</li>
+</ul>
+<p>Auf einen Blick deckt Zäme die laufende Administration eines Schweizer Vereins ab:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Was Zäme bietet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mitglieder</strong></td>
+<td>Mitgliederverzeichnis mit Kategorien, Status, Ein- und Austrittsdatum, Zusatzfeldern, CSV-Export, Löschen nach Ablauf der Aufbewahrungsfrist</td>
+</tr>
+<tr>
+<td><strong>Selbstbedienung</strong></td>
+<td>Jedes Mitglied kann ein Login bekommen, hält seine Adresse selbst aktuell, sieht seine Rechnungen, exportiert seine Daten und kann den Austritt online erklären</td>
+</tr>
+<tr>
+<td><strong>Berechtigungen</strong></td>
+<td>Rollen für Vorstand, Kassier/in, Revisor/in und Administrator/in. Ein einfaches Mitglieder-Login sieht und ändert <strong>nur die eigenen Daten</strong>. Zwei-Faktor-Anmeldung auf Wunsch</td>
+</tr>
+<tr>
+<td><strong>Anmeldung mit OpenID Connect</strong></td>
+<td>Anmelden auf Wunsch mit dem Konto eines Anmeldediensts (Keycloak, Authentik, Nextcloud, Microsoft, Google oder der Hosting-Dienst), verknüpft mit dem Zäme-Login; Rollen und Zwei-Faktor-Anmeldung bleiben in Zäme</td>
+</tr>
+<tr>
+<td><strong>Buchhaltung</strong></td>
+<td>Einfache Erfassung von Einnahmen und Ausgaben, darunter echte doppelte Buchhaltung (<a href="https://beancount.github.io/">beancount</a>), Belege direkt an der Buchung, Storno statt Löschen</td>
+</tr>
+<tr>
+<td><strong>Rechnungen</strong></td>
+<td>Mitgliederbeiträge mit einem Klick, Zahlteil als Schweizer <strong>QR-Rechnung</strong>, PDF-Briefe, Zahlungsüberwachung, Mahnungen mit Gebühren</td>
+</tr>
+<tr>
+<td><strong>Bankimport</strong></td>
+<td>camt-Dateien aus jedem Schweizer E-Banking: Zahlungen werden ihren Rechnungen zugeordnet, Auszahlungen ihren Spesen und Lohnabrechnungen, der Rest auf das gewählte Konto gebucht</td>
+</tr>
+<tr>
+<td><strong>E-Mail</strong></td>
+<td>Rechnungen, Mahnungen, Login-Einladungen, Gruppennachrichten, Einladungen zur GV und Bestätigungen von Anlässen per E-Mail, dazu Rundschreiben an eine gefilterte Mitgliederliste (auf Wunsch, braucht einen Mailserver)</td>
+</tr>
+<tr>
+<td><strong>Online-Anmeldung</strong></td>
+<td>Ein öffentliches Formular unter <code>/apply</code>; der Vorstand nimmt jedes Gesuch an oder lehnt es ab</td>
+</tr>
+<tr>
+<td><strong>Gruppen</strong></td>
+<td>Arbeitsgruppen mit Leitung, Nachrichten (gespeichert und per E-Mail), Termine mit Zu- und Absagen, Terminumfragen, Präsenzlisten und ein persönliches Kalender-Abo</td>
+</tr>
+<tr>
+<td><strong>Generalversammlung</strong></td>
+<td>Traktanden, Einladung per Brief oder E-Mail innert Frist, Anmeldungen, Präsenz, Abstimmungen und Wahlen, Protokoll in git</td>
+</tr>
+<tr>
+<td><strong>Jahresrechnung</strong></td>
+<td>Erfolgsrechnung und Bilanz mit Vorjahreszahlen, druckfertig für Revision und Vereinsversammlung. Der Jahresabschluss sperrt die Periode</td>
+</tr>
+<tr>
+<td><strong>Projekte</strong></td>
+<td>Kostenstellen (ein Anlass, eine Sektion, ein Fonds), beim Buchen gewählt; Ertrag, Aufwand und Ergebnis pro Projekt in der Jahresrechnung und als CSV</td>
+</tr>
+<tr>
+<td><strong>Budget</strong></td>
+<td>Budget pro Geschäftsjahr und Konto, auf Wunsch vom Vorjahr übernommen; Budget und Abweichung in der Jahresrechnung</td>
+</tr>
+<tr>
+<td><strong>Spesen</strong></td>
+<td>Mitglieder und externe Personen reichen Spesen mit einem Foto der Quittung und Abrechnungen für Arbeit ein; Kassier/in genehmigt, bucht und zahlt sie mit einer pain.001-Datei fürs E-Banking aus</td>
+</tr>
+<tr>
+<td><strong>Haushalte</strong></td>
+<td>Mitglieder, die zusammenleben (eine Familie, ein Paar), erhalten eine gemeinsame Beitragsrechnung an eine Kontaktperson; eine Familienkategorie zählt einmal pro Haushalt</td>
+</tr>
+<tr>
+<td><strong>Spenden</strong></td>
+<td>Spenden pro Spender/in (Mitglieder und externe Spender/innen), das Jahr auf einen Blick, jährliche Spendenbestätigung als PDF für steuerbefreite Vereine, alle Bestätigungen in einem Druckauftrag</td>
+</tr>
+<tr>
+<td><strong>TWINT</strong></td>
+<td>TWINT-Codes aus dem TWINT-Portal pro Gruppe, Anlass oder Zweck: QR-Code auf der Seite und als Plakat, Auszahlungen pro Code mit Gebühr und Projekt gebucht</td>
+</tr>
+<tr>
+<td><strong>Anstellungen &amp; Löhne</strong></td>
+<td>Für Vereine, die einige Personen bezahlen (Dirigentin, Trainer, Reinigung): Anstellungen, Stunden und Einsätze, Lohnabrechnungen mit AHV/IV/EO, ALV, Unfallversicherung und den Regeln für geringfügige Löhne, Buchung, Auszahlung mit einer pain.001-Datei, die AHV-Lohnmeldung und die Angaben für den Lohnausweis</td>
+</tr>
+<tr>
+<td><strong>Inventar</strong></td>
+<td>Instrumente, Kostüme und Material mit Seriennummer, Wert und Standort; wer was seit wann ausgeliehen hat, mit der Geschichte früherer Ausleihen</td>
+</tr>
+<tr>
+<td><strong>Dokumente</strong></td>
+<td>Statuten, Reglemente, Protokolle und Jahresberichte mit allen Fassungen, nur für den Vorstand oder für alle Mitglieder; die Einstellungen können auf die gültigen Statuten verlinken</td>
+</tr>
+<tr>
+<td><strong>Adressbücher</strong></td>
+<td>Ein Adressbuch pro Gruppe zum Herunterladen (vCard) für Telefon und Mailprogramm, oder auf einem CalDAV/CardDAV-Server zusammen mit den Kalendern der Gruppen; jedes Mitglied bestimmt, wer ausser dem Vorstand seine Kontaktdaten sieht</td>
+</tr>
+<tr>
+<td><strong>Anlässe</strong></td>
+<td>Öffentliche Anlässe (Konzert, Kurs, Sommerfest) mit Anmeldung auch für Nichtmitglieder, begrenzten Plätzen und Warteliste, die Liste als CSV; die Daten der Gäste werden nach dem Anlass gelöscht</td>
+</tr>
+<tr>
+<td><strong>API-Tokens</strong></td>
+<td>Zugriff nur zum Lesen für andere Programme (Tabelle, Skript, Website), beschränkt auf gewählte Berechtigungen und ein Ablaufdatum, jederzeit widerrufbar</td>
+</tr>
+<tr>
+<td><strong>Daten &amp; Backup</strong></td>
+<td>Jede Änderung ist ein git-Commit mit Autor und Zeitstempel. Sicherung per <code>git clone</code> oder Download einer einzigen Datei. Teilen über ein beliebiges privates git-Remote. Ein Hintergrunddienst (Worker) versendet, archiviert und räumt auf</td>
+</tr>
+<tr>
+<td><strong>Betrieb</strong></td>
+<td>Eine Instanz pro Verein: selbst gehostet mit Docker oder betrieben von einem Hosting-Dienst</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Oberfläche spricht <strong>Deutsch, Französisch, Italienisch und Englisch</strong>. Jede Person wählt ihre
+Sprache mit dem Umschalter in der Menüleiste (DE · FR · IT · EN), der Browser merkt sich die Wahl.
+Die italienischen Texte sind noch nicht von einer Muttersprachlerin oder einem Muttersprachler
+geprüft. Ohne Wahl richtet sich Zäme nach der Sprache des Browsers, sonst nach der Standardsprache
+des Vereins. Die Bildschirmfotos stammen aus dem eingebauten Demo-Verein (<code>zaeme demo</code>). Alle Namen
+sind erfunden.</p>
+<blockquote>
+<p><strong>Selbst ausprobieren:</strong> <code>zaeme demo ~/zaeme-demo &amp;&amp; zaeme serve ~/zaeme-demo</code> startet den
+Server des Demo-Vereins; <code>npm run dev</code> im Ordner <code>frontend/</code> stellt dann die App unter
+http://localhost:5173 bereit. Anmelden mit <code>anna</code> (Administratorin und Vorstand), <code>beat</code>
+(Kassier), <code>carla</code> (Revisorin), <code>dario</code> oder <code>erika</code> (Mitglieder; sie bilden einen Haushalt,
+dessen Beitragsrechnung an dario geht), Passwort <code>demo-passwort-1</code>.</p>
+</blockquote>
+<h2 id="anmelden">Anmelden</h2>
+<figure><img alt="Anmeldeseite" src="screenshots/de/01-login.png" title="Anmeldeseite. Mitglieder melden sich mit Benutzername oder E-Mail-Adresse an." /><figcaption>Anmeldeseite. Mitglieder melden sich mit Benutzername oder E-Mail-Adresse an.</figcaption></figure>
+<ul>
+<li>Mitglieder melden sich mit <strong>Benutzername oder E-Mail-Adresse</strong> an.</li>
+<li>Eine Selbstregistrierung gibt es nicht. Eine <strong>Administratorin</strong> erstellt das Login auf der Seite
+  des Mitglieds, in der Karte <strong>Login</strong>: ein Benutzername (aus dem Namen vorgeschlagen; 2–40
+  Zeichen, nur a–z, 0–9, Punkt, Bindestrich und Unterstrich) und allfällige <strong>zusätzliche Rollen</strong>.
+  Ist E-Mail eingerichtet und eine Adresse erfasst, kreuzt sie <em>Einladung per E-Mail senden</em> an;
+  sonst zeigt die Seite den <strong>persönlichen Einladungslink</strong> ein einziges Mal, zum Weitergeben von
+  Hand. Der Link ist 14 Tage gültig und nur einmal verwendbar. Bis das Mitglied ein Passwort gewählt
+  hat, ist das Login als <em>Einladung offen</em> markiert. Für ein bestehendes Login bietet dieselbe Karte
+  <em>Neuen Einladungs-/Rücksetzlink erstellen</em> (per E-Mail oder angezeigt) und <em>Rollen bearbeiten</em>.</li>
+<li>Ein Passwort braucht <strong>mindestens 10 Zeichen</strong> und darf nicht nur aus Kleinbuchstaben bestehen:
+  eine Ziffer oder ein Grossbuchstabe dazu.</li>
+<li><strong>Passwort vergessen?</strong> auf der Anmeldeseite schickt einen einmaligen Link per E-Mail, zwei
+  Stunden gültig. Die Seite verrät nicht, ob es ein Login gibt: die Antwort und die Schritte
+  dahinter sind für ein bekanntes und ein unbekanntes Login dieselben (der Link kommt wenige
+  Sekunden später). Höchstens fünf Anfragen pro Stunde werden verschickt; weitere bekommen dieselbe
+  Antwort, aber es geht nichts hinaus. Ein selbst angeforderter Link hebt eine Einladung des
+  Vorstands nicht auf; sobald mit einem der beiden ein Passwort gesetzt ist, gelten beide nicht
+  mehr. Ohne E-Mail bittet die Seite, sich an den Vorstand zu wenden; eine Administratorin erstellt
+  dann einen neuen Rücksetzlink. Die Anmeldeseite zeigt <em>Passwort vergessen?</em> nur, wo der Link auch
+  verschickt werden kann (E-Mail an und eine öffentliche Adresse).</li>
+<li>Links in E-Mails (Rücksetzlink, Einladungen, Rundschreiben, Gruppennachrichten, Spesen) nehmen
+  immer die öffentliche Adresse der Instanz <code>ZAEME_BASE_URL</code>, nie die Adresse, die eine Anfrage
+  nennt; ohne sie nur auf dem Server selbst (<code>localhost</code>), sonst wird die Anfrage mit einem Hinweis
+  darauf abgelehnt.</li>
+<li><strong>Zwei-Faktor-Anmeldung</strong> (angeboten, nie Pflicht): Unter <em>Passwort ändern</em> kann jede Person
+  zusätzlich einen Code aus einer Authenticator-App verlangen (Aegis, FreeOTP, Google oder
+  Microsoft Authenticator …). Die Einrichtung zeigt einen QR-Code und acht einmalige
+  <strong>Ersatzcodes</strong>, und zwar <strong>nur ein einziges Mal</strong>: ausdrucken oder speichern. Danach zeigt die
+  Seite, wie viele noch übrig sind; für neue die Zwei-Faktor-Anmeldung aus- und wieder einschalten.
+  Ausschalten verlangt dein Passwort und einen aktuellen Code (oder einen Ersatzcode). Solange sie eingeschaltet ist, fragt das Speichern heikler
+  Einstellungen zusätzlich nach dem aktuellen Code (zum Beispiel <em>Anmeldung mit OpenID Connect</em>
+  oder <em>Kalender und Adressbücher</em>). Die Schlüssel bleiben auf dem Server, nie in git oder im
+  Backup: nach dem Wiederherstellen auf einem anderen Server melden sich alle nur mit dem Passwort
+  an und richten die App neu ein. Ein- und Ausschalten steht im Ereignisprotokoll. Wer Handy und
+  Ersatzcodes verliert, lässt sich von einer Administratorin unter <strong>Verwaltung → Logins</strong> zurücksetzen
+  (Seite <em>Logins &amp; Rollen</em>, <em>2FA zurücksetzen</em>); die eigene nicht, die geht nur wie oben aus.</li>
+<li>Nach mehreren Fehlversuchen ist die Anmeldung für 15 Minuten gesperrt.</li>
+<li>Eine Anmeldung gilt etwa <strong>8 Stunden</strong>; danach zeigt Zäme wieder die Anmeldeseite (der Betreiber
+  kann das mit <code>ZAEME_SESSION_MAX_AGE</code> ändern, in Sekunden).</li>
+<li>Wer das Passwort ändert, auch mit einem Einladungs- oder Rücksetzlink, beendet alle anderen
+  offenen Sitzungen dieses Logins; ein noch offener Einladungs- oder Rücksetzlink gilt nicht mehr,
+  und die API-Tokens des Logins enden.</li>
+</ul>
+<h3 id="anmeldung-mit-openid-connect">Anmeldung mit OpenID Connect</h3>
+<p>Mit dem Modul <strong>Anmeldung mit OpenID Connect</strong> (aus, bis jemand es einschaltet) melden sich
+Mitglieder mit dem Konto eines Anmeldediensts an, der OpenID Connect spricht: Keycloak, Authentik,
+Zitadel, Nextcloud, Microsoft Entra, Google oder das Konto beim Hosting-Dienst, der die Instanz
+betreibt. Zäme ist dabei ein gewöhnlicher, allgemeiner Client; nichts ist auf ein Produkt
+zugeschnitten.</p>
+<figure><img alt="Anmeldung mit OpenID Connect" src="screenshots/de/49-oidc.png" title="«Anmeldung mit OpenID Connect»: Adresse des Anmeldedienstes, Client-ID und Secret, rechts die Adressen, die du beim Dienst einträgst." /><figcaption>«Anmeldung mit OpenID Connect»: Adresse des Anmeldedienstes, Client-ID und Secret, rechts die Adressen, die du beim Dienst einträgst.</figcaption></figure>
+<ul>
+<li>Die Anmeldeseite zeigt <strong>Anmelden mit <Name></strong> (die Beschriftung der Schaltfläche aus der
+  Einstellungsseite, sonst der Name des Diensts). Zäme legt dabei nie ein Login an: ein Login wird
+  mit einem Konto beim Dienst <em>verknüpft</em>. Ein Mitglied verknüpft es einmal unter <strong>Meine Daten →
+  Anmeldung mit …</strong> (zuerst das eigene Passwort und, falls eingeschaltet, der Code aus der App,
+  dann die Anmeldeseite des Diensts) und kann die Verknüpfung dort wieder lösen. Ein Hosting-Dienst
+  verknüpft die Logins seiner Instanzen selbst.</li>
+<li>Rollen, Berechtigungen und die Mitgliederdaten bleiben in Zäme. Mit Zwei-Faktor-Anmeldung fragt
+  Zäme nach dem Dienst trotzdem nach dem Code. Ein inaktives Login oder ein ausgetretenes Mitglied
+  kommt auch so nicht hinein; ein unbekanntes Konto bekommt eine neutrale Antwort.</li>
+<li>Auf Wunsch (<strong>über die E-Mail-Adresse verknüpfen</strong>, aus) verknüpft die erste Anmeldung das Login
+  selbst, aber nur wenn der Dienst die E-Mail-Adresse als bestätigt meldet und genau ein aktives
+  Login sie hat.</li>
+<li>Auf Wunsch <strong>keine Passwort-Anmeldung für verknüpfte Logins</strong>: sie melden sich dann nur noch über
+  den Dienst an, und das Passwortfeld ist auf der Anmeldeseite eingeklappt. Logins ohne Verknüpfung
+  behalten ihr Passwort, damit sich niemand aussperrt.</li>
+<li>Wer sich in Zäme abmeldet, wird auch beim Dienst abgemeldet, wenn er das anbietet (RP-initiated
+  logout); ein Dienst mit Back-Channel-Logout beendet die Sitzung in Zäme, wenn sich jemand dort
+  abmeldet.</li>
+<li>Eingerichtet von einer Administratorin unter <strong>Verwaltung → Anmeldung mit OpenID Connect</strong> (Speichern
+  braucht das eigene Passwort und den zweiten Faktor), vom Betreiber in der Konfiguration der
+  Instanz (<code>ZAEME_OIDC__ISSUER</code>, <code>__CLIENT_ID</code>, <code>__CLIENT_SECRET</code> …) oder von einem Hosting-Dienst
+  über <code>PUT /api/instance/oidc</code> (<a href="HOSTING.md">HOSTING.md</a>); die beiden letzten sind nur zu sehen, und
+  das Modul lässt sich dann auf der Seite <em>Module</em> nicht ausschalten.</li>
+<li>Die Seite fragt nach der Adresse des Diensts (<strong>Issuer</strong>), der <strong>Client-ID</strong> und dem
+  <strong>Client-Secret</strong>; für einen <strong>öffentlichen Client</strong> das Secret leer lassen (nur PKCE,
+  Client-Anmeldung <em>keine</em>). Dazu kommen die <strong>Beschriftung der Schaltfläche</strong>, die Scopes
+  (Standard <code>openid email profile</code>) und wie sich Zäme am Token-Endpunkt anmeldet
+  (<code>client_secret_basic</code>, <code>client_secret_post</code> oder keine). Wer zu einem anderen Dienst oder Client
+  wechselt, gibt das Secret neu ein. Das Secret liegt verschlüsselt auf dem Server und wird nie mehr
+  angezeigt.</li>
+<li><strong>Verbindung testen</strong> prüft, ob der Dienst antwortet, ob sich seine Signaturschlüssel lesen
+  lassen und ob sich das gespeicherte Secret noch entschlüsseln lässt. Die Seite zeigt auch, wie
+  viele Logins verknüpft sind.</li>
+<li><strong>Anmeldedienst entfernen</strong>: alle melden sich wieder mit Benutzername und Passwort an. Die
+  Verknüpfungen bleiben gespeichert, falls der Dienst später wieder eingerichtet wird.</li>
+<li>Ein Login ohne Passwort (eines, das ein Hosting-Dienst angelegt hat) kann sich unter <em>Meine Daten</em>
+  weder verknüpfen noch die Verknüpfung lösen, denn beides verlangt das Passwort; eine
+  Administratorin erstellt einen Rücksetzlink, damit es eines bekommt.</li>
+<li>Verknüpfen und Lösen stehen im Ereignisprotokoll; die Datenauskunft zeigt das verknüpfte Konto.</li>
+</ul>
+<p><strong>Zäme beim Dienst eintragen</strong> (die Einstellungsseite zeigt diese Adressen): ein Client mit
+<em>Authorization Code</em> und PKCE (S256), normalerweise vertraulich (mit Client-Secret) oder öffentlich
+ohne; Scopes <code>openid email profile</code>,</p>
+<ul>
+<li>Weiterleitungs-URI (Redirect URI) <code>https://&lt;instanz&gt;/login/oidc</code>,</li>
+<li>nach dem Abmelden (Post Logout Redirect URI) <code>https://&lt;instanz&gt;/</code>,</li>
+<li>freiwillig die Back-Channel-Logout-URI <code>https://&lt;instanz&gt;/api/auth/oidc/backchannel-logout</code>.</li>
+</ul>
+<p>Die Instanz braucht ihre öffentliche Adresse (<code>ZAEME_BASE_URL</code>). Den Issuer genau so eingeben, wie
+ihn der Dienst in <code>/.well-known/openid-configuration</code> nennt (in Keycloak die Adresse des Realms).
+Zäme nimmt nur ID-Tokens an, die mit RS256, PS256 oder ES256 signiert sind, und erreicht den Dienst
+nur über https und nie in einem privaten Netz (ausser der Betreiber erlaubt es). Einzelheiten:
+<a href="ARCHITECTURE.md">ARCHITECTURE.md</a> und, für einen Hosting-Dienst, <a href="HOSTING.md">HOSTING.md</a>.</p>
+<h3 id="die-ubersicht">Die Übersicht</h3>
+<figure><img alt="Übersicht für ein Vorstandsmitglied" src="screenshots/de/02-dashboard-admin.png" title="Die Übersicht passt sich den Rollen an. Vorstand und Kassier/in sehen Mitglieder- und Finanzzahlen." /><figcaption>Die Übersicht passt sich den Rollen an. Vorstand und Kassier/in sehen Mitglieder- und Finanzzahlen.</figcaption></figure>
+<p>Die Startseite («Übersicht») zeigt, was für die angemeldete Person wichtig ist:</p>
+<ul>
+<li><strong>Alle:</strong> die eigene Mitgliedschaft (mit einem erklärten Austrittsdatum) und offene Rechnungen;
+  mit dem Modul Gruppen auch die nächsten Termine und offenen Terminumfragen der eigenen Gruppen.</li>
+<li><strong>Vorstand, Kassier/in, Administrator/in</strong> (alle, die die Mitgliederliste sehen): aktuelle
+  Mitglieder, Beitrittsgesuche und erklärte Austritte, Mitglieder pro Kategorie und die hängigen
+  Austritte mit ihrem Datum.</li>
+<li><strong>Kassier/in, Vorstand, Revisor/in:</strong> Kassen- und Bankbestand, Ergebnis des laufenden Jahres
+  und offene Forderungen. Wurde die Buchhaltung von Hand bearbeitet und ist fehlerhaft, erscheint
+  hier eine Warnung.</li>
+<li><strong>Mit dem Modul Generalversammlung:</strong> die nächste Versammlung, zu der du eingeladen bist, mit
+  Datum, Ort und deiner Antwort (oder der Bitte, dich an- oder abzumelden) und einem Link zu
+  Einladung und Traktanden.</li>
+<li><strong>Mit dem Modul Haushalte:</strong> die offenen Haushaltsrechnungen, die dich decken, mit dem Vermerk,
+  dass sie an die Kontaktperson des Haushalts gehen (nur zum Lesen).</li>
+<li><strong>Mit dem Modul Spesen</strong> (Kassier/in, Administrator/in): <em>Offene Spesen</em>, die ältesten noch zu
+  prüfenden Spesen mit Anzahl und Betrag, und die genehmigten, noch nicht ausbezahlten.</li>
+<li><strong>Mit dem Modul Anstellungen &amp; Löhne:</strong> für Kassier/in, Revisor/in und Administrator/in eine
+  Karte <em>Löhne</em> mit den wichtigsten Warnungen, den Entwürfen und den noch nicht ausbezahlten
+  Löhnen; Angestellte mit Login sehen ihre neueste Lohnabrechnung.</li>
+<li><strong>Mit dem Modul Inventar:</strong> was du ausgeliehen hast; wer die Mitgliederliste liest, sieht, was
+  gerade ausgeliehen ist (das am längsten Ausgeliehene zuerst) mit Links zu den Gegenständen.</li>
+<li><strong>Mit dem Modul Dokumente:</strong> die neuesten Dokumente, die du sehen darfst, mit Link zur Datei.</li>
+</ul>
+<h2 id="selbstbedienung-fur-mitglieder">Selbstbedienung für Mitglieder</h2>
+<p>Jedes Mitglied, auch ohne zusätzliche Rolle, kann unter <strong>Meine Daten</strong>:</p>
+<figure><img alt="Meine Daten" src="screenshots/de/03-me.png" title="«Meine Daten»: Mitglieder halten ihre Kontaktdaten aktuell und sehen ihre Rechnungen." /><figcaption>«Meine Daten»: Mitglieder halten ihre Kontaktdaten aktuell und sehen ihre Rechnungen.</figcaption></figure>
+<ul>
+<li><strong>Kontaktdaten ändern</strong>: Name, Adresse (das Land als Kürzel mit zwei Buchstaben wie CH), E-Mail,
+  Telefon, Geburtsdatum, die <strong>Sprache für Briefe und E-Mails</strong> (Rechnungen, Mahnungen und
+  Einladungen kommen dann in dieser Sprache, sonst in der des Vereins), mit dem Modul Spesen die
+  <strong>IBAN für Spesen-Rückzahlungen</strong> (Zäme prüft sie) und die Zusatzfelder, die der Vorstand für
+  Mitglieder änderbar gemacht hat (zum Beispiel das Instrument).</li>
+<li><strong>Die eigene Mitgliedschaft sehen</strong>: Nummer, Kategorie, Status, Ein- und Austrittsdatum,
+  Funktion, die Zusatzfelder, die nur sichtbar sind, den <strong>Haushalt</strong> (und wer seine Rechnungen
+  erhält) und das Login mit seinen Rollen. Diese Felder sind für Mitglieder <strong>nur lesbar</strong>; nur der
+  Vorstand ändert sie, und das prüft der Server, nicht nur das Formular. Die internen Notizen des
+  Vorstands und das Häkchen <em>Keine Mahnungen</em> zeigt die App nicht an (sie gehören aber zum
+  Datenexport, siehe unten).</li>
+<li><strong>Eigene Rechnungen ansehen</strong> und jede mit ihrem QR-Zahlteil öffnen, zum Drucken oder Scannen im
+  E-Banking; mit dem Modul Haushalte auch die Rechnungen an den eigenen Haushalt, die das Mitglied
+  decken, nur zum Lesen.</li>
+<li><strong>Das Passwort ändern</strong> und die <strong>Zwei-Faktor-Anmeldung</strong> einschalten.</li>
+<li><strong>Rundschreiben abbestellen</strong> (<em>Keine Rundschreiben per E-Mail</em>), also die E-Mails des Vorstands
+  an viele Mitglieder.</li>
+<li><strong>Mit den Modulen:</strong> <em>Meine Gruppen</em> mit Links zu <em>Meine Termine</em> und zu <em>Adressbücher und wer
+  meine Kontaktdaten sieht</em>; die eigenen Spesen (siehe <em>Spesen</em>); <em>Bei mir ausgeliehen</em> (Inventar);
+  die Dokumente des Vereins für alle Mitglieder (Dokumente); <em>Meine Spenden</em> pro Jahr mit der
+  Spendenbestätigung als PDF für die Steuererklärung (Spenden); die eigenen Lohnabrechnungen und
+  Jahresangaben (Anstellungen &amp; Löhne); das Login mit dem Anmeldedienst verknüpfen (Anmeldung mit
+  OpenID Connect).</li>
+<li><strong>Alle eigenen Daten exportieren</strong> (<em>Meine Daten exportieren</em>) als JSON-Datei. Sie enthält den
+  vollständigen Mitgliederdatensatz, das Login (Rollen und Erstellungsdatum, nie das Passwort), alle
+  Buchungen, die das Mitglied betreffen, die Einträge des Ereignisprotokolls über es (Mahnungen,
+  E-Mails, Zwei-Faktor ein/aus …), die erhaltenen Rundschreiben und alles, was jedes Modul über das
+  Mitglied speichert, auch ausgeschaltete Module: Gruppen mit ihren Nachrichten, Antworten und
+  Stimmen in Umfragen, das Kalender-Abo, Einladungen zur GV mit Antwort und Präsenz, Anmeldungen zu
+  Anlässen, Spesen, Haushalt, Ausleihen, Spenden und Bestätigungen, API-Tokens, das verknüpfte
+  OpenID-Konto und die Lohndaten. Lässt sich der Teil eines Moduls nicht lesen, kommt der Export
+  trotzdem und nennt das fehlende Modul. Damit ist das Auskunftsrecht nach Art. 25 DSG umgesetzt.
+  <strong>Hinweis für den Vorstand:</strong> Der Export enthält alles aus der Mitgliederdatei, auch die
+  <em>internen Notizen</em> und die Zusatzfelder nur für den Vorstand. Schreibe dort nur, was du dem
+  Mitglied auch zeigen könntest.</li>
+<li><strong>Den Austritt</strong> online <strong>erklären</strong>, solange die Mitgliedschaft aktiv ist; das Austrittsdatum
+  steht dann unter <em>Mitgliedschaft</em> und auf der Übersicht.</li>
+</ul>
+<h3 id="austritt-nach-art-70-zgb">Austritt nach Art. 70 ZGB</h3>
+<figure><img alt="Austritt erklären" src="screenshots/de/04-resign.png" title="Vor dem Bestätigen sieht das Mitglied genau, wann der Austritt wirksam wird." /><figcaption>Vor dem Bestätigen sieht das Mitglied genau, wann der Austritt wirksam wird.</figcaption></figure>
+<p>Von Gesetzes wegen kann ein Mitglied immer austreten, mit einer <strong>Frist von sechs Monaten auf
+das Ende des Kalenderjahres</strong> oder der Verwaltungsperiode (Art. 70 Abs. 2 ZGB). Die Statuten
+dürfen diese Frist verkürzen, aber nicht verlängern. Zäme berechnet das Austrittsdatum
+automatisch und zeigt es vor dem Bestätigen an. Beispiele:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Erklärt am</th>
+<th>Frist</th>
+<th>Wirksam per</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30. Juni 2026</td>
+<td>6 Monate</td>
+<td>31.12.2026</td>
+</tr>
+<tr>
+<td>1. Juli 2026</td>
+<td>6 Monate</td>
+<td>31.12.2027</td>
+</tr>
+<tr>
+<td>beliebiger Tag</td>
+<td>0 Monate (Statuten erlauben Austritt jederzeit)</td>
+<td>am selben Tag</td>
+</tr>
+</tbody>
+</table></div>
+<p>Frist und Geschäftsjahr werden unter <strong>Einstellungen</strong> festgelegt. Der Vorstand sieht hängige
+Austritte in der Übersicht. Ist das Datum erreicht, wechselt der Status automatisch auf
+«Ausgetreten».</p>
+<h3 id="was-ein-mitglied-nicht-sieht">Was ein Mitglied nicht sieht</h3>
+<figure><img alt="Kein Zugriff" src="screenshots/de/19-forbidden.png" title="Ein einfaches Mitglied, das die Mitgliederliste öffnen will, erhält «Kein Zugriff»." /><figcaption>Ein einfaches Mitglied, das die Mitgliederliste öffnen will, erhält «Kein Zugriff».</figcaption></figure>
+<p>Seiten ohne Berechtigung erscheinen nicht in der Navigation. Wer sie trotzdem per URL aufruft,
+erhält <strong>«Kein Zugriff»</strong>. Dieselbe Prüfung gilt für jede Aktion, auch für Rechnungen und
+QR-Zahlteile anderer Mitglieder.</p>
+<p>Die Menüleiste oben zeigt allen <strong>Übersicht</strong>, <strong>Meine Daten</strong> und, mit dem Modul, <strong>Spesen</strong>. Wer
+keine Rolle im Vorstand hat, findet gleich daneben die Seiten des Vereins: <em>GV</em>, <em>Dokumente</em>,
+<em>Gruppen</em>, <em>Termine</em>, <em>Anlässe</em> und <em>Adressbücher</em> (jede nur mit ihrem Modul). Vorstand, Kassier/in,
+Revisor/innen und Administrator/innen bekommen stattdessen Bereiche zum Aufklappen:</p>
+<ul>
+<li><strong>Verein</strong>: GV, Dokumente, Gruppen, Termine, Anlässe, Adressbücher</li>
+<li><strong>Mitglieder</strong>: Mitglieder, Inventar</li>
+<li><strong>Finanzen</strong>: Buchhaltung, Rechnungen, Jahresrechnung, Löhne</li>
+<li><strong>Verwaltung</strong>: Logins, Einstellungen, Module, Kalender und Adressbücher, Anmeldung mit OpenID
+  Connect, Daten &amp; Backup, API-Tokens</li>
+</ul>
+<p>Du siehst nur, was du öffnen darfst; ein Bereich mit nur einem Eintrag ist ein einfacher Link. Es
+ist immer nur ein Bereich offen; er schliesst sich, wenn du eine Seite wählst, daneben klickst oder
+Escape drückst. Auf dem Handy liegt alles hinter der ☰-Schaltfläche, die Bereiche klappen dort an
+Ort und Stelle auf.</p>
+<figure><img alt="Ansicht auf dem Handy" src="screenshots/de/18-mobile.png" title="Die Oberfläche funktioniert auf dem Handy. Das Menü klappt hinter die ☰-Schaltfläche." /><figcaption>Die Oberfläche funktioniert auf dem Handy. Das Menü klappt hinter die ☰-Schaltfläche.</figcaption></figure>
+<h2 id="rollen-und-berechtigungen">Rollen und Berechtigungen</h2>
+<p>Jedes Login gehört zu genau einem Mitglied und hat immer die Rolle <strong>Mitglied</strong>. Weitere Rollen
+geben zusätzliche Rechte:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Berechtigung</th>
+<th style="text-align: center;">Mitglied</th>
+<th style="text-align: center;">Vorstand</th>
+<th style="text-align: center;">Kassier/in</th>
+<th style="text-align: center;">Revisor/in</th>
+<th style="text-align: center;">Administrator/in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eigene Daten, eigene Rechnungen, Datenexport, Austritt</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Mitgliederliste sehen</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Mitglieder erfassen und bearbeiten</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Buchhaltung und Berichte einsehen</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Buchen, Rechnungen stellen, Zahlungen erfassen, Jahresabschluss</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Datensicherung und git-Synchronisation</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Gruppen anlegen, ihre Leitung wählen, den automatischen Gruppen schreiben (Modul <em>Gruppen</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Rundschreiben per E-Mail senden (Modul <em>E-Mail</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Generalversammlungen vorbereiten, einladen, Präsenz, Beschlüsse und Protokoll erfassen (Modul <em>Generalversammlung</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Inventar führen und ausleihen (Modul <em>Inventar</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Vereinsdokumente ablegen und Vorstandsdokumente lesen (Modul <em>Dokumente</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Adressbuch aller Mitglieder herunterladen (Modul <em>Adressbücher</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>API-Tokens für andere Programme erstellen, nur lesen (Modul <em>API-Tokens</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Anlässe ausschreiben und alle Anmeldelisten sehen (Modul <em>Anlässe</em>; Gruppenleitungen für die Anlässe ihrer Gruppe)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Anstellungen und Lohnabrechnungen sehen (Modul <em>Anstellungen &amp; Löhne</em>; Angestellte ihre eigenen)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Anstellungen erfassen, Löhne abrechnen und buchen (Modul <em>Anstellungen &amp; Löhne</em>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Logins und Rollen verwalten, Einstellungen ändern</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img alt="Logins und Rollen" src="screenshots/de/15-logins-roles.png" title="«Logins &amp; Rollen»: Administratoren vergeben Rollen per Kontrollkästchen. Die Tabelle darunter erklärt jede Rolle." /><figcaption>«Logins &amp; Rollen»: Administratoren vergeben Rollen per Kontrollkästchen. Die Tabelle darunter erklärt jede Rolle.</figcaption></figure>
+<ul>
+<li><em>Logins und Rollen verwalten, Einstellungen ändern</em> umfasst auch das Ein- und Ausschalten der
+  Module, die Seiten <em>Anmeldung mit OpenID Connect</em> und <em>Kalender und Adressbücher</em> und das
+  Eintragen des git-Remotes.</li>
+<li>Die <strong>Revisorin</strong> bzw. der <strong>Revisor</strong> kann alle Bücher und Berichte lesen, aber nichts ändern,
+  und sieht die Mitgliederliste nicht. Was die Revision braucht, bleibt sichtbar: die Namen auf
+  Buchungen, Spesen und Spenden und mit dem Modul Anstellungen &amp; Löhne die Angaben der Angestellten
+  (Adresse, Geburtsdatum, AHV-Nummer, IBAN).</li>
+<li>Die Tabelle <em>Was dürfen die Rollen?</em> auf <em>Logins &amp; Rollen</em> zeigt nur die Berechtigungen der
+  eingeschalteten Module. Das Abzeichen <em>2FA</em> markiert Logins mit Zwei-Faktor-Anmeldung, <em>Einladung
+  offen</em> jene, deren Passwort noch nicht gesetzt ist.</li>
+<li>Die letzte aktive Administratorin kann nicht entfernt werden. So sperrt man sich nicht aus.</li>
+<li>Ein deaktiviertes Login (Häkchen bei <em>Aktiv</em> entfernen) ist sofort gesperrt, auch in bereits
+  offenen Sitzungen. Sein persönlicher Kalender-Link gilt nicht mehr, und seine API-Tokens enden für
+  immer.</li>
+</ul>
+<h2 id="mitglieder-verwalten">Mitglieder verwalten</h2>
+<figure><img alt="Mitgliederliste" src="screenshots/de/05-members.png" title="Mitgliederliste mit Suche, Filter nach Status und Kategorie sowie CSV-Export." /><figcaption>Mitgliederliste mit Suche, Filter nach Status und Kategorie sowie CSV-Export.</figcaption></figure>
+<p>Die Mitgliederliste (<strong>Mitglieder</strong>) zeigt die <strong>aktuellen Mitglieder</strong> (Status <em>Mitglied</em> und
+<em>Austritt erklärt</em>), ausser du wählst einen anderen Status oder <em>Alle</em>, und lässt sich nach
+Kategorie filtern. Die Suche durchsucht Nummer, Name, Ort, E-Mail, Telefon und die Werte der
+Zusatzfelder (zum Beispiel alle mit <em>Trompete</em>). Jede Zeile zeigt Kategorie, Status (mit dem
+Austrittsdatum), Funktion und den Login-Namen, falls es einen gibt. Mit dem Modul E-Mail öffnet
+<strong>E-Mail an diese Auswahl</strong> ein Rundschreiben an die Mitglieder des gewählten Status und der
+gewählten Kategorie.</p>
+<p><strong>CSV exportieren</strong> lädt <strong>alle</strong> Mitglieder jedes Status herunter (nicht nur die gefilterte
+Liste), mit allen Feldern ausser den internen Notizen und mit den Zusatzfeldern als Spalten
+<code>custom.&lt;schlüssel&gt;</code>. Die Datei öffnet sich direkt in Excel; dort nach der Spalte Status filtern,
+etwa für die Einladung zur Vereinsversammlung oder für Präsenz- und Stimmlisten.</p>
+<p><strong>+ Mitglied erfassen</strong> (Vorstand, Administrator/in) öffnet ein leeres Formular. Nur Vor- und
+Nachname sind Pflicht; ein neues Mitglied beginnt als <em>Mitglied</em> in der ersten Kategorie, mit dem
+heutigen Eintrittsdatum und dem Land CH, und bekommt die nächste freie Nummer (<code>M0001</code>, <code>M0002</code> …).
+Eine E-Mail-Adresse kann nur zu einem Mitglied gehören, auch innerhalb einer Familie, denn sie
+dient auch zum Anmelden.</p>
+<figure><img alt="Mitgliederseite" src="screenshots/de/06-member-detail.png" title="Mitgliederseite: Personalien, Mitgliedschaft, Login, Rechnungen und vollständiges Änderungsprotokoll." /><figcaption>Mitgliederseite: Personalien, Mitgliedschaft, Login, Rechnungen und vollständiges Änderungsprotokoll.</figcaption></figure>
+<p>Auf der Seite eines Mitglieds:</p>
+<ul>
+<li>bearbeitet der <strong>Vorstand</strong> Personalien und Mitgliedschaft (Kategorie, Status, Ein- und Austritt,
+  Funktion wie «Präsident/in», interne Notizen, <em>Keine Mahnungen</em>) sowie die <strong>Zusatzfelder</strong>,</li>
+<li>erstellt eine <strong>Administratorin</strong> das <strong>Login</strong> (siehe <em>Anmelden</em>): ein vorgeschlagener
+  Benutzername, auf Wunsch zusätzliche Rollen und die Einladung per E-Mail oder als Link, der nur
+  einmal angezeigt wird; für ein bestehendes Login <em>Neuen Einladungs-/Rücksetzlink erstellen</em> und
+  <em>Rollen bearbeiten</em>,</li>
+<li>stellt die <strong>Kassierin</strong> (oder eine Administratorin) mit dem Modul Mitgliederbeiträge eine
+  <strong>Einzelrechnung</strong> (Text, Betrag, Datum, Zahlungsfrist), zum Beispiel für die Anmeldung zur
+  Vereinsreise. Sie bekommt einen QR-Zahlteil, wird archiviert und gemahnt wie eine
+  Beitragsrechnung; ihr Ertrag wird auf <em>Mitgliederbeiträge</em> gebucht (mit einer Umbuchung lässt er
+  sich anderswo zeigen),</li>
+<li>sehen alle, die die Mitgliederliste sehen, das <strong>Änderungsprotokoll</strong>: die letzten 20 Änderungen
+  an diesem Eintrag, mit Person und Zeitpunkt, direkt aus git (die ganze Geschichte bleibt im
+  Datenverzeichnis).</li>
+</ul>
+<p><strong>Status:</strong> Beitritt beantragt · Mitglied · Austritt erklärt · Ausgetreten · Ausgeschlossen ·
+Verstorben · Extern (kein Mitglied, siehe <em>Spesen</em>).</p>
+<p><strong>Aufbewahrung:</strong> Daten ehemaliger Mitglieder lassen sich erst nach Ablauf der
+Aufbewahrungsfrist löschen. Standard sind 5 Jahre nach dem Austritt, entsprechend Art. 61a ZGB
+für eingetragene Vereine. Die Frist zählt ab dem <strong>Austrittsdatum</strong>: bei einem ausgeschlossenen
+oder verstorbenen Mitglied trägst du es auf der Mitgliederseite ein, sonst beginnt sie nie. Ist sie
+abgelaufen, zeigt die Seite des Mitglieds <strong>Personendaten löschen</strong> (Vorstand, Administrator/in).
+In einem Commit entfernt das die Mitgliederdatei, das Login mit seiner Zwei-Faktor-Einrichtung und
+seinen API-Tokens und was die Module über die Person speichern (Gruppenmitgliedschaften,
+Haushaltsverbindungen, zurückgegebene Ausleihen, Kalender-Link, Verknüpfung mit OpenID Connect).
+Das Löschen wird mit dem Grund abgelehnt, solange die Person noch einen Gegenstand des Vereins hat
+(Modul <em>Inventar</em>: die Ausleihe hält fest, wer ihn hat), eine laufende Anstellung oder
+Lohnabrechnungen hat, die 10 Jahre aufzubewahren sind (Modul <em>Anstellungen &amp; Löhne</em>), oder solange
+ein Modul fehlt, das Daten über sie hat. Buchungen und Belege bleiben bestehen, auch die
+archivierten Rechnungs-PDFs mit Name und Adresse, weil Bücher und Belege 10 Jahre aufzubewahren
+sind (Art. 958f OR); die Buchungen behalten die Mitgliedernummer. Frühere Fassungen des Eintrags
+bleiben in der git-Geschichte, dem unveränderbaren Nachweis der Bücher, und in bestehenden Backups;
+darum muss der Zugang zum Repository auf den Vorstand beschränkt bleiben.</p>
+<p><strong>Mitglieder übernehmen</strong> in grosser Zahl macht einmal, wer den Server betreibt, auf der
+Kommandozeile: <code>zaeme import-members &lt;Datenverzeichnis&gt; mitglieder.csv</code>. Die Datei ist UTF-8 (wie
+Excel <em>CSV UTF-8</em> speichert), getrennt mit Strichpunkt, Komma oder Tabulator, mit einer
+Kopfzeile mit den Spaltennamen des CSV-Exports (<code>first_name</code>, <code>last_name</code>, <code>street</code>, <code>postcode</code>,
+<code>city</code>, <code>email</code>, <code>category</code>, <code>joined</code> … und <code>custom.&lt;schlüssel&gt;</code>). Unbekannte Spalten und <code>id</code>
+werden übergangen: jedes Mitglied bekommt eine neue Nummer. Daten dürfen als <code>2026-03-01</code> oder
+<code>01.03.2026</code> geschrieben sein. Der Import gilt ganz oder gar nicht: ist eine Zeile ungültig (eine
+unbekannte Kategorie, ein falsches Datum, eine schon verwendete E-Mail-Adresse), wird nichts
+übernommen, und die Fehlermeldung nennt das Problem. In der Web-App gibt es keinen Import.</p>
+<h3 id="zusatzfelder-fur-mitglieder">Zusatzfelder für Mitglieder</h3>
+<p>Unter <strong>Einstellungen → Zusatzfelder für Mitglieder</strong> legt die Administratorin die Felder an, die
+der Verein braucht, zum Beispiel <em>Instrument</em>, <em>Lizenznummer</em> oder <em>T-Shirt-Grösse</em>. Jedes Feld hat
+eine Bezeichnung, einen Typ (Text, Zahl, Datum oder eine Auswahl aus einer Liste, durch Komma
+getrennt) und legt fest, was das Mitglied davon hat:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Für das Mitglied</th>
+<th>Vorstand</th>
+<th>Mitglied</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nur Vorstand</td>
+<td>sieht und ändert</td>
+<td>sieht es in der App nicht</td>
+</tr>
+<tr>
+<td>sichtbar</td>
+<td>sieht und ändert</td>
+<td>sieht es unter <em>Mitgliedschaft</em></td>
+</tr>
+<tr>
+<td>sichtbar und änderbar</td>
+<td>sieht und ändert</td>
+<td>ändert es unter <em>Meine Daten</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Felder erscheinen auf der Mitgliederseite und als Spalten <code>custom.&lt;schlüssel&gt;</code> im
+<strong>CSV-Export</strong>; <code>zaeme import-members</code> liest dieselben Spalten. Der Datenexport eines Mitglieds
+(Art. 25 DSG) enthält immer alle Werte, auch die der Felder nur für den Vorstand. Zum Entfernen
+eines Feldes die Bezeichnung leeren: Die schon erfassten Werte bleiben in den Mitgliederdaten, im
+CSV-Export und im Datenexport, und die Mitgliederseite zeigt sie als Werte entfernter Felder.
+Ändern sich die Auswahlmöglichkeiten oder der Typ eines Feldes, bleibt ein früher erfasster Wert,
+bis jemand ihn ändert.</p>
+<h3 id="haushalte">Haushalte</h3>
+<figure><img alt="Haushalte" src="screenshots/de/32-households.png" title="«Haushalte»: Mitglieder, die zusammenleben, erhalten eine gemeinsame Beitragsrechnung an ihre Kontaktperson." /><figcaption>«Haushalte»: Mitglieder, die zusammenleben, erhalten eine gemeinsame Beitragsrechnung an ihre Kontaktperson.</figcaption></figure>
+<p>Mit dem Modul <strong>Haushalte</strong> verbindet der Vorstand Mitglieder, die zusammenleben, etwa eine Familie
+oder ein Paar, zu einem <strong>Haushalt</strong> (<em>Mitglieder → Haushalte</em>). Jeder Haushalt hat einen Namen und
+eine <strong>Kontaktperson</strong>, die die Rechnung des Haushalts erhält; beides lässt sich jederzeit ändern.</p>
+<ul>
+<li>Ein Mitglied gehört <strong>zu einem Haushalt aufs Mal</strong>. <em>Haushalt erfassen</em> auf der Seite eines
+  Mitglieds oder auf der Haushaltsseite legt einen Haushalt mit diesem Mitglied als Kontaktperson
+  an; weitere Mitglieder fügst du auf der Seite des Haushalts hinzu.</li>
+<li><strong>Lösen</strong> nimmt ein Mitglied aus dem Haushalt, die Verbindung bleibt mit einem Enddatum: Die Seite
+  des Haushalts zeigt frühere Mitglieder mit <em>seit</em> und <em>bis</em>, das Änderungsprotokoll jeden
+  Schritt. Geht die Kontaktperson, wird das nächste Mitglied Kontaktperson.</li>
+<li>Die Mitgliederseite zeigt den Haushalt mit seinen Mitgliedern und die Rechnungen, die für dieses
+  Mitglied an den Haushalt gingen. Das Mitglied sieht seinen Haushalt unter <em>Mitgliedschaft</em> und in
+  der Datenauskunft. Wer nicht Kontaktperson ist, sieht auch die Haushaltsrechnungen, die ihn
+  decken, unter <em>Meine Rechnungen</em> und, solange sie offen sind, auf der Übersicht: nur zum Lesen,
+  mit der Kontaktperson als Empfängerin (die Rechnung selbst, ihr QR-Code und PDF bleiben bei der
+  Kontaktperson, die sie bezahlt).</li>
+<li>Unter <strong>Einstellungen → Mitgliederkategorien &amp; Beiträge</strong> lässt sich eine Kategorie als <strong>pro
+  Haushalt</strong> markieren (z.B. <em>Familienmitgliedschaft</em>): Ihr Beitrag wird einmal pro Haushalt
+  verrechnet statt pro Mitglied (wie sich die Haushaltsrechnung zusammensetzt: siehe
+  <em>Mitgliederbeiträge mit einem Klick</em>).</li>
+<li>Die Seite des Haushalts zeigt die <strong>Rechnungen an den Haushalt</strong> (für alle, die die Buchhaltung
+  sehen) und seine letzten 20 Änderungen. Haushalte, zu denen niemand mehr gehört, stehen getrennt
+  unter <em>Aufgelöste Haushalte</em>.</li>
+<li>Werden die Daten eines ehemaligen Mitglieds nach Ablauf der Aufbewahrungsfrist gelöscht,
+  verschwinden auch seine Verbindungen; ein Haushalt, der dann leer ist, wird entfernt.</li>
+</ul>
+<h3 id="inventar">Inventar</h3>
+<p>Mit dem Modul <strong>Inventar</strong> führt der Vorstand eine Liste dessen, was dem Verein gehört
+(<em>Mitglieder → Inventar</em> im Menü): Instrumente, Kostüme, Uniformen, Material. Jeder Gegenstand hat eine
+Nummer (<code>I0001</code>), eine Bezeichnung, eine Kategorie, eine Seriennummer, einen Wert (z.B. für die
+Versicherung), einen Standort und Bemerkungen. Die Liste lässt sich durchsuchen und nach Kategorie
+sowie nach <em>ausgeliehen</em>, <em>verfügbar</em> oder <em>ausgemustert</em> filtern; sie zeigt den Gesamtwert und
+lässt sich als CSV exportieren.</p>
+<figure><img alt="Inventar" src="screenshots/de/38-inventory.png" title="«Inventar»: die Gegenstände des Vereins mit Kategorie, Wert und wer sie ausgeliehen hat." /><figcaption>«Inventar»: die Gegenstände des Vereins mit Kategorie, Wert und wer sie ausgeliehen hat.</figcaption></figure>
+<ul>
+<li><strong>Ausleihen</strong>: Auf der Seite des Gegenstands das Mitglied und das Datum wählen (und eine
+  Bemerkung wie <em>mit Koffer</em>). Ein Gegenstand ist jeweils an ein Mitglied ausgeliehen, nur an
+  aktuelle Mitglieder und nie mit einem Datum in der Zukunft.</li>
+<li><strong>Zurücknehmen</strong>: <em>Rückgabe erfassen</em> mit dem Datum. Die Ausleihe bleibt mit <em>seit</em> und <em>bis</em> auf
+  der Seite des Gegenstands, so sieht man, wer ihn vorher hatte; jeder Schritt ist auch ein Commit.</li>
+<li><strong>Ausmustern</strong> statt löschen: Was verkauft, kaputt oder verloren ist, wird <em>ausgemustert</em> (erst
+  nach der Rückgabe). Der Gegenstand behält Seite und Geschichte und lässt sich wieder ins Inventar
+  aufnehmen.</li>
+<li>Die <strong>Mitgliederseite</strong> zeigt, was das Mitglied ausgeliehen hat und hatte. Das Mitglied sieht
+  seine eigenen Ausleihen unter <strong>Meine Daten</strong> (Gegenstand, Seriennummer, seit, bis; nicht den Wert
+  oder die Bemerkungen des Vorstands) und in der Datenauskunft, auch wenn das Modul ausgeschaltet ist.</li>
+<li>Das Inventar sehen alle, die die Mitgliederliste sehen (Vorstand, Kassier/in); ändern braucht die
+  Berechtigung <em>Inventar führen und ausleihen</em> (Vorstand, Administrator/in). Das Inventar gehört
+  nicht zur Buchhaltung: Ein Kauf wird wie gewohnt gebucht, der Wert hier dient der Übersicht.</li>
+</ul>
+<h2 id="buchhaltung">Buchhaltung</h2>
+<figure><img alt="Buchhaltung" src="screenshots/de/07-finance.png" title="«Buchhaltung»: Saldi aller Konten im gewählten Geschäftsjahr und die letzten Buchungen." /><figcaption>«Buchhaltung»: Saldi aller Konten im gewählten Geschäftsjahr und die letzten Buchungen.</figcaption></figure>
+<p>Die Buchhaltung ist eine <strong>echte doppelte Buchhaltung</strong> im offenen Format
+<a href="https://beancount.github.io/">beancount</a>. Die meisten Vereine brauchen nur eine einfache
+Buchhaltung (Art. 957 Abs. 2 OR). Deshalb erfasst man im Alltag nur <strong>Einnahme</strong> oder
+<strong>Ausgabe</strong>. Bilanz und Erfolgsrechnung ergeben sich automatisch.</p>
+<h3 id="buchung-erfassen">Buchung erfassen</h3>
+<figure><img alt="Ausgabe erfassen" src="screenshots/de/08-book-expense.png" title="Ausgabe erfassen: Datum, Betrag, Text, bezahlt von welchem Konto und Art der Ausgabe. Ein Beleg kann angehängt werden." /><figcaption>Ausgabe erfassen: Datum, Betrag, Text, bezahlt von welchem Konto und Art der Ausgabe. Ein Beleg kann angehängt werden.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Formular</th>
+<th>Fragt nach</th>
+<th>Typische Verwendung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Einnahme</strong></td>
+<td>Geldkonto, auf das eingegangen ist, + Art der Einnahme</td>
+<td>Spenden, Erträge aus Anlässen, Beiträge der Gemeinde</td>
+</tr>
+<tr>
+<td><strong>Ausgabe</strong></td>
+<td>Geldkonto, von dem bezahlt wurde, + Art der Ausgabe</td>
+<td>Miete, Material, Bankspesen</td>
+</tr>
+<tr>
+<td><strong>Umbuchung (Soll/Haben)</strong></td>
+<td>Soll-Konto + Haben-Konto</td>
+<td>Eröffnungsbilanz, Bareinzahlung auf die Bank, Abgrenzungen</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Beträge können schweizerisch eingegeben werden, etwa <code>1'234.50</code> oder <code>12,30</code>.</li>
+<li>Einen <strong>Beleg</strong> anhängen: ein PDF, ein Foto (JPEG, PNG, WebP) oder eine Textdatei (TXT, XML,
+  CSV), bis 15 MB. Er wird bei der Buchung unter <code>documents/&lt;Jahr&gt;/</code> abgelegt und in git
+  versioniert. Fotos (JPEG, PNG, WebP) werden dabei aufrecht gedreht und auf höchstens 2000 Pixel
+  verkleinert, damit die zehn Jahre Aufbewahrung das Archiv nicht aufblähen; PDFs bleiben, wie sie
+  hochgeladen wurden. Standort, Kamera und andere Metadaten werden entfernt. HEIC-Fotos (das eigene
+  Format des iPhones) werden mit dem Hinweis abgelehnt, sie als JPG oder PDF hochzuladen: Zäme
+  könnte sie weder verkleinern noch den Standort entfernen. Ein im Browser ausgewähltes Foto
+  schickt das iPhone ohnehin als JPEG.</li>
+<li><strong>Partner (optional)</strong> nennt die Gegenpartei (die Gemeinde, einen Lieferanten); das Journal zeigt
+  sie neben dem Text.</li>
+<li><strong>Buchen &amp; nächste</strong> speichert und öffnet gleich ein leeres Formular für die nächste Buchung.</li>
+<li>Die Seite des Belegs zeigt ein Foto direkt an und hat für jeden Beleg <strong>Öffnen</strong> und
+  <strong>Herunterladen</strong>. Im Journal markiert 📎 die Buchungen mit Beleg.</li>
+</ul>
+<h3 id="belege-storno-und-kontoblatt">Belege, Storno und Kontoblatt</h3>
+<figure><img alt="Beleg" src="screenshots/de/10-voucher.png" title="Jede Buchung ist ein nummerierter Beleg mit Soll und Haben, der erfassenden Person und dem Speicherort im Journal." /><figcaption>Jede Buchung ist ein nummerierter Beleg mit Soll und Haben, der erfassenden Person und dem Speicherort im Journal.</figcaption></figure>
+<ul>
+<li>Jede Buchung erhält eine <strong>fortlaufende Belegnummer</strong> (<code>2026-0001</code>, <code>2026-0002</code>, …).</li>
+<li>Buchungen werden <strong>nie geändert oder gelöscht</strong>. Ein Fehler wird mit <strong>Stornieren</strong> korrigiert:
+  Zäme bucht die genaue Gegenbuchung, danach wird richtig neu gebucht. So bleibt die Buchhaltung
+  nachprüfbar, wie es die Grundsätze ordnungsmässiger Buchführung verlangen (Art. 957a OR).</li>
+<li><strong>Stornieren</strong> fragt nach einem <strong>Grund</strong> (er wird Teil des Buchungstexts des Stornos) und einem
+  <strong>Datum</strong> (vorgegeben heute; es muss in einer offenen Periode liegen). Beleg und Storno verweisen
+  aufeinander, und das Journal zeigt stornierte Buchungen durchgestrichen. Ein Storno selbst lässt
+  sich nicht stornieren: dann die Buchung neu erfassen. Manche Buchungen eines Moduls lassen sich
+  nicht stornieren, solange etwas von ihnen abhängt, zum Beispiel die Genehmigung von Spesen oder
+  eine schon ausbezahlte Lohnabrechnung (zuerst die Auszahlung stornieren).</li>
+<li>Vor jedem Speichern prüft beancount die Buchhaltung. Würde eine Buchung sie ungültig machen
+  (nicht ausgeglichen, unbekanntes Konto, Periode bereits abgeschlossen), wird sie abgelehnt und
+  nichts gespeichert.</li>
+</ul>
+<figure><img alt="Kontoblatt" src="screenshots/de/09-account-ledger.png" title="Kontoblatt des Bankkontos mit Saldovortrag und laufendem Saldo." /><figcaption>Kontoblatt des Bankkontos mit Saldovortrag und laufendem Saldo.</figcaption></figure>
+<p>Das <strong>Journal</strong> zeigt alle Buchungen eines Geschäftsjahres. Wählt man ein Konto, erscheint sein
+Kontoblatt mit Saldovortrag und laufendem Saldo. Beides lässt sich als CSV exportieren. Ist
+zusätzlich ein Projekt gewählt, zeigt das Kontoblatt nur dessen Buchungen und darum keinen Saldo.</p>
+<h3 id="kontenplan">Kontenplan</h3>
+<p>Der Standard-Kontenplan folgt der Nummerierung des Schweizer <strong>Kontenrahmens KMU</strong>, den
+Kassiere und Revisorinnen kennen: 1xxx Aktiven, 2xxx Fremdkapital und Vereinsvermögen,
+3xxx Ertrag, 4xxx–6xxx Aufwand (ausser 6950 <em>Finanzertrag</em>, der wie im Kontenrahmen KMU ein Ertrag
+ist), 8xxx Steuern und ausserordentliche Posten. Neue Konten (eine Nummer mit 3 bis 6 Ziffern, die
+noch frei ist) lassen sich jederzeit unter <strong>Kontenplan</strong> eröffnen; umbenennen oder schliessen
+lässt sich ein Konto in der App nicht. Forderungen werden automatisch pro Mitglied geführt.</p>
+<p>Die Felder <em>Eingang auf</em> / <em>Bezahlt von</em>, das Erfassen einer Zahlung, der Bankimport und
+die Auszahlung von Spesen bieten nur die <strong>Geldkonten</strong> des Vereins an: 1000 <em>Kasse</em> und 1020
+<em>Bank</em> im Standard-Kontenplan. Ein zweites Bank- oder Sparkonto, das unter <em>Kontenplan</em> eröffnet
+wurde, steht im Formular <strong>Umbuchung</strong> zur Verfügung, ist aber kein Geldkonto. Damit es eines wird,
+ergänzt, wer das Datenverzeichnis betreut, in <code>ledger/accounts.beancount</code> unter seinem
+<code>open</code>-Eintrag die Zeile <code>role: "money"</code>.</p>
+<h3 id="projekte-kostenstellen">Projekte (Kostenstellen)</h3>
+<figure><img alt="Projekte" src="screenshots/de/33-projects.png" title="«Projekte»: Ertrag, Aufwand und Ergebnis pro Projekt oder Kostenstelle im Geschäftsjahr, inklusive CSV-Export." /><figcaption>«Projekte»: Ertrag, Aufwand und Ergebnis pro Projekt oder Kostenstelle im Geschäftsjahr, inklusive CSV-Export.</figcaption></figure>
+<p>Ein Projekt ist alles, dessen Ergebnis der Vorstand für sich sehen will: das Sommerfest, das
+Jahreskonzert, die Jugendabteilung, ein Fonds für neue Uniformen. Der Kassier erfasst sie unter
+<em>Buchhaltung → Projekte</em> (eine Bezeichnung; der Schlüssel, z.B. <code>sommerfest</code>, entsteht daraus)
+und wählt dann beim Erfassen einer Einnahme oder Ausgabe, beim Buchen einer Zeile des Bankimports
+oder beim Genehmigen von Spesen im Feld <strong>Projekt</strong> eines aus. Das Feld erscheint erst, wenn es
+Projekte gibt.</p>
+<ul>
+<li>Das Projekt steht in der Buchhaltung als beancount-Tag <strong><code>#projekt-&lt;Schlüssel&gt;</code></strong> an der Buchung;
+  auch andere beancount-Werkzeuge (Fava, <code>bean-query</code>) können danach filtern.</li>
+<li><em>Buchhaltung → Projekte</em> und die <strong>Jahresrechnung</strong> zeigen <strong>Ertrag, Aufwand und Ergebnis pro
+  Projekt</strong> im Geschäftsjahr, dann die Zeile <em>Ohne Projekt</em> und das Total, das der Erfolgsrechnung
+  entspricht. <strong>CSV</strong> exportiert dieselbe Tabelle; ein Klick auf ein Projekt öffnet seine Buchungen
+  im Journal, das sich auch nach Projekt filtern lässt (sein CSV-Export hat eine Spalte Projekt).</li>
+<li>Buchungen werden nie geändert, also auch ihr Projekt nicht. Ein falsches Projekt korrigierst du
+  auf dem Beleg mit <strong>Projekt ändern</strong>: die Buchung wird storniert (das Storno behält das alte
+  Projekt, dort ergibt sich null) und mit dem neuen Projekt neu gebucht, in einem Commit. In einer
+  offenen Periode tragen beide das Datum der ursprünglichen Buchung, in einer abgeschlossenen das
+  heutige. Rechnungen, Zahlungen und andere Buchungen eines Moduls korrigierst du mit Storno und
+  neuer Buchung von Hand.</li>
+<li>Ein Projekt, das vorbei ist, wird <strong>abgeschlossen</strong> (Haken bei <em>aktiv</em> entfernen): es wird beim Buchen
+  nicht mehr angeboten, bleibt aber in den Berichten der Jahre, in denen es Buchungen hat. Ein
+  Projekt mit Buchungen lässt sich nicht entfernen.</li>
+<li>Vorstand und Revision sehen die Ergebnisse; nur der Kassier (und die Administratorin) ändert die
+  Liste und bucht.</li>
+</ul>
+<h2 id="rechnungen-und-qr-rechnung">Rechnungen und QR-Rechnung</h2>
+<figure><img alt="Rechnungen" src="screenshots/de/11-invoices.png" title="«Rechnungen»: offene oder alle Rechnungen und die Verrechnung der Jahresbeiträge." /><figcaption>«Rechnungen»: offene oder alle Rechnungen und die Verrechnung der Jahresbeiträge.</figcaption></figure>
+<h3 id="mitgliederbeitrage-mit-einem-klick">Mitgliederbeiträge mit einem Klick</h3>
+<p>Unter <strong>Mitgliederbeiträge verrechnen</strong> wählt die Kassierin Periode, Rechnungsdatum,
+Zahlungsfrist und Mitgliederkategorien. Zäme erstellt dann für jedes Mitglied dieser Kategorien,
+das am <strong>Rechnungsdatum</strong> aktuelles Mitglied ist, eine Rechnung mit dem Beitrag der jeweiligen
+Kategorie. Wird die Verrechnung für dieselbe Periode ein zweites Mal ausgeführt, werden bereits
+verrechnete Mitglieder übersprungen.</p>
+<ul>
+<li>Die <strong>Periode</strong> ist freier Text (<code>2026</code>, oder <code>2025/26</code> für ein Geschäftsjahr, das nicht dem
+  Kalenderjahr folgt); auf sie bezieht sich <em>bereits verrechnet</em>.</li>
+<li>Die Kategorien mit einem Beitrag sind schon angekreuzt. Eine Kategorie mit Beitrag 0 (zum
+  Beispiel Ehrenmitglieder) bekommt nie eine Rechnung.</li>
+<li>Der Text lautet <em>Mitgliederbeitrag <Periode></em>, ausser du schreibst einen eigenen. Ohne
+  Zahlungsfrist zählen die Mahnungen ab 30 Tagen nach dem Rechnungsdatum.</li>
+<li>Einzelne Rechnungen entstehen anderswo: als <strong>Einzelrechnung</strong> auf der Mitgliederseite oder als
+  Beitragsrechnung beim Annehmen eines Online-Antrags.</li>
+</ul>
+<p>Mit dem Modul <strong>Haushalte</strong> erhalten die Mitglieder eines Haushalts <strong>eine Rechnung an die
+Kontaktperson</strong>, mit ihren Namen im Text. Eine Kategorie <em>pro Haushalt</em> zählt einmal (der höchste
+solche Beitrag, wenn Mitglieder in verschiedenen Haushaltskategorien sind), jede andere Kategorie
+einmal pro Mitglied, alles auf derselben Rechnung. Wer im Lauf des Jahres in einer Kategorie <em>pro
+Haushalt</em> zu einem Haushalt dazukommt, ist schon gedeckt. Mitglieder ohne Haushalt erhalten wie
+bisher ihre eigene Rechnung.</p>
+<p>Jede Rechnung ist eine Buchung (Forderung an das Mitglied, Ertrag «Mitgliederbeiträge»). Ihr
+Status ergibt sich immer aus der Buchhaltung: <strong>offen</strong> · <strong>überfällig</strong> · <strong>teilbezahlt</strong> ·
+<strong>bezahlt</strong> · <strong>storniert</strong>.</p>
+<p><strong>Eine Rechnung stornieren:</strong> Eine Rechnung wird nie gelöscht. Öffne ihre Buchung (die Belegnummer
+auf der Rechnungsseite) und klicke <strong>Stornieren</strong>, mit einem Grund. Die Rechnung ist dann
+<em>storniert</em>, und allfällige Mahngebühren darauf werden im selben Schritt storniert. Eine stornierte
+Rechnung steht nicht mehr in der Liste der offenen, im Sammeldruck oder bei den Mahnungen, und der
+Bankimport ordnet ihre Referenz nicht mehr zu. Die nächste Verrechnung für dieselbe Periode stellt
+dem Mitglied wieder eine Rechnung.</p>
+<h3 id="qr-zahlteil">QR-Zahlteil</h3>
+<figure><img alt="Rechnung mit QR-Zahlteil" src="screenshots/de/12-invoice-qr.png" title="Rechnung mit Schweizer QR-Zahlteil. Mitglieder sehen dieselbe Seite für ihre eigenen Rechnungen und können sie drucken oder im E-Banking scannen." /><figcaption>Rechnung mit Schweizer QR-Zahlteil. Mitglieder sehen dieselbe Seite für ihre eigenen Rechnungen und können sie drucken oder im E-Banking scannen.</figcaption></figure>
+<ul>
+<li>Der Zahlteil entspricht dem Standard der Schweizer QR-Rechnung und ist in der Sprache der Leserin
+  beschriftet. Mit einer normalen IBAN trägt
+  er eine <strong>Creditor Reference (RF, ISO 11649)</strong>, mit einer <strong>QR-IBAN</strong> eine <strong>QR-Referenz</strong>.</li>
+<li>Mitglieder öffnen ihre Rechnungen unter <strong>Meine Daten</strong> und können durch Scannen des Codes
+  bezahlen.</li>
+<li><strong>PDF</strong> auf der Rechnung ergibt den A4-Brief mit dem Zahlteil unten, <strong>Original</strong> die Fassung,
+  die beim Ausstellen archiviert wurde, und <strong>Drucken</strong> druckt die Seite, wie sie angezeigt ist.</li>
+<li>QR-Rechnungen brauchen die Adresse des Vereins und eine gültige IBAN oder QR-IBAN in den
+  <em>Einstellungen</em> und gehen in CHF oder EUR. Bis dahin zeigt die Rechnungsliste eine Warnung mit
+  einem Link zu den Einstellungen, und Rechnungen werden nicht archiviert.</li>
+<li>Neben dem Brief zeigt die Rechnungsseite die Referenz, die Buchung, die versandten Mahnungen
+  (jede mit ihrem <em>Original</em>), die versandten E-Mails und die Zahlungen, jede mit ihrem Beleg
+  verlinkt.</li>
+<li>Die Kassierin erfasst eingehende Zahlungen auf der Rechnung: <strong>Zahlung erfassen</strong> schlägt den
+  offenen Betrag und das Konto <em>Bank</em> vor; für eine Teilzahlung den Betrag ändern.</li>
+</ul>
+<h3 id="pdf-briefe-und-sammeldruck">PDF-Briefe und Sammeldruck</h3>
+<ul>
+<li><strong>PDF</strong> auf einer Rechnung ergibt einen A4-Brief: Absender, die Adresse passend für ein Schweizer
+  Fenstercouvert (Fenster rechts oder links, siehe <em>Einstellungen</em>), die Beträge und unten der
+  QR-Zahlteil zum Abtrennen. Der Brief nutzt die Schrift DejaVu Sans, damit Namen wie <em>Čapek</em>
+  oder <em>Łukasz</em> richtig gedruckt werden; der Zahlteil Liberation Sans, wie es die Vorgaben zur
+  QR-Rechnung verlangen. Lange Adressen werden kleiner gesetzt, damit sie im Fenster bleiben.</li>
+<li><strong>Offene Rechnungen drucken (PDF)</strong> in der Rechnungsliste fasst alle offenen Rechnungen in einem
+  PDF zusammen, sortiert nach Postleitzahl und Name, mit einem Deckblatt mit Anzahl und Total. Ist
+  E-Mail eingerichtet, druckt der Knopf nur die Briefe für Mitglieder ohne E-Mail-Adresse.</li>
+<li>Jeder Brief ist in der Sprache des Mitglieds (<em>Sprache für Briefe und E-Mails</em> auf der
+  Mitgliederseite), sonst in der Vereinssprache.</li>
+<li>Drucken und E-Mail erzeugen den Brief immer frisch aus der Buchhaltung (mit allfälligen
+  Mahngebühren und Zahlungen). Zusätzlich wird jede neue Rechnung <strong>einmal so archiviert, wie sie
+  ausgestellt wurde</strong>: Der Worker legt ihr PDF als Beleg unter <code>documents/&lt;Jahr&gt;/invoices/</code> ab
+  (versioniert, 10 Jahre aufbewahrt wie alle Belege). <strong>Original</strong> auf der Rechnung öffnet es, und
+  die Rechnungsbuchung zeigt es als Beleg. Für Rechnungen von vor dieser Funktion erstellt
+  <code>zaeme archive-invoices &lt;Datenverzeichnis&gt;</code> die fehlenden PDFs, auf der Seite als nachträglich
+  archiviert vermerkt (auch Mahnbriefe). Fehlen IBAN oder Vereinsadresse noch, wartet der Worker, damit das Original
+  immer den QR-Zahlteil hat.</li>
+</ul>
+<figure><img alt="PDF-Brief" src="screenshots/de/21-invoice-pdf.png" title="PDF-Brief fürs Fenstercouvert, unten der QR-Zahlteil." /><figcaption>PDF-Brief fürs Fenstercouvert, unten der QR-Zahlteil.</figcaption></figure>
+<h3 id="mahnungen">Mahnungen</h3>
+<p><strong>Rechnungen → Mahnungen</strong> zeigt die offenen Rechnungen, deren nächste Mahnstufe fällig ist.
+Voreingestellt sind eine <em>Zahlungserinnerung</em> 10 Tage nach Fälligkeit (gratis), dann eine <em>1.</em> und
+<em>2. Mahnung</em> jeweils 20 Tage nach der letzten Frist, mit Gebühren von 5.00 und 10.00. Stufen, Tage
+und Gebühren stellst du unter <em>Einstellungen</em> ein.</p>
+<ul>
+<li>Rechnungen markieren, Datum wählen, <strong>Mahnungen erstellen</strong>. Zäme hält jede Mahnung fest, bucht
+  eine allfällige Gebühr auf die Rechnung (sie gehört zum offenen Betrag und wird mit derselben
+  QR-Referenz bezahlt; der Ertrag geht auf <em>Übriger Ertrag</em>), setzt eine neue Frist und bietet die
+  Briefe als ein PDF an (<strong>Mahnbriefe öffnen</strong>).</li>
+<li>Die Rechnungsseite zeigt die versandten Mahnungen; eine Stufe wird nie zweimal versandt. Jeder
+  Mahnbrief wird so archiviert, wie er versandt wurde (<code>documents/&lt;Jahr&gt;/reminders/</code>, daneben
+  <strong>Original</strong>), und die Buchung einer Mahngebühr zeigt ihn als Beleg.</li>
+<li>Nach einer Mahnung hat das Mitglied eine <strong>neue Zahlungsfrist</strong>, standardmässig 20 Tage
+  (<em>Einstellungen</em>, 1–90 Tage); die nächste Stufe zählt ab dieser Frist. Eine Rechnung ohne
+  Zahlungsfrist gilt 30 Tage nach dem Rechnungsdatum als fällig.</li>
+<li>Jede Stufe kann in den <em>Einstellungen</em> ihre eigene <strong>Bezeichnung</strong> haben, und in der leeren Zeile
+  lässt sich eine weitere Stufe anfügen.</li>
+<li>Jeder Brief ist in der Sprache des Mitglieds. Mit dem Häkchen <em>Per E-Mail senden, wo eine Adresse
+  bekannt ist</em> (Modul E-Mail) bekommen Mitglieder mit Adresse ihn per E-Mail, und das PDF enthält
+  nur die Briefe für die Post.</li>
+<li>Die Liste <strong>Versandt</strong> auf der Seite der Mahnungen behält die letzten Durchgänge: ein Klick druckt
+  einen Durchgang nochmals, mit den Rechnungen, wie sie jetzt stehen (seither eingegangene
+  Zahlungen eingerechnet). Das archivierte <strong>Original</strong> auf der Rechnung zeigt den Brief, wie er
+  hinausging.</li>
+<li>Mitglieder mit <strong>Keine Mahnungen</strong> (Mitgliederseite) werden übersprungen.</li>
+<li>Das Schweizer Recht kennt keine gesetzlichen Mahnstufen. Mahngebühren nur verlangen, wenn
+  Statuten oder Beitragsreglement sie vorsehen.</li>
+</ul>
+<figure><img alt="Mahnungen" src="screenshots/de/20-reminders.png" title="«Mahnungen» listet die überfälligen Rechnungen mit nächster Stufe und Gebühr." /><figcaption>«Mahnungen» listet die überfälligen Rechnungen mit nächster Stufe und Gebühr.</figcaption></figure>
+<h3 id="bankimport">Bankimport</h3>
+<figure><img alt="Bankimport" src="screenshots/de/30-bank.png" title="«Bankdatei importieren»: camt.052/053/054-Dateien aus jedem Schweizer E-Banking hochladen und erkannte Rechnungszahlungen vor dem Buchen prüfen." /><figcaption>«Bankdatei importieren»: camt.052/053/054-Dateien aus jedem Schweizer E-Banking hochladen und erkannte Rechnungszahlungen vor dem Buchen prüfen.</figcaption></figure>
+<p>Ist das Modul <strong>Bankimport</strong> eingeschaltet, lädt die Kassierin den Kontoauszug (camt.053), die
+Gutschriftsanzeige (camt.054) oder den untertägigen Auszug (camt.052) als XML-Datei aus dem
+E-Banking jeder Schweizer Bank herunter und lädt ihn unter <em>Buchhaltung → Bankdatei importieren</em>
+hoch. Bevor etwas gebucht wird, zeigt Zäme jede Zeile mit einem Vorschlag:</p>
+<ul>
+<li><strong>Rechnungszahlung</strong>: erkannt an der QR- oder RF-Referenz, an der Rechnungsnummer im Text oder
+  an Betrag und Name; die Seite sagt, woran. Eine Sammelgutschrift mit vielen QR-Zahlungen wird
+  zu einer Zeile pro Zahlung.</li>
+<li><strong>Spesenauszahlung</strong> (mit eingeschaltetem Modul Spesen): ausbezahltes Geld für genehmigte
+  Spesen, erkannt an der Spesennummer, die die pain.001-Zahlungsdatei der Bank als Referenz
+  mitgegeben hat (oder im Text), oder an Betrag und IBAN des Mitglieds. Gebucht wird es als
+  Auszahlung der Spesen, die dann <em>bezahlt</em> sind. Ist die Auszahlung schon von Hand gebucht, weist
+  Zäme darauf hin, damit die Zeile nicht doppelt gebucht wird. Weicht der Betrag von den genehmigten
+  Spesen ab, bleibt die Zeile für eine Buchung von Hand.</li>
+<li><strong>Lohnauszahlung</strong> (mit eingeschaltetem Modul Anstellungen &amp; Löhne): die Auszahlung einer
+  gebuchten Lohnabrechnung, erkannt an der Abrechnungsnummer (<code>L2026-0001</code>), die die pain.001-Datei
+  als Referenz mitgegeben hat, oder an Betrag und IBAN der angestellten Person. Gebucht wird sie als
+  Auszahlung, und die Lohnabrechnung ist dann <em>bezahlt</em>.</li>
+<li><strong>Andere Buchung</strong>: gebucht auf das Konto, das du wählst, ein Ertrags- oder Aufwandkonto oder ein
+  Bilanzkonto (etwa ein Übertrag vom Sparkonto), auf Wunsch auf ein Projekt.</li>
+<li><strong>Bereits importiert</strong>: wird übersprungen. Jede Bankzeile wird nur einmal gebucht, auch wenn sich
+  Wochen- und Monatsauszüge überschneiden.</li>
+<li><strong>Nicht buchbar</strong>: zum Beispiel eine fremde Währung oder ein Datum in einem abgeschlossenen
+  Geschäftsjahr.</li>
+</ul>
+<p>Hinweise bei einer Zeile sagen, was einen Blick braucht: eine <strong>Teilzahlung</strong> (was offen bleibt),
+eine <strong>Überzahlung</strong> (die Differenz wird dem Mitglied gutgeschrieben), eine Rechnung, die <strong>schon
+bezahlt</strong> ist (nicht angekreuzt: doppelt bezahlt oder von Hand erfasst?), oder eine <strong>stornierte</strong>
+(das Geld als Ertrag buchen oder zurückzahlen).</p>
+<p>Für die eigene IBAN des Vereins aus den Einstellungen ist <em>Bank</em> (1020) schon gewählt. Kommt eine
+Datei zum ersten Mal von einer anderen IBAN, wählst du das Bankkonto in der Buchhaltung und kannst
+Zäme die Zuordnung merken lassen. Zeilen ankreuzen und buchen: alles in einem Commit, und die
+Bankdatei wird einmal als <strong>Beleg</strong> all dieser Buchungen unter <code>documents/&lt;Jahr&gt;/bank/</code> abgelegt,
+so öffnet jede Buchung ihren Auszug. Rechnungen werden nur zugeordnet, solange das Modul
+Mitgliederbeiträge eingeschaltet ist. <strong>Abbrechen</strong> löscht eine hochgeladene Datei, die du nicht
+buchen willst; eine Datei, die nie bestätigt wird, löscht Zäme nach einer Woche, sie wird nie
+committet. Die Seite zum Hochladen zeigt die zuletzt importierten Buchungen.</p>
+<h3 id="versand-per-e-mail">Versand per E-Mail</h3>
+<p>Hat die Betreiberin des Servers SMTP eingerichtet (siehe <code>config/zaeme.example.yaml</code>), versendet Zäme:</p>
+<ul>
+<li><strong>Rechnungen</strong>: <em>Offene Rechnungen per E-Mail senden</em> schickt jede offene Rechnung als PDF an die Adresse des Mitglieds,</li>
+<li><strong>Mahnungen</strong>: beim Erstellen <em>Per E-Mail senden, wo eine Adresse bekannt ist</em> ankreuzen,</li>
+<li><strong>Einladungen</strong> für ein neues Login, mit dem Link zum Passwort-Setzen, und die Links von
+  <em>Passwort vergessen?</em>,</li>
+<li><strong>Rundschreiben</strong> an eine Auswahl von Mitgliedern (siehe unten),</li>
+<li><strong>Gruppennachrichten, Termine und Terminumfragen</strong> (siehe <em>Gruppen und Termine</em>),</li>
+<li>Einladungen zur <strong>Generalversammlung</strong> mit der Kalenderdatei, und Absagen,</li>
+<li>Bestätigungen von <strong>Anlässen</strong>, Hinweise auf die Warteliste, das Nachrücken und Absagen,</li>
+<li>die Bestätigung an eine Person, die sich <strong>online anmeldet</strong>, und einen Hinweis an die Adresse
+  des Vereins,</li>
+<li>einen Hinweis auf neue <strong>Spesen</strong> an Kassier/innen.</li>
+</ul>
+<p>Jede E-Mail ist in der Sprache des Mitglieds geschrieben (<em>Sprache für Briefe und E-Mails</em>). Der
+Hintergrunddienst versendet die Mails und versucht es erneut, wenn der Mailserver nicht
+erreichbar ist. Die Einstellungsseite zeigt den Status, fehlgeschlagene Mails und einen Knopf
+<strong>Test-E-Mail senden</strong>. Wer welche Mail erhalten hat (ohne Inhalt), steht in der Historie. Ohne
+SMTP funktioniert alles per Druck.</p>
+<h3 id="rundschreiben-an-eine-auswahl-von-mitgliedern">Rundschreiben an eine Auswahl von Mitgliedern</h3>
+<figure><img alt="Rundschreiben" src="screenshots/de/34-circular.png" title="«Rundschreiben»: Empfänger nach Status, Kategorie und Gruppe filtern, Vorschau prüfen und versenden." /><figcaption>«Rundschreiben»: Empfänger nach Status, Kategorie und Gruppe filtern, Vorschau prüfen und versenden.</figcaption></figure>
+<p><strong>Mitglieder → E-Mail an diese Auswahl</strong> (Vorstand und Administrator/in, mit dem Modul E-Mail)
+öffnet die Seite <em>Rundschreiben</em> mit dem Filter der Mitgliederliste. Du wählst die Empfänger nach
+<strong>Status</strong> (vorgegeben: aktuelle Mitglieder), <strong>Kategorie</strong> und, mit dem Modul Gruppen, nach einer
+<strong>Gruppe</strong>. Bevor etwas versandt wird, zeigt die Seite, wie viele Mitglieder die E-Mail erhalten,
+wer passt, aber <strong>keine E-Mail-Adresse</strong> hat (diese brauchen einen Brief), und wer Rundschreiben
+<strong>abbestellt</strong> hat. Dann Betreff und Text schreiben und senden. Du kannst mehrere Status und
+Kategorien ankreuzen; verstorbene Mitglieder bekommen nie eine E-Mail. Der Knopf in der
+Mitgliederliste übernimmt deren Filter nach Status und Kategorie (nicht eine Textsuche).</p>
+<ul>
+<li>Jede E-Mail endet mit einem kurzen Hinweis in der Sprache des Mitglieds, wie es Rundschreiben
+  unter <em>Meine Daten</em> abbestellt. Antworten gehen an die Adresse des Vereins.</li>
+<li>Mitglieder bestellen selbst ab, mit <em>Keine Rundschreiben per E-Mail</em> unter <em>Meine Daten</em>.
+  Dasselbe Häkchen gilt für Nachrichten an die automatischen Gruppen. Die Wahl und die erhaltenen
+  Rundschreiben stehen im Datenexport.</li>
+<li>Der Hintergrunddienst versendet die Mails wie Rechnungen. Die Historie hält jedes Rundschreiben
+  fest (Absender/in, Betreff, Filter und die Mitgliedernummern der Empfänger, nicht den Text) und
+  jede Zustellung; die Seite listet die bisherigen Rundschreiben mit der Zahl der Zustellungen.</li>
+</ul>
+<h2 id="online-mitgliedschaftsantrag">Online-Mitgliedschaftsantrag</h2>
+<p>Ist das Modul <strong>Online-Anmeldung</strong> eingeschaltet, kann man sich unter <code>/apply</code> bewerben (die
+Einstellungsseite zeigt die vollständige Adresse für eure Website). Das Formular fragt nach Vor-
+und Nachname, Strasse, PLZ, Ort und E-Mail (Pflicht) und auf Wunsch nach Hausnummer, Telefon,
+Geburtsdatum und der Sprache für Briefe und E-Mails; jede Kategorie steht mit ihrem Beitrag da, und
+es hat Platz für eine Nachricht an den Vorstand. Die Zustimmung zu den Statuten wird nur verlangt,
+wenn ein Link zu den Statuten hinterlegt ist, die Zustimmung zur Datenbearbeitung immer (mit
+eurer Datenschutzerklärung verlinkt, wenn ihr eine hinterlegt); der Zeitpunkt jeder Zustimmung
+bleibt beim Antrag gespeichert. Spam halten ein verstecktes Feld, eine Mindest-Ausfüllzeit und ein
+Limit pro Adresse fern, ohne Dienst von Dritten.</p>
+<figure><img alt="Antragsformular" src="screenshots/de/22-apply.png" title="Das öffentliche Antragsformular unter /apply, mit Links zu Statuten und Datenschutzerklärung." /><figcaption>Das öffentliche Antragsformular unter /apply, mit Links zu Statuten und Datenschutzerklärung.</figcaption></figure>
+<ul>
+<li>Der Antrag erscheint als Mitglied mit Status <em>Beitritt beantragt</em> (die Übersicht zählt sie). Ist
+  E-Mail eingerichtet, erhält die Person eine Bestätigung und die Vereinsadresse einen Hinweis.</li>
+<li>Auf seiner Seite <strong>nimmt</strong> der Vorstand ihn mit dem Eintrittsdatum <strong>an</strong>. Kassier/in oder eine
+  Administratorin kann dabei gleich den Beitrag des laufenden Jahres verrechnen (nur wenn die
+  Kategorie einen hat); ein Vorstandsmitglied ohne die Rolle Kassier/in nimmt ohne an, und die
+  Kasse stellt die Rechnung später.</li>
+<li>Gehört die E-Mail-Adresse schon einem Mitglied, sagt das öffentliche Formular nichts (es darf
+  nicht verraten, wer Mitglied ist), aber der Antrag zeigt eine Warnung und lässt sich erst
+  annehmen, wenn das geklärt ist.</li>
+<li><strong>Ablehnen</strong> löscht die Angaben der Person (sie wurde nie Mitglied, es gibt also nichts
+  aufzubewahren); das Ereignisprotokoll hält die Ablehnung nur mit der Nummer fest.</li>
+</ul>
+<figure><img alt="Offener Antrag" src="screenshots/de/23-application.png" title="Ein Antrag auf der Mitgliederseite: Der Vorstand nimmt ihn an, auf Wunsch mit Beitragsrechnung, oder lehnt ihn ab." /><figcaption>Ein Antrag auf der Mitgliederseite: Der Vorstand nimmt ihn an, auf Wunsch mit Beitragsrechnung, oder lehnt ihn ab.</figcaption></figure>
+<h2 id="gruppen-und-termine">Gruppen und Termine</h2>
+<p>Arbeitsgruppen, Teams und Kommissionen (der Chor, die Jugend, das Festkomitee) bekommen unter
+<strong>Gruppen</strong> einen eigenen Bereich. Der Vorstand legt eine Gruppe an und wählt eine oder mehrere
+<strong>Leiter·innen</strong>; der Vorstand oder die Leitung wählt ihre Mitglieder (Leiter·innen sind immer
+Mitglied). Die Leitung schreibt der Gruppe, plant ihre Termine und führt ihre Mitgliederliste; nur
+der Vorstand benennt eine Gruppe um, wählt ihre Leitung, trägt ihre Verteileradresse ein und löscht
+sie. Die Mitglieder lesen die Nachrichten, sagen zu oder ab und stimmen in Terminumfragen ab. Jedes
+Mitglied sieht die Gruppen, zu denen es gehört; die Gruppenseite zeigt die letzten 50 Nachrichten
+und die 20 jüngsten vergangenen Termine.</p>
+<figure><img alt="Gruppen" src="screenshots/de/24-groups.png" title="«Gruppen»: die eigenen Gruppen und die automatischen Gruppen für alle Mitglieder, den Vorstand und jede Kategorie." /><figcaption>«Gruppen»: die eigenen Gruppen und die automatischen Gruppen für alle Mitglieder, den Vorstand und jede Kategorie.</figcaption></figure>
+<p>Neben den selbst angelegten Gruppen gibt es <strong>automatische Gruppen</strong>, die sich aus der
+Mitgliederliste bilden: <em>alle Mitglieder</em>, <em>der Vorstand</em> und je eine pro Mitgliederkategorie. Nur
+der Vorstand schreibt ihnen. <em>Der Vorstand</em> umfasst die aktuellen Mitglieder, deren Login die Rolle
+<strong>Vorstand</strong> hat; Kassier/in oder Administrator/in ohne diese Rolle gehören nicht dazu. Wer keine
+Rundschreiben möchte, setzt unter <em>Meine Daten</em> das Häkchen <em>Keine Rundschreiben per E-Mail</em>;
+Nachrichten der eigenen Arbeitsgruppen kommen immer an.</p>
+<figure><img alt="Eine Gruppe" src="screenshots/de/25-group.png" title="Eine Gruppe aus Sicht der Leiterin: Nachricht schreiben, Termin oder Terminumfrage planen, Mitglieder wählen." /><figcaption>Eine Gruppe aus Sicht der Leiterin: Nachricht schreiben, Termin oder Terminumfrage planen, Mitglieder wählen.</figcaption></figure>
+<ul>
+<li><strong>Nachrichten</strong> bleiben in Zäme gespeichert, so lesen sie auch Mitglieder, die später dazukommen.
+  Mit dem Modul E-Mail schickt das Häkchen <em>Auch per E-Mail an die Gruppe senden</em> (vorgegeben
+  angekreuzt) eine Nachricht, einen neuen Termin oder eine Terminumfrage, eine Änderung, das aus
+  einer Umfrage festgelegte Datum und eine Absage an alle in der Gruppe mit Adresse ausser der
+  Autorin oder dem Autor, mit deren Adresse als <em>Antwort an</em>. Ohne Häkchen bleibt die Nachricht nur
+  in Zäme. Wer eine Nachricht geschrieben hat, oder der Vorstand, kann sie löschen; das Löschen
+  einer Gruppe entfernt ihre Nachrichten und Termine aus der App (die git-Geschichte behält sie).</li>
+<li>Ein <strong>Termin</strong> hat Titel, Datum, Beginn und Ende, Treffpunkt und Traktanden. Die Mitglieder
+  antworten mit <em>ja</em>, <em>nein</em> oder <em>vielleicht</em>, auf Wunsch mit einer Bemerkung. <strong>Alle in der
+  Gruppe sehen, wer was geantwortet hat, mit den Bemerkungen</strong>; schreib in eine Bemerkung also nur,
+  was die Gruppe lesen darf. Alle in der Gruppe können die <strong>Präsenzliste</strong> drucken (<em>Präsenzliste
+  drucken</em>): Name, Antwort und eine Unterschriftenspalte, mit drei leeren Zeilen für alle, die
+  unangemeldet kommen. Jeder Termin lässt sich in eine Kalender-App übernehmen (<code>.ics</code>-Datei);
+  Einladungen, Änderungen und Absagen per E-Mail enthalten die Kalenderdatei ebenfalls.</li>
+<li>Eine <strong>Terminumfrage</strong> schlägt bis zu 20 Daten vor. Alle kreuzen an, was ihnen passt, das beste
+  Datum ist hervorgehoben, und die Leitung legt es mit einem Klick fest: Aus der Umfrage wird ein
+  Termin, und die Gruppe wird eingeladen.</li>
+<li>Ein Termin kann eine <strong>Serie</strong> sein: <em>wöchentlich</em>, <em>alle zwei Wochen</em>, <em>monatlich am gleichen
+  Datum</em> oder <em>monatlich am gleichen Wochentag</em> (der zweite Dienstag, der letzte Freitag) bis zu
+  einem Datum, höchstens 104 Termine. Daten, an denen nichts stattfindet (Ferien, Feiertage),
+  kommen in <em>Fällt aus am</em>. Die Gruppenseite zeigt den nächsten Termin, das Kalender-Abo jeden
+  einzelnen, und die Kalenderdatei zum Herunterladen enthält die Serie als Wiederholungsregel.
+  Antworten gelten für die ganze Serie; für einen einzelnen verschobenen Termin plant ihr einen
+  eigenen.</li>
+</ul>
+<figure><img alt="Ein Termin" src="screenshots/de/26-meeting.png" title="Ein Termin aus Sicht eines Mitglieds: Angaben, in den Kalender, meine Antwort, die Antworten aller." /><figcaption>Ein Termin aus Sicht eines Mitglieds: Angaben, in den Kalender, meine Antwort, die Antworten aller.</figcaption></figure>
+<figure><img alt="Terminumfrage" src="screenshots/de/27-poll.png" title="Eine Terminumfrage: Jedes Mitglied kreuzt die passenden Daten an, die Leitung legt den Termin fest." /><figcaption>Eine Terminumfrage: Jedes Mitglied kreuzt die passenden Daten an, die Leitung legt den Termin fest.</figcaption></figure>
+<p><strong>Termine</strong> zeigt die nächsten Termine und offenen Umfragen aller deiner Gruppen. Dort erstellst du
+dein persönliches <strong>Kalender-Abo</strong>: einen privaten Link, den dein Handy, Outlook oder Thunderbird
+abonniert. Es zeigt die Termine aller deiner Gruppen (ab drei Monaten zurück; Terminumfragen, sobald
+ein Datum festgelegt ist), die <strong>Generalversammlungen</strong>, zu denen du eingeladen bist, und die
+<strong>Anlässe</strong>, für die du angemeldet bist, in deiner Sprache, und bleibt von selbst aktuell. Der Link
+wird <strong>nur einmal</strong> angezeigt, beim Erstellen: kopiere ihn oder nimm <em>Im Kalender abonnieren</em>, und
+behandle ihn wie ein Passwort. <em>Neuen Link erstellen</em> macht den alten ungültig; der Link gilt auch
+nicht mehr, wenn dein Login deaktiviert wird.</p>
+<figure><img alt="Termine" src="screenshots/de/28-dates.png" title="«Termine»: die nächsten Termine aller meiner Gruppen und das persönliche Kalender-Abo." /><figcaption>«Termine»: die nächsten Termine aller meiner Gruppen und das persönliche Kalender-Abo.</figcaption></figure>
+<p>Gruppen, Nachrichten und Termine sind einfache YAML-Dateien im Datenverzeichnis (<code>groups/&lt;key&gt;/</code>),
+und jede Änderung ist ein Commit mit Autor·in, wie alles in Zäme.</p>
+<h2 id="anlasse">Anlässe</h2>
+<p>Mit dem Modul <strong>Anlässe</strong> (es braucht <em>Gruppen</em>; aus, bis eine Administratorin es einschaltet)
+schreibt der Verein seine Anlässe aus: das Jahreskonzert, eine offene Probe, einen Kurs, das
+Sommerfest. <strong>Anlässe</strong> in der Menüleiste (für den Vorstand unter <em>Verein</em>) zeigt allen Mitgliedern die kommenden Anlässe, auch jene nur für
+Mitglieder; wer Anlässe führt, sieht auch die vergangenen.</p>
+<figure><img alt="Anlässe" src="screenshots/de/40-events.png" title="«Anlässe»: die nächsten Anlässe mit freien Plätzen und das Formular für einen neuen Anlass." /><figcaption>«Anlässe»: die nächsten Anlässe mit freien Plätzen und das Formular für einen neuen Anlass.</figcaption></figure>
+<figure><img alt="Ein Anlass" src="screenshots/de/41-event.png" title="Ein Anlass: Anmeldungen mit CSV-Export, deine eigene Anmeldung, der Link für die öffentliche Anmeldung, Absagen und Löschen." /><figcaption>Ein Anlass: Anmeldungen mit CSV-Export, deine eigene Anmeldung, der Link für die öffentliche Anmeldung, Absagen und Löschen.</figcaption></figure>
+<figure><img alt="Öffentliche Anmeldung" src="screenshots/de/42-signup.png" title="Die öffentliche Anmeldeseite: Gäste melden sich ohne Login an und stimmen der Datenschutzerklärung zu." /><figcaption>Die öffentliche Anmeldeseite: Gäste melden sich ohne Login an und stimmen der Datenschutzerklärung zu.</figcaption></figure>
+<ul>
+<li>Ein Anlass hat Titel, Datum, Beginn und Ende, Ort, Beschreibung und eine Anzahl <strong>Plätze</strong>
+  (gezählt in Personen; 0 heisst unbegrenzt). Mit der <strong>Warteliste</strong> kommen weitere Anmeldungen auf
+  die Warteliste und rücken der Reihe nach auf, sobald sich jemand abmeldet, weniger Personen anmeldet oder
+  der Anlass mehr Plätze bekommt. Ein <strong>Anmeldeschluss</strong> schliesst die Liste auf Wunsch früher als zum Beginn.</li>
+<li>Jeder Anlass wird vom <strong>Verein (Vorstand)</strong> oder von einer <strong>Gruppe</strong> organisiert (<em>Organisiert
+  von</em>); der Vorstand schreibt Anlässe für den Verein aus, die <strong>Leitung einer Gruppe</strong> für die
+  Gruppen, die sie leitet. Beide sehen die <strong>Anmeldeliste</strong> (Name, E-Mail, Personen, Bemerkung,
+  Status), entfernen eine Anmeldung und <strong>exportieren die Liste als CSV</strong> (für die Küche oder die
+  Kasse).</li>
+<li>Die Seite des Anlasses zeigt den <strong>öffentlichen Anmeldelink</strong> für die Website, einen Flyer oder
+  eine E-Mail.</li>
+<li><strong>Anlass absagen</strong> behält den Anlass und seine Liste und kann die Absage allen Angemeldeten per
+  E-Mail schicken; <strong>Anlass löschen</strong> entfernt ihn mit allen Anmeldungen (git behält die Geschichte).</li>
+<li><strong>Mitglieder</strong> melden sich mit ihrem Login an (mit Anzahl Personen und Bemerkung), ändern die
+  Anzahl oder melden sich auf der Seite des Anlasses wieder ab. Eine Anmeldung gilt für 1 bis 10
+  Personen; wer mehr Plätze will, während andere auf der Warteliste stehen, wartet ebenfalls, bis er
+  an der Reihe ist. Ihre Anmeldungen stehen in ihrem Kalender-Abo und in ihrem Datenexport.</li>
+<li>Ein <strong>öffentlicher</strong> Anlass hat zusätzlich eine Anmeldeseite <strong>ohne Login</strong> unter
+  <code>/signup/&lt;anlass&gt;</code> (alle öffentlichen Anlässe: <code>/signup</code>): Gäste geben Name, E-Mail und Anzahl
+  Personen an und bestätigen den Datenschutzhinweis. Sie ist geschützt wie die
+  Online-Anmeldung: ein verstecktes Feld, das nur Bots ausfüllen, ein Formular, das einige
+  Sekunden alt sein muss, und höchstens 10 Anmeldungen pro Adresse und Stunde. Mitglieder finden
+  dort einen Link, um sich stattdessen mit ihrem Login anzumelden.</li>
+<li>Mit <strong>E-Mail</strong> bekommt jede Anmeldung eine Bestätigung (mit dem Anlass als Kalenderdatei) oder
+  den Hinweis auf die Warteliste; auch das Nachrücken und eine Absage des Anlasses gehen per E-Mail
+  raus. Die E-Mails an Gäste enthalten einen Link, mit dem sie sich selbst <strong>abmelden</strong>.</li>
+<li><strong>Datenschutz (DSG):</strong> Die Anmeldungen von Nichtmitgliedern werden eine Anzahl Tage nach dem
+  Anlass <strong>automatisch gelöscht</strong> (<em>Einstellungen</em>, Standard 30). Das erledigt der Worker; der
+  Anlass behält nur, wie viele Anmeldungen es waren, und das Ereignisprotokoll hält die Löschung
+  fest (ohne Namen). Anmeldungen von Mitgliedern bleiben beim Anlass, wie ihre Antworten auf
+  Termine.</li>
+</ul>
+<h2 id="adressbucher">Adressbücher</h2>
+<p>Mit dem Modul <strong>Adressbücher</strong> (es braucht <em>Gruppen</em>) hat jede Gruppe ein <strong>Adressbuch</strong> zum
+Herunterladen als vCard-Datei (<code>.vcf</code>, vCard 4.0): auf dem Telefon, in Thunderbird oder Outlook
+öffnen, und die Kontakte der Gruppe sind da. <strong>Adressbücher</strong> in der Menüleiste (für den Vorstand unter <em>Verein</em>) zeigt die Adressbücher, die
+du herunterladen darfst; die Seite einer Gruppe verlinkt ihr eigenes.</p>
+<figure><img alt="Adressbücher" src="screenshots/de/43-address-books.png" title="«Adressbücher»: ein vCard-Adressbuch pro Gruppe zum Herunterladen und wer deine eigenen Kontaktdaten sieht." /><figcaption>«Adressbücher»: ein vCard-Adressbuch pro Gruppe zum Herunterladen und wer deine eigenen Kontaktdaten sieht.</figcaption></figure>
+<figure><img alt="Kalender und Adressbücher" src="screenshots/de/44-dav.png" title="«Kalender und Adressbücher»: die Verbindung zu einem CalDAV/CardDAV-Server; das Passwort wird verschlüsselt gespeichert und nie mehr angezeigt." /><figcaption>«Kalender und Adressbücher»: die Verbindung zu einem CalDAV/CardDAV-Server; das Passwort wird verschlüsselt gespeichert und nie mehr angezeigt.</figcaption></figure>
+<ul>
+<li><strong>Wer sieht wen.</strong> Der Vorstand (alle, die die Mitgliederliste sehen) erhält alle Mitglieder
+  einer Gruppe mit Name, E-Mail, Telefon und Adresse und ein Adressbuch aller aktuellen
+  Mitglieder. Andere Mitglieder einer Gruppe sehen nur, wer teilen will, und nur, was er oder sie
+  gewählt hat.</li>
+<li><strong>Deine Wahl, auf der Seite <em>Adressbücher</em></strong> (<em>Wer sieht meine Kontaktdaten?</em>): <em>nur der
+  Vorstand</em> (Standard), <em>meine Gruppen</em> (die Arbeitsgruppen, in denen du bist, und der Vorstand)
+  oder <em>alle Mitglieder</em> (auch die automatischen Gruppen: alle Mitglieder, Kategorien), und welche
+  Angaben: E-Mail, Telefon, Adresse. Wer teilt, hat E-Mail und Telefon schon angekreuzt, die
+  Adresse nur, wenn du sie dazunimmst; mindestens eine Angabe muss angekreuzt sein. Nur du kannst
+  sie ändern, der Vorstand nicht. Jede Änderung ist ein Commit.</li>
+<li>Adressbücher enthalten nur, was sie brauchen: nie Geburtsdatum, Notizen, IBAN oder Finanzielles.
+  Wer austritt, verschwindet sofort aus allen Adressbüchern.</li>
+<li>Die Dateien entstehen aus der Mitgliederliste und sind nur zum Lesen: Korrekturen macht man in
+  Zäme, so behält jede Änderung ihren Autor.</li>
+<li>Eine Gruppe kann eine <strong>Verteileradresse</strong> haben (der Teil vor dem @, z.B. <code>festkomitee</code>), die
+  der Vorstand auf der Seite der Gruppe einträgt. Zäme stellt dorthin selbst keine Post zu: die
+  Adresse geht mit den Mitgliedern der Gruppe an den Mailserver.</li>
+</ul>
+<p><strong>Kalender und Adressbücher auf einem Server (CalDAV/CardDAV).</strong> Statt Dateien herunterzuladen,
+können die Adressbücher und die Kalender der Gruppen auf einen <strong>CalDAV- und CardDAV-Server</strong>
+gehen, den dein Verein schon hat oder mag: Nextcloud, Radicale, Baïkal, Stalwart, mailbox.org oder
+jeden anderen Standard-Server. Telefone (iOS, Android mit DAVx⁵) und Mailprogramme (Thunderbird,
+Outlook mit Plugin) holen sie dann dort und bleiben aktuell. Eine Administratorin richtet das unter
+<strong>Verwaltung → Kalender und Adressbücher</strong> ein (auch von der Seite <em>Adressbücher</em> aus verlinkt):</p>
+<ul>
+<li><strong>Adresse des Servers</strong> (der Server oder dein Konto darauf, z.B.
+  <code>https://cloud.example.ch/remote.php/dav</code>; eine eigene Adresse für Adressbücher nur, wenn dein
+  Server eine hat), <strong>Benutzername</strong> und <strong>Passwort</strong>. Nimm ein <strong>App-Passwort</strong>, das nur für
+  Zäme gilt (in Nextcloud: Einstellungen → Sicherheit): dein Hauptpasswort steht dann nie in Zäme,
+  und du kannst den Zugang auf dem Server jederzeit widerrufen. Nur <code>https://</code>-Adressen.</li>
+<li>Das Passwort lässt sich <strong>nur schreiben</strong>: die Seite zeigt nur <em>gesetzt am …</em>, nie das Passwort.
+  Zäme speichert es verschlüsselt, ausserhalb von git und der Datensicherung, und schreibt es nie
+  ins Ereignisprotokoll oder in eine Fehlermeldung. Speichern oder Entfernen der Verbindung
+  verlangt <strong>dein eigenes Zäme-Passwort</strong> (und den Code der Authenticator-App, wenn die
+  Zwei-Faktor-Anmeldung eingeschaltet ist). Lässt du das Passwortfeld leer, bleibt das gespeicherte
+  (nur bei gleichem Server und Benutzer). Hat sich der Schlüssel des Servers geändert (nach einem
+  Umzug), bittet die Seite, das Passwort neu einzugeben.</li>
+<li><strong>Verbindung testen</strong> läuft im Hintergrund: Zäme findet deine Kalender und Adressbücher selbst
+  (die Standard-Suche) und zeigt sie an. Dann wählst du <strong>pro Gruppe</strong> ein bestehendes Adressbuch
+  und einen Kalender, <strong>Neu anlegen</strong> oder <em>nicht abgleichen</em>; mit <em>für jede Gruppe anlegen</em>
+  bekommt jede Gruppe ohne eigene Wahl ihre eigenen. Jede Sammlung gehört nur einer Gruppe (zwei
+  Gruppen in einem Adressbuch würden sich gegenseitig überschreiben). Das Adressbuch <em>Alle Mitglieder (Vorstand)</em>
+  hat alles; das einer Gruppe nur die Mitglieder, die ihre Angaben mit der Gruppe teilen (oben).</li>
+<li>Der <strong>Kalender</strong> einer Gruppe enthält ihre Termine ab einem Jahr zurück (Terminumfragen, sobald
+  ein Datum festgelegt ist); der Kalender <em>Alle Mitglieder</em> enthält zusätzlich die
+  Generalversammlungen, zu denen die Mitglieder eingeladen sind, und die Anlässe.</li>
+<li><strong>Nur in eine Richtung:</strong> Zäme schreibt und hält aktuell, was es schreibt (kurz nach jeder
+  Änderung und einmal am Tag vollständig). Was auf dem Server geändert oder gelöscht wird, stellt
+  der nächste Abgleich wieder her; Korrekturen gehören in Zäme. Einträge, die Zäme nicht
+  geschrieben hat, rührt es nie an, und wer austritt, verschwindet aus den Adressbüchern. Die
+  Seite zeigt pro Gruppe, wie viele Einträge geschrieben sind, und allfällige Fehler.</li>
+<li>Zäme schreibt mit <strong>einem Konto</strong>. Wer die Sammlungen sehen darf, stellst du auf dem Server mit
+  dessen Freigaben ein: <em>Alle Mitglieder (Vorstand)</em> nur für den Vorstand freigeben.</li>
+<li><em>Abgleich eingeschaltet</em> unterbricht den Abgleich und nimmt ihn wieder auf, ohne die Verbindung
+  zu entfernen. <strong>Verbindung entfernen</strong>: Zäme gleicht nicht mehr ab und vergisst das Passwort; was
+  es geschrieben hat, bleibt auf dem Server. Einrichten und Entfernen der Verbindung stehen im
+  Ereignisprotokoll (der Server, nie das Passwort).</li>
+<li><strong>Gehostet:</strong> Stellt der Hosting-Dienst den Server, ist die Verbindung schon eingerichtet und
+  nur zum Lesen sichtbar; die Gruppen wählst du trotzdem selbst.</li>
+</ul>
+<p><strong>Für Betreiber.</strong> Die Netzregeln bestimmst du als Betreiber: nur der Worker verbindet sich; nur https; Server im
+privaten Netz oder auf demselben Rechner (ein Radicale im LAN) brauchen <code>dav.allow_private</code>,
+unverschlüsseltes http <code>dav.allow_http</code>; keine Weiterleitungen auf andere Server. Statt über die
+Seite setzen <code>ZAEME_DAV__URL</code>, <code>ZAEME_DAV__USERNAME</code>, <code>ZAEME_DAV__PASSWORD</code> oder der Hosting-Aufruf
+<code>PUT /api/instance/dav</code> die Verbindung (<a href="HOSTING.md">HOSTING.md</a>). <code>provider.kind: files</code> schreibt
+denselben Zustand (Gruppen, Konten, Verteileradressen, Adressbücher, Kalender) stattdessen in
+einen Ordner, für ein Skript des Betreibers; Administrator·innen sehen den letzten Abgleich auf der
+Seite <em>Adressbücher</em> und können einen starten. Hintergrund:
+<a href="ARCHITECTURE.md">ARCHITECTURE.md</a>.</p>
+<h2 id="generalversammlung">Generalversammlung</h2>
+<figure><img alt="Generalversammlung" src="screenshots/de/35-assembly.png" title="«Generalversammlung»: Traktanden, Präsenz, Abstimmungen und Wahlen nach Art. 67 ZGB sowie genehmigtes Protokoll in git." /><figcaption>«Generalversammlung»: Traktanden, Präsenz, Abstimmungen und Wahlen nach Art. 67 ZGB sowie genehmigtes Protokoll in git.</figcaption></figure>
+<p>Die Generalversammlung ist das oberste Organ des Vereins (Art. 64 ZGB). Mit dem Modul
+<strong>Generalversammlung</strong> bereitet der Vorstand sie unter <strong>Verein → GV</strong> vor:</p>
+<ul>
+<li><strong>Planen</strong>: Titel, ordentlich oder ausserordentlich, Datum und Zeit, Ort und Hinweise für die
+  Einladung. Eine neue Versammlung kann mit den üblichen Traktanden einer ordentlichen GV beginnen
+  (Protokoll, Jahresbericht, Jahresrechnung und Revisionsbericht, Entlastung, Budget und Beiträge,
+  Wahlen, Anträge, Verschiedenes). Traktanden (bis 40) sind <em>Information</em>, <em>Abstimmung</em> oder <em>Wahl</em>,
+  lassen sich nach oben und unten verschieben und können einen Text haben, etwa den Wortlaut eines
+  Antrags oder einer Statutenänderung; jede Abstimmung kann ihr eigenes Mehr haben. Mitglieder sehen
+  eine Versammlung erst, wenn sie eingeladen sind; bis dann bleibt sie beim Vorstand.</li>
+<li><strong>Einladen</strong>: <em>Muster der Einladung (PDF)</em> zeigt den Brief zuerst. Ein Klick lädt dann alle
+  aktuellen Mitglieder ein (aktiv oder mit erklärtem Austritt: sie haben eine Stimme), per E-Mail an
+  alle mit Adresse (mit dem Modul E-Mail, Kalenderdatei im Anhang, in der Sprache des Mitglieds).
+  Die Einladung ist kein Rundschreiben: sie erreicht auch Mitglieder, die <em>Keine Rundschreiben per
+  E-Mail</em> angekreuzt haben. Danach druckst du <em>Briefe für Mitglieder ohne E-Mail</em> oder <em>Briefe für
+  alle</em>, sortiert nach Postleitzahl. Zäme prüft die <strong>Einladungsfrist</strong> (20 Tage, ausser die
+  Einstellungen sagen anderes, 0–180) und lehnt eine verspätete Einladung ab. Jede Einladung, auch
+  eine wiederholte, wird als eigenes Dokument abgelegt, genau wie versandt. Ändern Datum, Ort oder
+  Traktanden danach, bittet Zäme dich, nochmals einzuladen.</li>
+<li><strong>Anmeldungen</strong>: Mitglieder öffnen die Versammlung, lesen die Traktanden und antworten <em>Ich komme</em>
+  oder <em>Entschuldigt</em>, auf Wunsch mit einer Bemerkung, bis zum Tag der Versammlung. Der Vorstand
+  sieht die Antworten und wie viele erwartet werden. Nach der Einladung sehen die Mitglieder die
+  nächste Versammlung auf ihrer <strong>Übersicht</strong> und in ihrem persönlichen <strong>Kalender-Abo</strong>; eine
+  Absage erscheint dort ebenfalls.</li>
+<li><strong>Präsenzliste</strong>: Nach der Einladung druckt <em>Präsenzliste zum Unterschreiben (PDF)</em> alle
+  stimmberechtigten Mitglieder, nummeriert, mit Ort, Antwort und einer leeren <strong>Spalte für die
+  Unterschrift</strong>, am Schluss Zeilen für die Zahl der Anwesenden und der Gäste – zum Auflegen am
+  Eingang.</li>
+<li><strong>Präsenz</strong>: Am Tag hakst du an, wer anwesend ist (die Anmeldungen sind vorausgefüllt), und
+  zählst die Gäste ohne Stimmrecht.</li>
+<li><strong>Beschlüsse</strong>: Für jede Abstimmung und Wahl trägst du Ja, Nein und Enthaltungen ein; mehr
+  Stimmen als anwesende Stimmberechtigte lehnt Zäme ab. Zäme zeigt das Ergebnis nach dem Mehr:
+  <em>Mehrheit der anwesenden Mitglieder</em> (Standard, Art. 67 ZGB: mehr als die Hälfte der Anwesenden
+  muss Ja sagen, Enthaltungen zählen also wie Nein), <em>Mehrheit der abgegebenen Stimmen</em> (mehr Ja als
+  Nein, Enthaltungen zählen nicht) oder <em>Zwei Drittel der abgegebenen Stimmen</em> (der Ja- und
+  Nein-Stimmen). Ein anderes Ergebnis,
+  etwa ein Stichentscheid, braucht einen Vermerk. Beschlossen werden kann nur über Traktanden, die
+  in der Einladung standen (Art. 67 Abs. 3 ZGB); ein danach umbenanntes Traktandum gilt als neu,
+  und nach einer Änderung von Datum oder Zeit lässt sich nichts erfassen, bis wieder eingeladen ist.
+  Bis das Protokoll genehmigt ist, lässt sich ein Beschluss <strong>ändern oder entfernen</strong>; sobald
+  Beschlüsse erfasst sind, lässt sich das Datum nicht mehr ändern.</li>
+<li><strong>Versammlung absagen</strong>, solange kein Beschluss erfasst ist; die eingeladenen Mitglieder bekommen
+  die Absage auf Wunsch per E-Mail. Eine abgesagte Versammlung bleibt mit ihren Einladungen in der
+  Liste.</li>
+<li><strong>Protokoll</strong>: Zäme bereitet einen Entwurf mit Präsenz und allen Beschlüssen vor; du ergänzt
+  Vorsitz, Protokollführung und die Diskussion. Beim Genehmigen trägst du das Datum der Genehmigung
+  ein (durch den Vorstand oder die nächste Versammlung, wie es eure Statuten sagen). Sobald das
+  Protokoll <strong>genehmigt</strong> ist, ist die Versammlung abgeschlossen und lässt sich nicht mehr ändern.</li>
+</ul>
+<p>Mitglieder sehen die Einladungen, die Traktanden, die Beschlüsse und das genehmigte Protokoll (auch
+als PDF); der Entwurf bleibt beim Vorstand. Einladung und Protokoll sind Markdown-Dateien unter
+<code>documents/&lt;Jahr&gt;/assembly/</code>, die Versammlung selbst <code>assembly/&lt;id&gt;.yaml</code>, jede Änderung ein Commit.</p>
+<h2 id="spesen">Spesen</h2>
+<figure><img alt="Spesen" src="screenshots/de/36-expenses.png" title="«Spesen»: eingereichte und genehmigte Spesenabrechnungen mit Belegen, bereit für den Export als ISO-20022-Zahlungsdatei pain.001." /><figcaption>«Spesen»: eingereichte und genehmigte Spesenabrechnungen mit Belegen, bereit für den Export als ISO-20022-Zahlungsdatei pain.001.</figcaption></figure>
+<p>Mit dem Modul <strong>Spesen</strong> findet jedes Mitglied <strong>Spesen</strong> im Menü: Datum, Betrag, wofür und die
+Quittung (ein PDF oder ein Handyfoto, das wie jeder Beleg verkleinert wird). Mitglieder sehen nur
+ihre eigenen Spesen, mit dem Stand (<em>eingereicht</em>, <em>genehmigt</em>, <em>bezahlt</em>, <em>abgelehnt</em> mit Grund,
+<em>zurückgezogen</em>). Für die Auszahlung trägt das Mitglied seine <strong>IBAN</strong> unter <em>Meine Daten</em> ein; Zäme prüft sie.
+Solange die Spesen nicht entschieden sind, kann das Mitglied sie <strong>zurückziehen</strong> (ein Tippfehler,
+eine Quittung, die anderswo hingehört); gebucht wird nichts, die Spesenabrechnung behält ihre
+Nummer und bleibt als <em>zurückgezogen</em> abgelegt.</p>
+<p>Neue Spesen erscheinen auf der <strong>Übersicht</strong> von Kassier/in in der Karte <em>Offene Spesen</em> (die zu
+prüfenden mit Link und die genehmigten, die noch auszuzahlen sind). Mit dem Modul E-Mail bekommen
+Kassier/innen zusätzlich eine kurze <strong>E-Mail</strong> mit dem Link zur Spesenabrechnung (in ihrer eigenen
+Sprache; hat kein Login mit der Rolle Kassier/in eine E-Mail-Adresse, geht sie an die Adresse des Vereins).</p>
+<p>Kassier/in öffnet <em>Buchhaltung → Spesen</em> (Vorstand und Revision können mitlesen):</p>
+<ul>
+<li><strong>Genehmigen</strong>: Aufwandkonto, Buchungsdatum und, wenn es Projekte gibt, das Projekt wählen.
+  Zäme bucht <em>Aufwand an Verbindlichkeiten
+  gegenüber dem Mitglied</em> (<code>Liabilities:2000-…:&lt;Mitglied-Nr.&gt;</code>), mit der Quittung als Beleg der
+  Buchung. Bis zur Auszahlung steht der Betrag als Verbindlichkeit in der Bilanz.</li>
+<li><strong>Ablehnen</strong> mit einem Grund, den das Mitglied sieht. Gebucht wird nichts; die Quittung bleibt
+  abgelegt.</li>
+<li><strong>Zahlungsdatei</strong>: ein Klick lädt eine <strong>pain.001</strong>-Datei (ISO 20022, Swiss Payment Standards)
+  herunter, mit allen genehmigten, nicht bezahlten Spesen, deren Mitglied eine IBAN hat, belastet
+  dem Vereinskonto (nicht der QR-IBAN). Im E-Banking hochladen und die Zahlungen dort freigeben;
+  Zäme zahlt selbst nichts. Die Datei verlangt von der Bank eine Buchung pro Spesenabrechnung,
+  damit jede Zahlung einzeln im Kontoauszug steht. Du wählst die <strong>Belastung von IBAN</strong> (angeboten:
+  die IBAN des Vereins und jene, die sich der Bankimport gemerkt hat; eine QR-IBAN wird abgelehnt,
+  denn sie kann nur empfangen) und das <strong>Ausführungsdatum</strong> (heute oder später). Genehmigte Spesen,
+  deren Mitglied keine IBAN hat, werden aufgelistet und bleiben ausserhalb der Datei. Die Datei
+  braucht die Adresse des Vereins und ein Länderkürzel mit zwei Buchstaben (CH) in den
+  <em>Einstellungen</em> und geht in CHF oder EUR.</li>
+<li><strong>Auszahlungen buchen</strong>, sobald die Bank sie ausgeführt hat: mit dem Modul Bankimport einfach
+  den Kontoauszug importieren; Zäme erkennt jede Zahlung an der Spesennummer (oder an Betrag und
+  IBAN) und bucht sie. Oder von Hand: Spesen ankreuzen, Bankkonto und Datum wählen. Eine Buchung
+  pro Spesenabrechnung; sie ist dann <em>bezahlt</em>.</li>
+</ul>
+<p>Wie bei Rechnungen ergibt sich der Stand aus den Buchungen: ein Storno der Auszahlung macht die
+Spesen wieder offen. Ein Storno der Genehmigung storniert sie, aber nur, solange sie nicht bezahlt
+sind: bei schon ausbezahlten Spesen zuerst die Auszahlung stornieren. Eigene Spesen darf Kassier/in
+selbst genehmigen und auszahlen (oft führt eine Person die Kasse allein); für die Revision sind sie
+dann in der Liste und auf der Spesenabrechnung als <em>selbst genehmigt</em> bzw. <em>selbst ausbezahlt</em>
+markiert. Kassier/in kann Spesen auch für ein Mitglied erfassen. Gespeichert werden die Spesen als
+<code>expenses/&lt;Nummer&gt;.yaml</code>, die Quittungen unter <code>documents/&lt;Jahr&gt;/expenses/</code>.</p>
+<h3 id="arbeit-abrechnen-externe-personen">Arbeit abrechnen, externe Personen</h3>
+<p>Unter <em>Spesen</em> wählt man, was man abrechnet: <strong>Spesen</strong> (Geld ausgelegt, mit Quittung) oder
+<strong>Arbeit</strong>: Datum, welche Arbeit, die <strong>Stunden</strong> und ein <strong>Stundenansatz</strong> (der Betrag ist dann
+Stunden × Ansatz) oder direkt ein Betrag. Eine eigene Rechnung (PDF oder Foto) kann man anhängen;
+ohne sie macht Zäme aus den Angaben einen <strong>Arbeitsrapport</strong> als PDF, der der Beleg der Buchung
+ist (Art. 957a OR). Die Abrechnung geht den gleichen Weg wie Spesen: genehmigen (Aufwandkonto
+frei wählbar, z. B. Honorare), Zahlungsdatei, Auszahlung. Im Text der Buchung und der Zahlung
+steht <em>Arbeit</em> statt <em>Spesen</em>.</p>
+<p>Wer abrechnet, sagt, ob er oder sie <strong>selbständig erwerbend</strong> ist (bei der AHV angemeldet). Ist
+das nicht so, zeigt Zäme Kassier/in vor dem Genehmigen einen Hinweis: die Bezahlung ist dann Lohn.
+Bis CHF 2'500 im Jahr werden AHV-Beiträge nur auf Wunsch der Person abgerechnet; darüber gehört
+sie in die Lohnbuchhaltung (Modul <em>Anstellungen &amp; Löhne</em>). Die Grenze gilt nicht für Vereine mit
+Tanz- oder Theaterproduktionen, Orchestern oder Schulen im künstlerischen Bereich. Neben dem Hinweis
+steht, was die Person im gleichen Jahr schon für Arbeit abgerechnet hat.</p>
+<p><strong>Externe Personen.</strong> Wer für den Verein arbeitet, ihm Geld geliehen hat oder sonst Geld von ihm
+bekommt, ohne Mitglied zu sein, erfasst der Vorstand als Mitgliederdatensatz mit dem Status
+<strong>Extern (kein Mitglied)</strong> und gibt ihm wie jedem Mitglied ein Login. Externe Personen sehen
+<em>Meine Daten</em> (mit der IBAN für die Auszahlung) und <em>Spesen</em> und rechnen dort Spesen und Arbeit
+ab. Sie zählen nicht als Mitglieder: keine Beitragsrechnung, keine Generalversammlung (weder
+Einladung noch Traktanden oder Protokoll), keine Dokumente für Mitglieder (nur die geltenden
+Statuten), keine Rundschreiben (ausser mit dem Filter <em>Extern</em>), nicht in den automatischen Gruppen
+<em>Alle Mitglieder</em> und der Kategorien. In der Mitgliederliste erscheinen sie mit dem Filter <em>Extern</em>
+oder <em>Alle</em>. In andere Gruppen kann der Vorstand sie aufnehmen, und wer extern ist und die Rolle
+Vorstand hat (ein Vorstandsmitglied, das nicht Vereinsmitglied ist), ist in der Gruppe <em>Vorstand</em>. Endet die Zusammenarbeit, trägt der Vorstand das <strong>Austrittsdatum</strong> ein; ab dann
+zählt die Aufbewahrungsfrist wie bei ehemaligen Mitgliedern.</p>
+<h2 id="spenden">Spenden</h2>
+<figure><img alt="Spenden" src="screenshots/de/37-donations.png" title="«Spenden»: Jahresübersicht pro Spender/in (Mitglieder und externe Spender/innen), Buchungsformular und Spendenbestätigungen als PDF." /><figcaption>«Spenden»: Jahresübersicht pro Spender/in (Mitglieder und externe Spender/innen), Buchungsformular und Spendenbestätigungen als PDF.</figcaption></figure>
+<p>Mit dem Modul <strong>Spenden</strong> zeigt <em>Buchhaltung → Spenden</em> die Spenden eines Kalenderjahres (des
+Steuerjahres) pro Spender/in und jede Spende einzeln.</p>
+<ul>
+<li><strong>Spende buchen</strong>: Spender/in, Datum, Betrag, das Konto, auf dem das Geld eingegangen ist, und
+  das Ertragskonto wählen (vorgeschlagen: <em>3100 Spenden und Gönnerbeiträge</em>), wenn du willst mit
+  Text und Projekt. Jede Spende ist eine gewöhnliche Buchung, als Spende gekennzeichnet; eine
+  falsche stornierst du beim Beleg, dann zählt sie nicht mehr.</li>
+<li><strong>Spender/innen</strong> sind Mitglieder oder <strong>externe Spender/innen</strong>: Personen oder Organisationen,
+  die nicht Mitglied sind, erfasst unter <em>Spender/innen</em> mit Name und Adresse
+  (<code>donors/D0001.yaml</code>). Diese Angaben sieht, wer die Mitgliederliste sehen darf (Vorstand,
+  Kassier/in, Administrator/in), nicht die Revisor/innen und nicht die Mitglieder; die
+  Revisor/innen sehen die Spenden mit Namen und Beträgen und können die ausgestellten Bestätigungen drucken (als Belege, wie Rechnungen). Ist die Aufbewahrungsfrist aus den
+  Einstellungen seit der letzten Spende abgelaufen, können die Angaben einer externen Spenderin
+  gelöscht werden; die Buchungen behalten den Namen, wie es die Buchführung verlangt.</li>
+<li><strong>Spendenbestätigung</strong> (in Deutschland <em>Zuwendungsbestätigung</em> genannt): ein PDF-Brief pro
+  Spender/in und Jahr mit allen Spenden, dem Total, dem Hinweis, dass sie ohne Gegenleistung
+  erfolgten, und dem <strong>Text zur Steuerbefreiung</strong> aus den Einstellungen, unterschrieben von der
+  dort genannten Person. Ohne diesen Text ist der Brief nur ein Dank: abziehbar sind Spenden nur an
+  Vereine, die die kantonale Steuerverwaltung von der Steuerpflicht befreit hat.</li>
+<li><strong>Ausstellen</strong>: eine Bestätigung geht an die Steuerverwaltung, also steht ihre Nummer immer für
+  denselben Brief. <em>Bestätigungen ausstellen</em> gibt allen Spender/innen des Jahres ohne Bestätigung
+  (oder mit einer veralteten) eine nummerierte Bestätigung (<code>2026-D0001</code>) mit dem Datum, das du
+  wählst; mit einem Mindestbetrag fallen kleine Spenden weg (viele Kantone lassen den Abzug erst ab
+  CHF 100 im Jahr zu). Der Worker legt jedes PDF <strong>einmal</strong> als Beleg unter
+  <code>documents/&lt;Jahr&gt;/donations/</code> ab, und ein erneuter Druck gibt immer diese Datei. Solange eine
+  Bestätigung nicht ausgestellt ist, gibt ihr Link einen <strong>Entwurf</strong>, als solcher gekennzeichnet und
+  ohne Nummer. Einzelne Spender/innen stellst du in ihrer Zeile oder auf ihrer Seite aus.</li>
+<li><strong>Korrekturen</strong>: eine Spende, die nach dem Ausstellen storniert oder dazugebucht wird, macht die
+  Bestätigung <strong>veraltet</strong> (gedruckt wird sie weiter so, wie sie hinausging). <em>Neu ausstellen</em> gibt
+  eine neue Nummer (<code>2026-D0001-2</code>), die die alte <strong>ersetzt</strong>; beide bleiben in der Liste der
+  ausgestellten Bestätigungen mit ihrem Stand (gültig, veraltet, ersetzt durch …, widerrufen), jede
+  mit ihrem PDF. Sind alle Spenden des Jahres storniert, <strong>widerruft</strong> erneutes Ausstellen die
+  Bestätigung: sie ist als widerrufen markiert (das archivierte PDF bleibt, wie es hinausging), ihr
+  Link bietet sie nicht mehr an, und du gibst der Spenderin Bescheid. Die Seite der Spenderin zeigt
+  ein solches Jahr als <em>alle storniert</em> mit einer eigenen Schaltfläche <strong>Widerrufen</strong>. Bleibt eine Bestätigung
+  veraltet, weil das neue Total unter dem Mindestbetrag liegt, nennt die Meldung sie; widerrufen
+  wird sie nicht.</li>
+<li><strong>Sammeldruck</strong>: nach dem Ausstellen öffnet <em>Neu ausgestellte Bestätigungen öffnen</em> diese in
+  einem PDF mit Deckblatt, sortiert nach Postleitzahl; <em>Alle ausgestellten Bestätigungen drucken</em>
+  gibt alle gültigen Bestätigungen des Jahres (veraltete stellst du zuerst neu aus).</li>
+<li>Mitglieder, die gespendet haben, finden ihre <strong>eigenen Bestätigungen</strong> unter <em>Meine Daten</em> (die
+  ausgestellte, sonst einen Entwurf); die Seite des Mitglieds verlinkt seine Spenden. Die Spenden
+  und die ausgestellten Bestätigungen gehören zum Datenexport des Mitglieds.</li>
+</ul>
+<h3 id="unterstutzerinnen">Unterstützer/innen</h3>
+<p>Unter <em>Spenden → Unterstützer/innen</em> legt Kassier/in <strong>Stufen</strong> fest: Schlüssel, Bezeichnung,
+Mindestbetrag, Zeitraum in Monaten (Standard 12) und wahlweise ein <strong>Projekt</strong>. Eine Stufe hat,
+wer im Zeitraum mindestens den Betrag gespendet hat; mit Projekt zählen nur Spenden auf dieses
+Projekt, zum Beispiel für eine Arbeitsgruppe. Zäme rechnet die Stufe aus den Spendenbuchungen (eine
+stornierte Spende zählt nicht) und zeigt, wer welche Stufe hat und <strong>bis wann</strong> sie gilt, wenn
+nicht wieder gespendet wird. Die Stufe steht auch auf der Seite der Spenderin oder des Spenders.</p>
+<p>Andere Systeme des Vereins lesen dieselbe Liste mit einem <strong>API-Token</strong> (Bereich <em>Buchhaltung
+lesen</em>, Modul <em>API-Tokens</em>): <code>GET /api/donations/supporters</code> gibt pro Spender/in Name,
+Organisation, Stufe, gezählten Betrag und den letzten Tag, an dem sie gilt; die E-Mail-Adresse nur,
+wenn das Token auch <em>Mitgliederliste sehen</em> darf (wie die Adressen der Spender/innen). So kann zum Beispiel die Website
+oder Plattform einer Arbeitsgruppe einer Organisation, die gespendet hat, den Status
+<em>Unterstützer/in</em> und was dazugehört freischalten. Zäme selbst schickt nichts nach aussen.</p>
+<h2 id="twint">TWINT</h2>
+<p>Mit dem Modul <strong>TWINT</strong> zeigt Zäme die TWINT-Codes des Vereins dort, wo bezahlt wird, und bucht,
+was über sie hereinkommt. Zäme erstellt keine TWINT-Codes selbst: TWINT hat dafür keine öffentliche
+Schnittstelle. Den <strong>QR-Code (Sticker)</strong> oder <strong>Zahlungslink</strong> erstellt der Verein kostenlos im
+TWINT-Portal oder mit dem TWINT-Angebot für Vereine (er zahlt pro Zahlung eine Gebühr, rund 1,3 %),
+am besten <strong>einen pro Zweck</strong>: Kuchenverkauf, Sommerfest, Spenden, eine Arbeitsgruppe.</p>
+<ul>
+<li><strong>Code erfassen</strong> (<em>Buchhaltung → TWINT</em>): Name, Zahlungslink (Zäme zeichnet daraus den QR-Code)
+  oder das Bild bzw. PDF von TWINT, wahlweise eine <strong>Gruppe</strong> oder ein <strong>Anlass</strong>, das
+  <strong>Ertragskonto</strong> (vorgeschlagen: Erträge Anlässe für einen Anlass, sonst Spenden) und ein
+  <strong>Projekt</strong>. Konto und Projekt legt Kassier/in fest.</li>
+<li><strong>Gruppen und Anlässe</strong>: Die Leitung einer Gruppe und wer einen Anlass organisiert, fügt auf
+  dessen Seite selbst einen Code hinzu (ohne Konto und Projekt zu wählen). Die Mitglieder der
+  Gruppe sehen ihn dort, ein Anlass zeigt ihn allen Logins und, wenn er öffentlich ist, auch auf
+  der öffentlichen Anmeldeseite.</li>
+<li><strong>Plakat</strong>: <em>Zum Ausdrucken (PDF)</em> gibt eine A4-Seite mit Vereinsname, Name des Codes und
+  grossem QR-Code für den Stand oder die Kasse. Auf dem Handy führt <em>Mit TWINT bezahlen</em> direkt
+  in die App.</li>
+<li><strong>Auszahlung buchen</strong> (<em>TWINT-Auszahlungen</em>): TWINT zahlt wöchentlich (oder täglich) einen
+  Sammelbetrag aus, die Gebühren schon abgezogen; die Aufteilung steht in der Abrechnung im
+  TWINT-Portal. Kassier/in trägt pro Code den <strong>Bruttobetrag</strong> und die <strong>Gebühr</strong> ein und lädt die
+  Abrechnung als Beleg hoch. Zäme bucht pro Code <em>1090 TWINT (Durchlaufkonto) und 6900
+  Finanzaufwand an Ertragskonto</em>, mit dem Projekt des Codes; das Durchlaufkonto wird beim ersten Mal
+  angelegt. Der <strong>Bankimport</strong> schlägt für die Gutschrift von TWINT dasselbe Durchlaufkonto vor;
+  danach steht es wieder auf null (<em>Noch nicht auf der Bank</em> zeigt den Rest).</li>
+<li>Ein Code, der nicht mehr gebraucht wird, wird <strong>archiviert</strong>, nicht gelöscht: seine Buchungen
+  verweisen auf ihn. Gespeichert sind die Codes als <code>twint/&lt;Nummer&gt;.yaml</code>, ihre Bilder unter
+  <code>twint/images/</code>, die Abrechnungen unter <code>documents/&lt;Jahr&gt;/twint/</code>.</li>
+</ul>
+<h2 id="anstellungen-und-lohne">Anstellungen und Löhne</h2>
+<figure><img alt="Anstellungen &amp; Löhne" src="screenshots/de/45-employment.png" title="«Anstellungen &amp; Löhne»: die Anstellungen, offene Entwürfe und Auszahlungen und die Fristen für Lohnmeldung und Lohnausweise." /><figcaption>«Anstellungen &amp; Löhne»: die Anstellungen, offene Entwürfe und Auszahlungen und die Fristen für Lohnmeldung und Lohnausweise.</figcaption></figure>
+<figure><img alt="Eine Lohnabrechnung" src="screenshots/de/46-payslip.png" title="Eine Lohnabrechnung: Bruttolohn, Abzüge AHV/IV/EO und ALV, Nettolohn, die Beiträge des Vereins und das Korrigieren einer ausbezahlten Abrechnung." /><figcaption>Eine Lohnabrechnung: Bruttolohn, Abzüge AHV/IV/EO und ALV, Nettolohn, die Beiträge des Vereins und das Korrigieren einer ausbezahlten Abrechnung.</figcaption></figure>
+<figure><img alt="Das Lohnjahr" src="screenshots/de/47-employment-year.png" title="Das Jahr: die Zahlen pro Person für die Lohnmeldung an die Ausgleichskasse (PDF, CSV) und die Lohnausweise." /><figcaption>Das Jahr: die Zahlen pro Person für die Lohnmeldung an die Ausgleichskasse (PDF, CSV) und die Lohnausweise.</figcaption></figure>
+<p>Viele Vereine bezahlen einige Personen mit wenig Geld: die Dirigentin, einen Trainer, die Person,
+die das Vereinslokal reinigt. Mit dem Modul <strong>Anstellungen &amp; Löhne</strong> (aus, bis eine Administratorin
+es einschaltet, auch in älteren Datenverzeichnissen) führt die Kasse diese Löhne in Zäme, mit den
+Schweizer Regeln, die in Tabellen am häufigsten schiefgehen. Menü <strong>Finanzen → Löhne</strong> (Kassier/in,
+Revisor/in, Administrator/in; der übrige Vorstand sieht nur die Buchungen im Journal, mit Name und
+Total):</p>
+<ul>
+<li><strong>Die Seiten</strong>: <em>Löhne</em> hat vier Reiter: <strong>Anstellungen</strong> (die Liste, <em>Anstellung erfassen</em>),
+  <strong>Lohnlauf und Auszahlung</strong>, <strong>Jahr, Lohnmeldung, Lohnausweise</strong> und <strong>Einstellungen und Sätze</strong>.
+  Die Übersicht zeigt auch die offenen Entwürfe, die gebuchten, noch nicht ausbezahlten
+  Lohnabrechnungen (mit ihrem Total) und die <strong>Fristen</strong>: die Lohnmeldung an die Ausgleichskasse
+  bis 30. Januar, die Lohnausweise an die Angestellten bis 31. Januar. Ein neuer Arbeitgeber meldet
+  sich innert 30 Tagen nach der ersten Anstellung bei einer Ausgleichskasse an.</li>
+<li><strong>Ist das eine Anstellung?</strong> Vor einer neuen Anstellung drei Fragen: nur echte Kosten oder
+  Pauschalspesen in den üblichen Grenzen sind Spesen (Spesenabrechnung oder gewöhnliche Buchung);
+  eine selbständige Musikerin für ein einzelnes Konzert stellt Rechnung; alles andere, was für die
+  Arbeit bezahlt wird, ist AHV-Lohn, auch wenn es «Entschädigung» oder «Honorar» heisst.</li>
+<li><strong>Einstellungen und Sätze → Verein als Arbeitgeber</strong> (Kassier/in, Administrator/in): die Art des
+  Vereins (<strong>Kultur</strong>, <strong>Sport</strong> oder andere: sie entscheidet über die Regeln für geringfügige Löhne
+  und das UVG im Sport), das Abrechnungsverfahren (<strong>ordentlich</strong> oder <strong>vereinfacht</strong>), die
+  Ausgleichskasse und eure Abrechnungsnummer dort, der Kanton, die Familienausgleichskasse, der
+  Unfallversicherer und die Police, die Pensionskasse (leer: niemand im BVG), wer den Lohnausweis
+  unterschreibt (Feld I), das Spesenreglement (Feld 15), das <strong>Lohnkonto</strong> (Standard 5000) und ob
+  <strong>der Verein die NBU-Prämie bezahlt</strong> (sonst wird sie vom Lohn abgezogen).</li>
+<li><strong>Sätze pro Jahr</strong> (<code>employment/rates/&lt;Jahr&gt;.yaml</code>, auf derselben Seite) starten mit den
+  mitgelieferten Werten, jeder mit seiner Quelle (Merkblätter 2.01, 2.04, 2.07, die Beträge des
+  Bundesrats für 2027); die Kasse trägt ein, was Ausgleichskasse und Unfallversicherer festlegen
+  (FAK, Verwaltungskosten, BU, NBU). Für ein Jahr ohne mitgelieferte Werte gelten die des Vorjahres,
+  mit dem Hinweis, sie zu prüfen. <em>Standard wiederherstellen</em> holt die mitgelieferten Werte zurück,
+  behält aber die der Kasse und des Versicherers. Eine gebuchte Abrechnung behält ihre Sätze.</li>
+<li><strong>Anstellungen</strong> von Mitgliedern oder externen Personen (<code>employment/people/P0001.yaml</code> mit Name,
+  Adresse, Geburtsdatum und IBAN): Funktion, Beginn und Ende, Lohn pro Monat, pro Stunde (mit
+  Ferienentschädigung auf eigener Zeile, auf Wunsch), pro Einsatz oder als Jahrespauschale, Stunden
+  pro Woche, AHV-Nummer, die IBAN für den Lohn (leer: die der Person), BVG-Beträge der Pensionskasse,
+  ein Projekt. Weitere Felder: die <strong>erwarteten Stunden oder Einsätze pro Jahr</strong> (mit dem Ansatz
+  ergeben sie den erwarteten Jahreslohn, der über die Regeln für geringfügige Löhne und das BVG
+  entscheidet), der Tag, an dem das <strong>Referenzalter</strong> erreicht ist, wenn es nicht der 65. Geburtstag
+  ist (Frauen der Übergangsjahrgänge mit AHV 21), <em>Verzichtet ab Referenzalter auf den Freibetrag</em>,
+  <em>Quellensteuerpflichtig (ordentliches Verfahren)</em>, die Felder <strong>F</strong> (unentgeltliche Beförderung)
+  und <strong>G</strong> (Kantinenverpflegung) des Lohnausweises, <strong>Schriftlich informiert am</strong> (Art. 330b OR)
+  und eine interne Notiz. AHV-Nummer und Lohn-IBAN stehen in der Anstellung, nicht in der
+  Mitgliederdatei, die der Vorstand liest; die Person einer Anstellung ändert nie. Ändern Funktion,
+  Lohn, Stunden oder Beginn und Ende, erinnert Zäme daran, der Person die neuen Bedingungen
+  schriftlich zu geben und das Datum einzutragen. <strong>Stunden und Einsätze</strong> werden pro Anstellung und
+  Tag erfasst.</li>
+<li><strong>Lohnlauf</strong> (<em>Lohnlauf und Auszahlung</em>): Monat und Auszahlungsdatum wählen (leer: der letzte Tag
+  des Monats); <em>Entwürfe erstellen</em> macht einen Entwurf pro laufende Anstellung: der Monatslohn, die
+  Stunden oder Einsätze des Monats, eine Jahrespauschale im Dezember oder im Monat, in dem die
+  Anstellung endet. Eine Anstellung, die für diesen Monat schon eine Abrechnung oder keine Stunden
+  oder Einsätze hat, wird übersprungen und genannt. Eine einzelne Abrechnung entsteht auf der Seite
+  der Anstellung (<em>Lohnabrechnung erstellen</em>). Jeder Entwurf zeigt seine Berechnung und seine
+  Warnungen und lässt sich Zeile für Zeile ändern (Zeitraum, Auszahlungsdatum, Lohn,
+  Ferienentschädigung, Sitzungsgeld, unregelmässige und andere Leistungen, Spesen, Quellensteuer),
+  dann <em>Speichern und neu rechnen</em>; <em>PDF (Entwurf)</em> zeigt ihn, <em>Verwerfen</em> wirft ihn weg. Entwürfe
+  einzeln buchen (<em>Speichern und buchen</em>) oder zusammen (<em>Gewählte buchen</em>; ein Entwurf, der nicht
+  gebucht werden darf, ist nicht angekreuzt). Eine Abrechnung bekommt die nächste Nummer
+  (<code>L2026-0001</code>) erst beim Buchen, die Nummern haben also keine Lücken. Der Zeitraum darf im Vorjahr
+  liegen (Dezember im Januar bezahlt): die Abrechnung zählt für das Jahr der Auszahlung, mit dem
+  Hinweis, das mit der Ausgleichskasse zu klären.</li>
+<li><strong>Die Berechnung</strong> folgt den Regeln für Vereine, jeder Betrag auf 5 Rappen gerundet: AHV/IV/EO und
+  ALV (ALV bis zum Höchstlohn) ab 1. Januar nach dem 17. Geburtstag; ab dem Monat nach dem
+  Referenzalter (dem 65. Geburtstag oder dem Datum in der Anstellung) keine ALV und der Freibetrag
+  von CHF 1'400 im Monat, seit Jahresbeginn gezählt (ausser die Person verzichtet); <strong>geringfügige
+  Löhne</strong> bis CHF 2'500 im Jahr ohne Beiträge, ausser die Person verlangt sie oder es ist mehr zu
+  erwarten, und die Abrechnung, die das Jahr darüber bringt, macht das ganze Jahr beitragspflichtig
+  und rechnet die früheren Beiträge nach (ein Häkchen im Entwurf lässt <strong>den Verein den Anteil der
+  Person an der Nachzahlung übernehmen</strong>); nie für <strong>Kulturvereine</strong> (Chöre, Orchester, Theater,
+  Tanz, Museen): dort sind Beiträge ab dem ersten Franken geschuldet; NBU ab 8 Stunden pro Woche;
+  FAK, Verwaltungskosten und BU vom Arbeitgeber; BVG als feste Beträge; 5 % Quellensteuer im
+  <strong>vereinfachten Verfahren</strong>. Auf einem geringfügigen Lohn werden keine UVG-Prämien berechnet;
+  versichert ist die Person trotzdem.</li>
+<li><strong>Beiträge auf geringfügigem Lohn</strong>: Verlangt die Person sie, wird das auf der Seite der
+  Anstellung mit dem Datum vermerkt (ein formloses Verlangen genügt); die Beiträge gelten ab diesem
+  Tag, nicht rückwirkend, und der Vermerk lässt sich nicht rückgängig machen.</li>
+<li><strong>Warnungen</strong> in jedem Entwurf und jeder Abrechnung (und in der Liste der Entwürfe des
+  Lohnlaufs): Jahr über CHF 2'500, BVG-Eintrittsschwelle, Grenzen des vereinfachten Verfahrens,
+  UVG-Grenze im Sport, möglicher Anspruch auf Familienzulagen, ordentliche Quellensteuer, keine IBAN
+  für die Auszahlung, eine <strong>negative Auszahlung</strong> (die Person schuldet dem Verein den Betrag: die
+  Rückzahlung als Zahlung buchen), ein Zeitraum im Vorjahr, Hinweise für Personen unter 18, nach dem
+  Referenzalter und in Kulturvereinen, die Angaben nach Art. 330b OR nicht innert eines Monats. Die
+  Übersicht und die Startseite zeigen die allgemeinen: kein Unfallversicherer, Kulturverein, Sätze
+  fehlen (als 0 gerechnet) oder vom Vorjahr übernommen, ein Geburtsdatum oder eine AHV-Nummer fehlt.
+  Ein fehlendes <strong>Geburtsdatum verhindert</strong> das Buchen: die Altersregeln brauchen es.</li>
+<li><strong>Buchungen</strong>: eine Buchung pro Abrechnung (<em>Lohn, Sozialversicherungsaufwand / Sozialversicherungen,
+  Unfallversicherung, Pensionskasse, Quellensteuer und was der Person geschuldet ist</em>,
+  <code>Liabilities:2000-…:&lt;Person&gt;</code>); die Konten 5700, 5800, 2270, 2271, 2272 und 2279 werden beim ersten
+  Gebrauch eröffnet. Die Buchungen haben keinen Beleg angehängt, das Journal zeigt also nie die
+  Aufschlüsselung. Bezahlst du eine Rechnung der Ausgleichskasse (AHV/IV/EO, ALV, FAK), des
+  Unfallversicherers, der Pensionskasse oder die Quellensteuer, buchst du sie unter <em>Lohnlauf und
+  Auszahlung → Rechnung der Ausgleichskasse oder Versicherung bezahlt</em> (Betrag, Geldkonto, Datum und
+  ein Text wie <em>Akontorechnung 1. Quartal</em>); sie senkt die passende Verbindlichkeit.</li>
+<li><strong>Auszahlung</strong> wie bei den Spesen: eine <strong>pain.001</strong>-Datei mit jeder gebuchten, nicht bezahlten
+  Abrechnung (die Nummer ist die End-to-End-Referenz); Abrechnungen ohne IBAN stehen separat und
+  bleiben ausserhalb der Datei, und das Ausführungsdatum darf nicht in der Vergangenheit liegen. Der
+  <strong>Bankimport</strong> erkennt die Auszahlungen an dieser Nummer oder an Betrag und IBAN; oder du buchst
+  sie von Hand, auch einzeln auf der Seite der Abrechnung (<em>Auszahlung buchen</em>).</li>
+<li><strong>Korrekturen</strong>: eine gebuchte Abrechnung wird nie geändert. Noch nicht bezahlt: <em>Korrigieren</em>
+  storniert die Buchung und öffnet einen neuen Entwurf. Schon bezahlt: eine Korrekturabrechnung mit
+  den alten Zeilen negativ und den richtigen; ausbezahlt wird die Differenz (die Buchung einer
+  bezahlten Abrechnung lässt sich im Journal erst stornieren, wenn ihre Auszahlung storniert ist).
+  Eine Korrektur gibt die Beiträge auf dem weggenommenen Betrag zurück (AHV, ALV und UVG nur bis auf
+  das, was das Jahr noch schuldet, die Höchstgrenzen eingerechnet) und bucht kein BVG mehr: die
+  Monatsbeträge der Pensionskasse sind mit der Abrechnung gebucht. Liegt das Jahr nach abgerechneten
+  Beiträgen wieder bei oder unter CHF 2'500, bleibt es beitragspflichtig, mit dem Hinweis, dass die
+  Ausgleichskasse entscheidet.</li>
+<li><strong>Lohnabrechnung als PDF</strong> in der Sprache der Person (die schriftliche Abrechnung nach Art. 323b
+  OR), vom Worker einmal als Beleg unter <code>documents/&lt;Jahr&gt;/employment/</code> archiviert.</li>
+<li><strong>Das Jahr</strong>: eine Übersicht pro Person, die <strong>Lohnmeldung</strong> an die Ausgleichskasse (PDF und CSV,
+  in der Reihenfolge, die die Kassen verlangen; geringfügige Löhne separat) mit <em>Als eingereicht
+  vermerken</em>, und die Angaben jedes <strong>Lohnausweises</strong> (Formular 11) in der Reihenfolge der Felder,
+  zum Übertragen auf das Formular oder in den ausfüllbaren Lohnausweis der ESTV. Die Angaben gibt es
+  auch als PDF pro Anstellung und Jahr (in der Sprache der Person, auch von der Seite der
+  Anstellung aus). Wer mehrere Anstellungen hat, bekommt ein Blatt pro Anstellung, vermerkt mit
+  <em>Einer von n Lohnausweisen</em>; das Spesenreglement kommt in Feld 15; in den Kantonen BS, BE, FR, JU,
+  NE, SO, VD und VS erinnert das Blatt daran, dass der Kanton eine Kopie will. Das Blatt ist nicht
+  der Lohnausweis selbst.</li>
+<li><strong>Angestellte mit Login</strong> finden ihre Lohnabrechnungen und Lohnausweis-Angaben unter <em>Meine Daten</em>
+  und die neueste Abrechnung auf der Übersicht (<em>Mein Lohn</em>). Kassier/in, Revisor/in und
+  Administrator/in sehen dort eine Karte <strong>Löhne</strong> mit den wichtigsten Warnungen, den Entwürfen und
+  den noch nicht ausbezahlten Löhnen. Externe Personen haben kein Login; sie bekommen Papier oder das
+  PDF.</li>
+<li><strong>Datenschutz und Aufbewahrung</strong>: kein API-Token liest Lohndaten. Die Auskunft eines Mitglieds
+  (Art. 25 DSG) enthält seine Anstellungen, Abrechnungen und Einträge, auch wenn das Modul aus ist.
+  Die Daten einer externen Person sind eine JSON-Datei, die die Kasse nur über die Adresse
+  <code>/api/employment/people/P0001/export</code> holen kann; einen Knopf dafür hat die App nicht, und die
+  Angaben einer externen Person lassen sich in der App nicht ändern oder löschen. Lohndaten
+  bleiben bis zum 31. Dezember des zehnten Jahres nach der letzten Abrechnung (Art. 958f OR): bis
+  dann, und solange eine Anstellung noch läuft, lässt sich die Person nicht löschen. Die Buchungen
+  bleiben ohnehin. Wer <em>Daten &amp; Backup</em> darf, lädt das ganze Datenverzeichnis herunter, Lohndaten
+  inklusive.</li>
+</ul>
+<p>Nicht im Modul: Übermittlung mit ELM/Swissdec, ordentliche Quellensteuer nach kantonalen Tarifen
+(nur eine Zeile von Hand mit Warnung), BVG-Berechnung, Krankentaggeld und Auszahlung von
+Familienzulagen, das amtliche Layout des Formulars 11. Für mehr als einige Angestellte ist ein
+Lohnprogramm oder eine Treuhand die bessere Wahl.</p>
+<h2 id="dokumente">Dokumente</h2>
+<p>Mit dem Modul <strong>Dokumente</strong> hat der Verein Statuten, Reglemente, Protokolle, Jahresberichte und
+weitere Dokumente an einem Ort (<em>Dokumente</em> in der Menüleiste, für den Vorstand unter <em>Verein</em>). Jedes Dokument hat eine Nummer (<code>DOK0001</code>),
+einen Titel, eine Art (Statuten, Reglement, Protokoll, Jahresbericht, Weiteres), ein Datum
+(beschlossen, Sitzung) und eine Sichtbarkeit: <strong>nur Vorstand</strong> oder <strong>alle Mitglieder</strong>.</p>
+<figure><img alt="Dokumente" src="screenshots/de/39-documents.png" title="«Dokumente»: Statuten, Reglemente und Protokolle mit ihren Versionen, für den Vorstand oder für alle Mitglieder." /><figcaption>«Dokumente»: Statuten, Reglemente und Protokolle mit ihren Versionen, für den Vorstand oder für alle Mitglieder.</figcaption></figure>
+<ul>
+<li><strong>Ablegen</strong>: Der Vorstand legt ein Dokument mit seiner ersten Datei und auf Wunsch einer
+  Bemerkung wie <em>beschlossen an der GV</em> ab. Angenommen werden PDF, ODT/ODS/ODP, DOCX/XLSX/PPTX,
+  DOC/XLS, TXT, Markdown, PNG und JPG, bis 15 MB. PDFs, Bilder und TXT-Dateien öffnen sich im
+  Browser, die anderen werden heruntergeladen.</li>
+<li>Die Liste lässt sich nach Titel oder Dateiname durchsuchen und nach Art und nach archiviert oder
+  nicht filtern. Titel, Art, Datum und <strong>Sichtbarkeit</strong> eines Dokuments ändert der Vorstand später
+  auf seiner Seite (zum Beispiel, um ein genehmigtes Protokoll allen Mitgliedern zu zeigen).</li>
+<li><strong>Neue Fassungen</strong> behalten die alten: Auf der Seite des Dokuments <em>Neue Fassung hochladen</em> (mit
+  neuem Datum, etwa für revidierte Statuten). Jede Fassung bleibt mit Datum, Datei, wer sie wann
+  hochgeladen hat in der Liste und lässt sich weiterhin öffnen; jedes Hochladen ist auch ein Commit
+  im Datenverzeichnis (der Vorstand sieht sie als Änderungsprotokoll auf der Seite).</li>
+<li><strong>Mitglieder</strong> sehen die Dokumente für alle Mitglieder mit ihren früheren Fassungen.
+  Vorstandsdokumente sehen nur Vorstand und Administrator/innen (Berechtigung <em>Vereinsdokumente
+  ablegen und Vorstandsdokumente lesen</em>); für alle anderen gibt es sie nicht.</li>
+<li><strong>Archivieren</strong> statt löschen: Ein Reglement, das nicht mehr gilt, wird archiviert. Es behält
+  Fassungen und Geschichte und lässt sich wieder aufnehmen; bis dann bekommt es keine neue Fassung.</li>
+<li><strong>Gültige Statuten</strong>: die neusten Statuten für alle Mitglieder, die nicht archiviert sind. Unter
+  <strong>Einstellungen → Statuten &amp; Recht</strong> kann der Link zu den Statuten statt auf eine Webadresse auf
+  sie zeigen; dann verlinkt sie auch das öffentliche Formular der Online-Anmeldung, und ein Antrag
+  behält den Link auf die Fassung, die die Person bestätigt hat. Solange die Einstellungen sie
+  verlinken, funktioniert ihre Adresse ohne Login, so lässt sie sich auch von der Website des
+  Vereins aus verlinken.</li>
+<li>Die Dateien gehören zum Datenverzeichnis und sind so in jedem Backup und <code>git clone</code> dabei.</li>
+<li><strong>Generalversammlungen</strong>: Ist das Modul Generalversammlung eingeschaltet, listet die Seite auch
+  jede Einladung, wie sie verschickt wurde, und die Protokolle (abgelegt unter
+  <code>documents/&lt;Jahr&gt;/assembly/</code>), nur zum Lesen: Mitglieder sehen die Einladungen und die genehmigten
+  Protokolle, der Vorstand auch Protokolle im Entwurf. Geändert werden sie auf der Seite der
+  Versammlung.</li>
+<li>Die Dokumente für alle Mitglieder stehen auch unter <strong>Meine Daten</strong>, die neuesten auf der Übersicht.</li>
+</ul>
+<h2 id="api-tokens">API-Tokens</h2>
+<p>Mit dem Modul <strong>API-Tokens</strong> (standardmässig aus) liest ein anderes Programm Daten aus Zäme, ohne
+Passwort: eine Tabelle, die die Mitgliederliste holt, ein Skript, das das Journal exportiert, die
+Website des Vereins mit der Zahl der Mitglieder. Vorstand, Kassier/in und Administrator/innen
+finden <strong>API-Tokens</strong> unter <strong>Verwaltung</strong>.</p>
+<figure><img alt="API-Tokens" src="screenshots/de/48-tokens.png" title="«API-Tokens»: Lesezugriff für ein anderes Programm, beschränkt auf die gewählten Bereiche und bis zu einem Ablaufdatum." /><figcaption>«API-Tokens»: Lesezugriff für ein anderes Programm, beschränkt auf die gewählten Bereiche und bis zu einem Ablaufdatum.</figcaption></figure>
+<ul>
+<li><strong>Erstellen</strong>: ein Name (<em>Mitgliederliste für die Website</em>), was das Token lesen darf
+  (<em>Mitgliederliste sehen</em>, <em>Buchhaltung und Berichte einsehen</em>: nur Leserechte, die dein Login
+  selbst hat) und ein Ablaufdatum (vorgeschlagen 90 Tage, höchstens 366). Das Token wird <strong>ein
+  einziges Mal</strong> angezeigt, mit einer Beispielabfrage; Zäme speichert nur einen Fingerabdruck
+  (SHA-256-Hash) davon, in <code>.zaeme/tokens.json</code> auf dem Server, nie in git oder im Backup.</li>
+<li><strong>Benutzen</strong>: das Programm schickt bei jeder Abfrage <code>Authorization: Bearer &lt;Token&gt;</code> mit, z.B.
+  <code>curl -H "Authorization: Bearer zaeme_…" https://verein.example.ch/api/members</code>. Ein Token
+  beantwortet <strong>nur GET-Abfragen</strong>, und nur auf den Seiten seiner Berechtigungen (Mitgliederliste
+  und CSV-Export, Journal, Berichte, Rechnungsliste …). Mit <em>Buchhaltung und Berichte einsehen</em>
+  liest es auch eine Rechnung und ihr PDF; mit <em>Mitgliederliste sehen</em> die Dokumente für alle
+  Mitglieder, die Generalversammlungen, die die Mitglieder sehen, und die Gruppen des Logins, das es
+  erstellt hat. Die Verwaltungsrechte des Vorstands hat ein Token dort nie: keine
+  Vorstandsdokumente, keine Versammlung in Planung, keine Gruppe, in der das Login nicht ist. Jede
+  Änderung (POST, PUT, DELETE) mit einem Token wird abgelehnt (<code>403</code>), ebenso die eigenen Daten,
+  die Übersicht und der Datenexport.</li>
+<li><strong>Nie mehr als das Login</strong>: ein Token liest mit den Berechtigungen seines Bereichs, die das Login,
+  das es erstellt hat, <em>heute noch</em> hat. Es <strong>endet für immer</strong> (<code>401</code>, <em>beendet</em> in der Liste),
+  wenn das Passwort dieses Logins ändert (auch mit einem Rücksetzlink), wenn die
+  Zwei-Faktor-Anmeldung ein- oder ausgeschaltet oder zurückgesetzt wird oder wenn das Login die
+  Rolle verliert, die Tokens erstellen darf. Die Tokens eines deaktivierten oder gelöschten Logins
+  antworten ebenfalls mit <code>401</code> (<em>Login inaktiv</em> in der Liste), ebenso abgelaufene und widerrufene.
+  Ein Programm, das immer wieder falsche Tokens schickt, wird für 15 Minuten gesperrt (<code>429</code>).
+  Abgelaufene und beendete Tokens bleiben in der Liste, bis sie widerrufen werden, zählen aber nicht
+  mehr zur Höchstzahl von 20 Tokens pro Login.</li>
+<li><strong>Die Liste</strong> zeigt jedes Token mit dem, was es lesen darf, dem Ablaufdatum und wann es <strong>zuletzt
+  benutzt</strong> wurde. <em>Token widerrufen</em> beendet es sofort. Administrator/innen sehen und widerrufen
+  die Tokens aller Logins (z.B. wenn jemand aus dem Vorstand austritt).</li>
+<li><strong>Nachvollziehbar</strong>: Erstellen und Widerrufen stehen im Protokoll des Vereins (<code>token-created</code>,
+  <code>token-revoked</code>, mit Nummer und Name des Tokens, nie das Token selbst) und sind Commits im
+  Datenrepository. Der Datenexport nach DSG listet deine Tokens mit der letzten Benutzung.</li>
+<li>Wird das Modul ausgeschaltet, funktioniert kein Token mehr; nach dem Einschalten wieder. Nach dem
+  Wiederherstellen eines Backups auf einem anderen Server sind die Tokens weg und müssen neu
+  erstellt werden.</li>
+</ul>
+<h2 id="jahresrechnung-und-jahresabschluss">Jahresrechnung und Jahresabschluss</h2>
+<figure><img alt="Jahresrechnung" src="screenshots/de/13-annual-accounts.png" title="Jahresrechnung: Erfolgsrechnung und Bilanz mit Vorjahreszahlen sowie Unterschriftslinien für Kassier/in und Revisor/in." /><figcaption>Jahresrechnung: Erfolgsrechnung und Bilanz mit Vorjahreszahlen sowie Unterschriftslinien für Kassier/in und Revisor/in.</figcaption></figure>
+<p>Die <strong>Jahresrechnung</strong> zeigt für jedes Geschäftsjahr:</p>
+<ul>
+<li>die <strong>Erfolgsrechnung</strong> mit Vorjahresvergleich,</li>
+<li>die <strong>Bilanz</strong> mit Vorjahresvergleich und dem Ergebnis des Jahres,</li>
+<li>das <strong>Ergebnis pro Projekt</strong>, sobald es Projekte gibt (siehe <a href="#projekte-kostenstellen">Projekte</a>),</li>
+<li>Unterschriftslinien für Kassier/in und Revisor/in.</li>
+</ul>
+<p>Mit <strong>Drucken / PDF</strong> geht sie an die Revision und an die Vereinsversammlung. Für ein laufendes
+Jahr ist der Bericht als <em>provisorisch</em> gekennzeichnet.</p>
+<h3 id="budget">Budget</h3>
+<figure><img alt="Budget" src="screenshots/de/29-budget.png" title="«Budget»: geplante Erträge und Aufwände pro Konto neben Vorjahresbudget und Ist-Zahlen." /><figcaption>«Budget»: geplante Erträge und Aufwände pro Konto neben Vorjahresbudget und Ist-Zahlen.</figcaption></figure>
+<p>Mit dem Modul <strong>Budget</strong> zeigt <em>Buchhaltung → Budget</em> (auch von der Jahresrechnung aus verlinkt)
+das Budget eines Geschäftsjahres pro Ertrags- und Aufwandkonto, daneben das Budget und die
+Ist-Zahlen des Vorjahres. Kassier/in trägt die Beträge ein (positiv, auch beim
+Aufwand; leere Felder zählen als 0) und speichert; Summen und budgetiertes Ergebnis rechnet Zäme
+beim Speichern. Die Auswahl der Geschäftsjahre bietet auch das kommende Jahr an, damit das Budget
+für die Vereinsversammlung vorbereitet werden kann.</p>
+<ul>
+<li><strong>Budget Vorjahr übernehmen</strong>: Hat ein Jahr noch kein Budget, übernimmt ein Klick die Beträge des
+  Vorjahres als Ausgangspunkt (seither geschlossene Konten fallen weg). Anpassen und speichern.</li>
+<li>In der <strong>Jahresrechnung</strong> bekommt die Erfolgsrechnung dann zwei Spalten mehr: <em>Budget</em> und
+  <em>Abweichung</em> (Ist minus Budget). Weniger Ertrag oder mehr Aufwand als geplant ist rot. Für ein
+  laufendes Jahr gilt weiterhin das Budget für das ganze Jahr.</li>
+<li>Das Budget ist ein Plan, keine Buchung: Es steht als <code>budget/&lt;jahr&gt;.yaml</code> (Konto: Betrag) im
+  Datenverzeichnis, jede Änderung ist ein Commit, die Buchhaltung bleibt unverändert. Das Budget
+  eines abgeschlossenen Geschäftsjahres lässt sich nicht mehr ändern. Vorstand und Revision sehen
+  es, Kassier/in bearbeitet es.</li>
+</ul>
+<figure><img alt="Jahresabschluss" src="screenshots/de/14-year-close.png" title="Der Jahresabschluss prüft die Bücher, bevor die Periode gesperrt wird." /><figcaption>Der Jahresabschluss prüft die Bücher, bevor die Periode gesperrt wird.</figcaption></figure>
+<p>Der <strong>Jahresabschluss</strong> prüft zuerst, ob:</p>
+<ul>
+<li>die Buchhaltung fehlerfrei ist,</li>
+<li>das Geschäftsjahr vorbei ist,</li>
+<li>die Bilanz ausgeglichen ist,</li>
+<li>die git-Daten die Integritätsprüfung bestehen.</li>
+</ul>
+<p>Offene Rechnungen sind nur ein Hinweis, denn sie bleiben als Forderungen in der Bilanz. Nachdem
+die Kassierin durch Eintippen der Jahreszahl bestätigt hat:</p>
+<ul>
+<li>werden Buchungen im abgeschlossenen Jahr abgelehnt (Korrekturen gehen ins Folgejahr),</li>
+<li>hält ein git-Tag <code>abschluss-&lt;Jahr&gt;</code> den Stand der abgeschlossenen Bücher dauerhaft fest. Jede
+  spätere Änderung daran ist nachweisbar (Art. 3 GeBüV). Für ein Geschäftsjahr, das nicht dem
+  Kalenderjahr folgt, trägt der Tag beide Jahre im Namen, z.B. <code>abschluss-2025-26</code>; er hält auch
+  das Ergebnis des Jahres fest.</li>
+</ul>
+<p>Abgeschlossen wird <strong>ein Jahr nach dem anderen, das älteste zuerst</strong>: die Seite bietet immer das
+erste noch nicht abgeschlossene Jahr an und sagt, bis zu welchem Datum die Bücher abgeschlossen
+sind. Abschlussbuchungen braucht es keine: die Bilanz trägt das Ergebnis von selbst vor, als
+<em>Ergebnisse Vorjahre</em> und <em>Ergebnis <Jahr></em> beim Vereinsvermögen. Eine Eröffnungsbilanz wird nur
+einmal gebucht, wenn ihr mit Zäme beginnt (eine <em>Umbuchung</em> gegen <em>Vereinsvermögen</em>).</p>
+<h2 id="module">Module</h2>
+<figure><img alt="Module" src="screenshots/de/31-modules.png" title="«Module»: optionale Module pro Verein ein- und ausschalten; Ausschalten blendet ein Modul aus, ohne Daten zu löschen." /><figcaption>«Module»: optionale Module pro Verein ein- und ausschalten; Ausschalten blendet ein Modul aus, ohne Daten zu löschen.</figcaption></figure>
+<p>Mitglieder und Buchhaltung sind immer dabei. Alles andere ist ein <strong>Modul</strong>, das eine
+Administratorin oder ein Administrator unter <strong>Verwaltung → Module</strong> einschaltet, wenn der Verein es braucht. So
+sieht ein kleiner Verein nur, was er auch nutzt:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>Was es bringt</th>
+<th>Braucht</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mitgliederbeiträge</td>
+<td>Beitragsrechnungen mit QR-Einzahlungsschein, PDF-Briefe, Zahlungen</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Mahnwesen</td>
+<td>Mahnstufen, Gebühren und Mahnbriefe</td>
+<td>Mitgliederbeiträge</td>
+</tr>
+<tr>
+<td>Bankimport</td>
+<td>camt-Bankdateien, Zuordnung zu Rechnungen, Spesen- und Lohnauszahlungen; jede Zeile wird nur einmal gebucht, auch aus sich überschneidenden Auszügen</td>
+<td>–</td>
+</tr>
+<tr>
+<td>E-Mail</td>
+<td>Rechnungen, Mahnungen, Login-Einladungen, Gruppennachrichten, Einladungen zur GV, Bestätigungen von Anlässen und Rundschreiben per E-Mail</td>
+<td>SMTP auf dem Server</td>
+</tr>
+<tr>
+<td>Online-Anmeldung</td>
+<td>das öffentliche Formular unter <code>/apply</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Gruppen &amp; Termine</td>
+<td>Gruppen, Nachrichten, Sitzungen, Terminumfragen, Kalender-Abo</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Budget</td>
+<td>Budget pro Geschäftsjahr, Budget und Abweichung in der Jahresrechnung</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Spesen</td>
+<td>Spesen mit Quittung, Genehmigung und Buchung, Zahlungsdatei pain.001</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Generalversammlung</td>
+<td>Traktanden, Einladung innert Frist, Präsenz, Abstimmungen und Wahlen, Protokoll</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Haushalte</td>
+<td>Mitglieder zu Haushalten verbinden, eine Beitragsrechnung pro Haushalt an die Kontaktperson, Familienbeitrag</td>
+<td>Mitgliederbeiträge</td>
+</tr>
+<tr>
+<td>Spenden</td>
+<td>Spenden pro Spender/in (Mitglieder und externe Spender/innen), jährliche Spendenbestätigung als PDF, Sammeldruck, Unterstützer-Stufen</td>
+<td>–</td>
+</tr>
+<tr>
+<td>TWINT</td>
+<td>TWINT-Codes aus dem TWINT-Portal pro Gruppe, Anlass oder Zweck, QR-Code auf der Seite und als Plakat, Auszahlungen pro Code mit Gebühr und Projekt gebucht (auch in Datenverzeichnissen von vor den Modulen aus)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Anstellungen &amp; Löhne</td>
+<td>Anstellungen, Stunden und Einsätze, Lohnabrechnungen mit AHV/IV/EO, ALV, UVG, FAK und den Regeln für geringfügige Löhne, Buchungen, Auszahlung per pain.001 und Bankabgleich, Lohnmeldung, Angaben für den Lohnausweis (auch in Datenverzeichnissen von vor den Modulen aus)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Inventar</td>
+<td>Gegenstände mit Seriennummer, Wert und Standort, Ausleihe an Mitglieder mit Geschichte</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Dokumente</td>
+<td>Statuten, Reglemente, Protokolle mit Fassungen, für den Vorstand oder alle Mitglieder; Link auf die gültigen Statuten</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Adressbücher</td>
+<td>vCard-Adressbuch pro Gruppe, Sichtbarkeit pro Mitglied, Verteileradressen, Adressbücher und Kalender auf einem CalDAV/CardDAV-Server</td>
+<td>Gruppen &amp; Termine</td>
+</tr>
+<tr>
+<td>API-Tokens</td>
+<td>Tokens nur zum Lesen für andere Programme, mit Bereich, Ablaufdatum, letzter Benutzung und Widerruf (auch in Datenverzeichnissen von vor den Modulen aus)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Anlässe</td>
+<td>Anlässe mit Anmeldung auch ohne Login, Plätze, Warteliste, Liste als CSV, Bestätigung per E-Mail, Daten der Gäste nach dem Anlass gelöscht (auch in Datenverzeichnissen von vor den Modulen aus)</td>
+<td>Gruppen &amp; Termine</td>
+</tr>
+<tr>
+<td>Anmeldung mit OpenID Connect</td>
+<td>Anmelden mit dem Konto eines Anmeldediensts (Keycloak, Authentik, Nextcloud, Microsoft, Google, ein Hosting-Dienst), verknüpft mit dem Zäme-Login; eingerichtet vom Vorstand, vom Betreiber oder von einem Hosting-Dienst (auch in Datenverzeichnissen von vor den Modulen aus)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Ausschalten löscht nichts.</strong> Die Daten bleiben im Datenverzeichnis und sind wieder da, sobald
+  das Modul eingeschaltet wird. Buchungen eines Moduls (Rechnungen, Zahlungen, Mahngebühren)
+  bleiben im Journal und in der Jahresrechnung.</li>
+<li>Ein ausgeschaltetes Modul verschwindet ganz: Menüpunkte, Karten auf der Übersicht, Einstellungen,
+  seine Seiten und öffentlichen Links (<code>/apply</code>, <code>/signup</code>, Kalender-Abo). Wartende E-Mails gehen nicht mehr raus.</li>
+<li>Der <strong>Datenexport</strong> eines Mitglieds enthält weiterhin alles, was über die Person gespeichert ist,
+  auch Daten ausgeschalteter Module.</li>
+<li>Ein Modul, das ein anderes braucht, lässt sich nur zusammen mit diesem einschalten; Zäme erklärt
+  das, statt still etwas mitzuschalten.</li>
+<li><strong>Anmeldung mit OpenID Connect</strong> lässt sich hier nicht ausschalten, wenn der Betreiber oder der
+  Hosting-Dienst sie eingerichtet hat: manche Personen haben dann vielleicht gar kein Passwort. Eine
+  Administratorin kann sie nur ausschalten, wenn sie auf der Seite <em>Anmeldung mit OpenID Connect</em>
+  eingerichtet wurde.</li>
+<li>Jede Änderung ist ein Commit wie jede andere Einstellung. Ein neuer Verein startet nur mit den
+  Mitgliederbeiträgen (<code>zaeme init --modules invoices,groups</code> wählt andere).</li>
+<li>Auch die <strong>Hilfe</strong> in der App richtet sich nach den Modulen: neben den Grundlagen hat sie eine
+  kurze Karte für jedes eingeschaltete Modul (Gruppen, Budget, Rundschreiben, Spesen,
+  Generalversammlung, Haushalte, Inventar, Dokumente, Spenden, Löhne, Adressbücher, API-Tokens, Anlässe, Anmeldung mit OpenID Connect), für Projekte (für alle, die die Buchhaltung sehen) und
+  für die Zwei-Faktor-Anmeldung. <em>Hilfe → Über Zäme</em> zeigt die Version und verlinkt den Quellcode
+  dieser Instanz, wie es die Lizenz AGPL verlangt, und listet die Erweiterungen mit ihrem Quellcode.</li>
+</ul>
+<h3 id="erweiterungen">Erweiterungen</h3>
+<p>Ein Modul, das nur euer Verein braucht (eine Turnierauslosung, ein kantonales Meldeformular),
+kann ausserhalb von Zäme als Python-Paket geschrieben werden: eine <strong>Erweiterung</strong>. Wer Zäme
+betreibt, installiert sie und gibt sie frei; dann steht sie auf der Seite <strong>Module</strong> wie die anderen,
+markiert als <em>Erweiterung</em>, mit Paket, Version, einem Link zum Quellcode und den Berechtigungen,
+die sie hinzufügt, und bleibt aus, bis ihr sie einschaltet. Erweiterungen sehen alle Daten des
+Vereins: Schaltet eine nur ein, wenn ihr der Herkunft vertraut. Eine Erweiterung, die nicht zu
+dieser Zäme-Version passt oder eine Regel verletzt, steht mit dem Grund da und lässt sich nicht
+einschalten; alles andere läuft weiter. Ihre Daten, ihre Einstellungen und eure Wahl bleiben, wenn
+sie deinstalliert wird, und sind wieder da, sobald sie wieder installiert ist.</p>
+<p>Ist sie eingeschaltet, kann eine Erweiterung Menüpunkte, Karten auf der Übersicht, eine Karte in der
+Hilfe, Abschnitte unter <em>Meine Daten</em> und auf der Mitgliederseite und eine Karte in den
+<em>Einstellungen</em> hinzufügen. Ihre Einstellungen auf dem Server gehören zur Konfiguration der Instanz
+(<code>ZAEME_MODULES__&lt;KEY&gt;__…</code>), gesetzt vom Betreiber. Wird eine Erweiterung, die Daten
+gespeichert hat, deinstalliert oder lässt sie sich nicht laden, kommt der Datenexport eines
+Mitglieds trotzdem, mit einem Hinweis auf das Modul, dessen Daten fehlen, und Mitglieder, über die
+sie Daten hat, lassen sich erst wieder löschen, wenn sie zurück ist; so wird niemand nur halb
+gelöscht. Für Entwickler/innen: <a href="MODULES-AUTHORS.md">MODULES-AUTHORS.md</a> (englisch).</p>
+<h2 id="einstellungen">Einstellungen</h2>
+<figure><img alt="Einstellungen" src="screenshots/de/16-settings.png" title="Vereinsangaben, IBAN für QR-Rechnungen, Optionen aus den Statuten und Mitgliederkategorien mit Beiträgen." /><figcaption>Vereinsangaben, IBAN für QR-Rechnungen, Optionen aus den Statuten und Mitgliederkategorien mit Beiträgen.</figcaption></figure>
+<p>Nur Administrator/innen ändern die Einstellungen (<strong>Verwaltung → Einstellungen</strong>); jedes Speichern ist
+ein Commit von <code>settings.yaml</code>.</p>
+<ul>
+<li>Name, Adresse und <strong>E-Mail-Adresse</strong> des Vereins sowie die <strong>IBAN oder QR-IBAN</strong> für
+  QR-Rechnungen. Das <strong>Land</strong> ist ein Kürzel mit zwei Buchstaben (CH, DE, FR …), wie es die
+  QR-Rechnung und die Zahlungsdatei verlangen. E-Mails gehen von der Adresse des Vereins aus, ausser
+  die Konfiguration des Servers nennt einen anderen Absender; Antworten gehen dann trotzdem an sie.
+  Sie erhält auch die Hinweise auf neue Online-Anträge und auf Spesen, wenn kein Kassier/keine
+  Kassierin eine Adresse hat. Fehlt etwas für QR-Rechnungen (IBAN, Adresse, eine andere Währung als
+  CHF/EUR), sagt eine Warnung oben auf der Seite, was.</li>
+<li>Die <strong>Standardsprache</strong> für die Anmeldeseite und neue Besucher.</li>
+<li><strong>Beginn des Geschäftsjahres</strong>, für Vereine, deren Jahr nicht dem Kalenderjahr folgt.</li>
+<li><strong>Austrittsfrist</strong> (0–6 Monate, siehe Art. 70 ZGB) und <strong>Aufbewahrungsfrist</strong> für Daten
+  ehemaliger Mitglieder.</li>
+<li>Ob der Verein <strong>im Handelsregister eingetragen</strong> ist.</li>
+<li><strong>Mitgliederkategorien</strong> und ihre Jahresbeiträge, zum Beispiel Aktiv-, Passiv-, Jugend- und
+  Ehrenmitglied (mit dem Modul Haushalte: <em>pro Haushalt</em>).</li>
+<li><strong>Zusatzfelder für Mitglieder</strong> (siehe <em>Mitglieder verwalten</em>).</li>
+<li><strong>Mahnstufen</strong> (mit dem Modul Mahnwesen): Bezeichnung, Tage und Gebühr pro Stufe sowie die neue
+  Zahlungsfrist nach einer Mahnung.</li>
+<li><strong>Einladungsfrist und Mehr</strong> der Generalversammlung (mit dem Modul Generalversammlung), wie es
+  eure Statuten vorsehen.</li>
+<li>Der <strong>Text zur Steuerbefreiung</strong> und die <strong>Unterschrift</strong> der Spendenbestätigungen (mit dem Modul
+  Spenden).</li>
+<li>Nach wie vielen <strong>Tagen</strong> nach einem Anlass die Anmeldungen von Nichtmitgliedern gelöscht werden
+  (mit dem Modul Anlässe, Standard 30).</li>
+<li>Das <strong>Adressfenster</strong> deiner Couverts (rechts oder links) für PDF-Briefe.</li>
+<li>Links zu <strong>Statuten</strong> und <strong>Datenschutzerklärung</strong> (erscheinen im Formular der Online-Anmeldung).
+  Mit dem Modul Dokumente kann der Link zu den Statuten auf die gültigen Statuten unter <em>Dokumente</em>
+  zeigen. Mit dem Modul Online-Anmeldung zeigt die Seite die Adresse des öffentlichen Formulars.</li>
+<li><strong>E-Mail-Versand</strong> (mit dem Modul E-Mail): Server und Absender, wie viele E-Mails warten, die
+  letzten Fehlschläge mit ihrem Fehler, die zuletzt versandten und <em>Test-E-Mail senden</em>. SMTP selbst
+  gehört zur Konfiguration des Servers. Im Testmodus (vom Betreiber eingestellt) schreibt Zäme jede
+  Nachricht nur als Datei auf den Server; der Status sagt das.</li>
+<li>Erweiterungen mit Einstellungen fügen unten auf der Seite ihre eigene Karte an.</li>
+</ul>
+<p>Einstellungen mit einer eigenen Seite: <em>Logins &amp; Rollen</em>, <em>Module</em>, <em>Anmeldung mit OpenID Connect</em>,
+<em>Kalender und Adressbücher</em> (Administrator/innen) und, für Kassier/in, <em>Löhne → Einstellungen und
+Sätze</em>.</p>
+<h2 id="daten-backup-und-teilen">Daten, Backup und Teilen</h2>
+<figure><img alt="Daten und Backup" src="screenshots/de/17-data-backup.png" title="«Daten &amp; Backup»: Komplett-Backup mit einem Klick, Integritätsprüfung, privates git-Remote und vollständiges Änderungsprotokoll." /><figcaption>«Daten &amp; Backup»: Komplett-Backup mit einem Klick, Integritätsprüfung, privates git-Remote und vollständiges Änderungsprotokoll.</figcaption></figure>
+<p>Alle Daten liegen in einem einzigen Verzeichnis mit Textdateien, das zugleich ein git-Repository
+ist:</p>
+<pre><code>settings.yaml               Einstellungen des Vereins: Projekte, Wahl der Module, Mahnstufen,
+                            git-Remote und die eigenen Einstellungen jedes Moduls (z.B. employment:)
+members/M0001.yaml          eine Datei pro Mitglied (mit den Zusatzfeldern)
+access/users.yaml           Logins (nur Passwort-Hashes) und Rollen
+ledger/main.beancount       Buchhaltung (beancount)
+ledger/accounts.beancount   Kontenplan
+ledger/years/2026.beancount Buchungen des Jahres (das Projekt als Tag #projekt-&lt;Schlüssel&gt;)
+documents/2026/…            Belege; invoices/ und reminders/: Briefe wie versandt; bank/:
+                            importierte Bankdateien; expenses/: Quittungen der Spesen; donations/:
+                            Spendenbestätigungen wie ausgestellt; employment/: Lohnabrechnungen;
+                            assembly/: Einladungen, Protokolle
+groups/&lt;key&gt;/               eine Gruppe mit Nachrichten und Terminen (Modul Gruppen)
+events/&lt;id&gt;/event.yaml      ein Anlass; seine Anmeldungen in signups.yaml (Modul Anlässe)
+budget/2026.yaml            Budget des Geschäftsjahres (Modul Budget)
+expenses/S2026-0001.yaml    eine Spesenabrechnung (Modul Spesen)
+assembly/A2027-01.yaml      eine Generalversammlung (Modul Generalversammlung)
+households/H0001.yaml       ein Haushalt mit Kontaktperson und Verlauf (Modul Haushalte)
+donors/D0001.yaml           eine externe Spenderin / ein externer Spender mit Name und Adresse (Modul Spenden)
+inventory/I0001.yaml        ein Gegenstand mit seinen Ausleihen (Modul Inventar)
+documents/association/DOK0001/  ein Vereinsdokument: document.yaml und seine Fassungen v1.pdf,
+                            v2.odt … (Modul Dokumente)
+employment/E0001.yaml       eine Anstellung; people/ externe Angestellte, entries/&lt;Jahr&gt;/ Stunden
+                            und Einsätze, payslips/&lt;Jahr&gt;/, rates/&lt;Jahr&gt;.yaml (Modul Anstellungen &amp; Löhne)
+log/2026.jsonl              Ereignisprotokoll: Mahnungen, E-Mails, Rundschreiben, Anträge,
+                            Spendenbestätigungen, API-Tokens, Zwei-Faktor und OpenID Connect ein/aus,
+                            die Verbindung zum Kalenderserver, gelöschte Anmeldungen zu Anlässen,
+                            Schritte der Lohnabrechnung (nur Mitgliedernummern, eine JSON-Zeile pro
+                            Ereignis)
+</code></pre>
+<ul>
+<li><strong>Jede Änderung ist ein Commit.</strong> Autor ist die angemeldete Person (Name und E-Mail aus ihrem
+  Mitgliederdatensatz), und die Meldung endet mit ihrem Login, z.B. <code>Einstellungen geändert [anna]</code>.
+  Änderungen, für die niemand angemeldet war, werden unter dem Namen <em>Zäme</em> committet und mit
+  <code>[system]</code> markiert: die Arbeit des Workers, öffentliche Formulare wie die Online-Anmeldung oder
+  eine Anmeldung zu einem Anlass und Austritte, die wirksam werden. Eine von Hand auf dem Server
+  bearbeitete Datei wird vor dem nächsten Speichern in der App für sich als <em>Manuelle Änderungen
+  übernommen</em> committet, so geht sie nie verloren und wird niemand anderem zugeschrieben. Die
+  Commit-Meldungen bleiben deutsch, in welcher Sprache die Oberfläche auch ist, denn sie sind der
+  Prüfpfad.</li>
+<li><strong>Wer was darf:</strong> Kassier/innen und Administrator/innen öffnen <em>Daten &amp; Backup</em>: Backup
+  herunterladen, Integrität prüfen, pushen und holen (Pull). Nur eine Administratorin trägt das
+  Remote ein oder ändert es.</li>
+<li><strong>Backup:</strong> «Komplett-Backup herunterladen» lädt eine einzige Datei mit der ganzen Geschichte
+  herunter. Wiederherstellen mit <code>git clone zaeme-backup-….bundle</code>. Eine einfache Kopie des
+  Verzeichnisses oder <code>git clone</code> funktionieren ebenfalls.</li>
+<li><strong>Teilen:</strong> ein <strong>privates</strong> git-Remote eintragen, zum Beispiel auf GitHub, GitLab oder Gitea.
+  Änderungen können nach jedem Speichern automatisch hochgeladen oder von Hand gepusht und
+  geholt werden. Die Adresse beginnt mit <code>git@</code>, <code>ssh://</code> oder <code>https://</code> (oder ist ein Ordner auf
+  dem Server); eine Adresse mit Passwort oder Token darin lehnt Zäme ab, denn <code>settings.yaml</code> wird
+  committet und gepusht: nimm stattdessen einen SSH-Deploy-Key des Servers oder einen
+  git-Credential-Helper. <strong>Pull</strong> übernimmt nur Änderungen, die an deine anschliessen
+  (Fast-Forward); haben beide Seiten geändert, erscheint die Meldung von git, und nichts wird
+  zusammengeführt. Push schickt auch die Abschluss-Tags mit. Schlägt ein automatischer Push fehl
+  (Remote nicht erreichbar, Schlüssel widerrufen), zeigt die Seite den Fehler rot an, und der Worker
+  versucht es alle 15 Minuten erneut, bis es klappt.</li>
+<li><strong>Integrität prüfen:</strong> führt <code>git fsck</code> aus, prüft die Buchhaltung und meldet Änderungen im
+  Verzeichnis, die noch nicht committet sind. Regelmässig verwenden, denn Art. 10 GeBüV verlangt
+  die Überprüfung der Datenträger.</li>
+<li>Die Seite zeigt auch die <strong>Abschlüsse</strong> (git-Tags wie <code>abschluss-2026</code>), das
+  <strong>Änderungsprotokoll</strong> (die neuesten 40 Änderungen, mit Autor und Zeit) und, wenn etwas wartet
+  oder fehlgeschlagen ist, die <strong>Hintergrundaufgaben</strong> mit Versuchsnummer und Fehler.</li>
+<li><strong>Offenes Format:</strong> Die Bücher lassen sich mit anderen beancount-Werkzeugen wie Fava oder
+  <code>bean-query</code> öffnen. Mitglieder, Einstellungen und die Daten der Module sind einfache YAML-Dateien.</li>
+<li><strong>Von Hand bearbeiten:</strong> Die YAML-Dateien lassen sich in jedem Texteditor öffnen. Ein Kommentar
+  (<code># …</code>) in einer Datei bleibt erhalten, wenn die App sie später speichert; ein Tippfehler wird
+  mit Datei und Zeile gemeldet, statt eine Seite zu blockieren. Texte, die wie eine Zahl, ein
+  Datum oder ja/nein aussehen, in Anführungszeichen setzen (<code>postcode: '0123'</code>); die App macht es
+  beim Schreiben ebenso. Datenverzeichnisse älterer Versionen (JSON-Dateien) werden beim nächsten
+  Start einmal umgewandelt, in einem Commit.</li>
+<li><strong>Beschriebene Schnittstelle:</strong> Jede Antwort der JSON-Schnittstelle hat eine feste,
+  dokumentierte Form (OpenAPI, Beträge immer als Text wie «12.50»). Die Web-App wird vor jeder
+  Version dagegen geprüft, so hinterlässt ein Update keine Seite mit leeren Feldern.</li>
+<li><strong>Ein Klick, eine Änderung:</strong> Solange gespeichert wird, ist die Schaltfläche ausgegraut, und ein
+  Doppelklick bucht nie eine Zahlung doppelt, importiert keine Bankdatei zweimal und sendet kein
+  Rundschreiben zweimal.</li>
+<li><strong>Nur auf dem Server, nie committet:</strong> <code>.zaeme/</code> enthält den Sitzungsschlüssel, die Schlüssel der
+  Zwei-Faktor-Anmeldung, die Fingerabdrücke der API-Tokens, die Kalender-Links, die
+  CalDAV/CardDAV-Verbindung und den OpenID-Connect-Client mit den Verknüpfungen der Konten
+  (Passwörter verschlüsselt), die Warteschlange der Hintergrundaufgaben und Uploads, die auf ihre
+  Bestätigung warten. Nichts davon steht in der Backup-Datei oder auf dem git-Remote. <strong>Nach dem
+  Wiederherstellen nur aus einer Backup-Datei oder einem Remote</strong> richten alle die
+  Zwei-Faktor-Anmeldung neu ein, API-Tokens und Kalender-Abos werden neu erstellt, und der
+  Kalenderserver und die Anmeldung mit OpenID Connect (falls genutzt) werden neu verbunden;
+  Mitglieder, Bücher und Dokumente sind vollständig. Damit alles erhalten bleibt, sichert der
+  Betreiber das ganze Datenverzeichnis (oder das Docker-Volume).</li>
+</ul>
+<blockquote class="warn"><p>Die Daten enthalten Personendaten. Nur in <strong>privaten</strong> Repositories ablegen und nur dem
+Vorstand Zugriff geben.</p>
+</blockquote>
+<h3 id="was-im-hintergrund-lauft">Was im Hintergrund läuft</h3>
+<p>Ein zweites Programm, der <strong>Worker</strong>, läuft neben der App und erledigt alles, was langsam ist oder
+wiederholt werden muss. Niemand muss ihn von Hand starten: Docker startet ihn zusammen mit der App.</p>
+<ul>
+<li>Er versendet E-Mails (Rechnungen, Mahnungen, Rundschreiben, Einladungen, Passwort-Links),
+  archiviert die PDFs von Rechnungen, Mahnungen, Spendenbestätigungen und Lohnabrechnungen als
+  Belege, pusht auf das git-Remote, testet und gleicht den Kalender- und Adressbuch-Server ab und
+  löscht nach Anlässen die Anmeldungen von Nichtmitgliedern.</li>
+<li><strong>Einmal pro Stunde</strong> räumt er auf: Austritte, deren Datum vorbei ist, werden wirksam (Status
+  <em>Ausgetreten</em>), hochgeladene Bankdateien, die niemand bestätigt hat, werden nach einer Woche
+  gelöscht, erledigte Aufgaben nach 30 Tagen.</li>
+<li>Eine Aufgabe, die fehlschlägt (Mailserver nicht erreichbar, Remote nicht erreichbar), wird bis zu
+  sechsmal wiederholt, in wachsenden Abständen von 30 Sekunden bis zu einer Stunde. Fehlgeschlagene
+  Aufgaben stehen mit ihrem Fehler unter <em>Daten &amp; Backup</em>.</li>
+<li>Wird ein Modul ausgeschaltet, fallen seine wartenden Aufgaben weg (wartende E-Mails gehen nicht
+  mehr hinaus). Eine Aufgabe einer Erweiterung, die gerade nicht installiert ist, wartet, bis sie
+  wieder da ist.</li>
+</ul>
+<h3 id="kommandozeile-fur-den-betrieb-des-servers">Kommandozeile (für den Betrieb des Servers)</h3>
+<p>Die meiste Arbeit geschieht in der App. Auf dem Server kennt <code>zaeme</code> zusätzlich diese Befehle
+(<code>zaeme --help</code> listet sie):</p>
+<ul>
+<li><code>zaeme init &lt;Verzeichnis&gt; --name "…" --lang fr --modules invoices,groups</code>: ein neuer Verein mit
+  seiner ersten Administratorin; Kategorien und Kontenplan kommen in der gewählten Sprache (Module:
+  eine Liste, <code>all</code> oder <code>none</code>; Standard: nur Mitgliederbeiträge). Ohne Passwort gibt er einen
+  Einladungslink aus.</li>
+<li><code>zaeme reset-password &lt;Verzeichnis&gt; &lt;Login&gt;</code>: ein neuer Rücksetzlink, etwa wenn die einzige
+  Administratorin das Passwort vergessen hat und E-Mail nicht eingerichtet ist.
+  <code>zaeme adduser &lt;Verzeichnis&gt; M0001 anna --roles admin,board</code> legt ein Login mit Einladungslink an.</li>
+<li><code>zaeme check &lt;Verzeichnis&gt;</code>: die Integritätsprüfung (Bücher, git, nicht committete Änderungen).</li>
+<li><code>zaeme import-members &lt;Verzeichnis&gt; mitglieder.csv</code>: Mitglieder übernehmen (siehe <em>Mitglieder
+  verwalten</em>).</li>
+<li><code>zaeme archive-invoices &lt;Verzeichnis&gt;</code>: archiviert die PDFs älterer Rechnungen und Mahnungen
+  (<code>--dry-run</code> listet sie zuerst).</li>
+<li><code>zaeme migrate &lt;Verzeichnis&gt;</code>: wandelt die JSON-Dateien eines älteren Datenverzeichnisses in einem
+  Commit in YAML um (sonst geschieht das beim nächsten Start; <code>--dry-run</code> listet sie).</li>
+<li><code>zaeme modules list</code>: jedes Modul mit seinem Zustand (eingebaut, Erweiterung, defekt, nicht
+  erlaubt).</li>
+<li><code>zaeme demo &lt;Verzeichnis&gt; --lang de</code>: der Demo-Verein; <code>zaeme serve &lt;Verzeichnis&gt;</code> startet den
+  Server. <code>zaeme-worker &lt;Verzeichnis&gt; --once</code> führt fällige Hintergrundaufgaben einmal aus.</li>
+</ul>
+<h2 id="zame-betreiben">Zäme betreiben</h2>
+<p>Jeder Verein hat sein eigenes Zäme: eigene Daten, eigene Logins und einen eigenen Serverprozess.
+Nichts wird mit anderen Vereinen geteilt.</p>
+<ul>
+<li><strong>Selbst gehostet mit Docker:</strong> <code>docker compose up -d</code> startet drei kleine Container (die
+  Web-App, den Server und den Hintergrunddienst), die sich ein Datenvolume teilen. Ist
+  <code>ZAEME_DOMAIN</code> gesetzt, holt sich der Webserver selbst ein HTTPS-Zertifikat; hinter einem eigenen
+  Proxy setzt du <code>ZAEME_BASE_URL</code> auf die öffentliche Adresse. Beim ersten Start legen
+  <code>ZAEME_SEED__NAME</code>, <code>__FIRST_NAME</code> und <code>__LAST_NAME</code> den Verein an, und der Einladungslink der
+  ersten Administratorin steht im Log des Servers. E-Mail wird mit <code>ZAEME_SMTP__*</code> eingerichtet.</li>
+<li><strong>Mit einem Hosting-Dienst:</strong> Der Dienst legt den Verein an und schickt der ersten
+  Administratorin einen Einladungslink (14 Tage gültig, nur einmal verwendbar); das Passwort erfährt
+  er nie. Er kann die ersten Module wählen und den Kalender- und Adressbuch-Server sowie die
+  Anmeldung mit OpenID Connect stellen, die dann nur zum Lesen angezeigt werden. Einzelheiten:
+  <a href="HOSTING.md">HOSTING.md</a> (englisch).</li>
+<li><em>Hilfe → Über Zäme</em> zeigt die Version und, wenn der Betreiber Zäme verändert hat, wo der
+  Quellcode dieser Instanz liegt (AGPL-3.0, <code>ZAEME_SOURCE_URL</code>), dazu den Quellcode jeder
+  Erweiterung.</li>
+</ul>
+<h2 id="rechtlicher-hintergrund-in-kurze">Rechtlicher Hintergrund in Kürze</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Thema</th>
+<th>Regel</th>
+<th>In Zäme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wer führt die Bücher</td>
+<td>Der Vorstand, nach den Buchführungsregeln des OR (Art. 69a ZGB)</td>
+<td>Rolle Kassier/in</td>
+</tr>
+<tr>
+<td>Umfang</td>
+<td>Nicht eintragungspflichtige Vereine: nur Einnahmen, Ausgaben und Vermögenslage (Art. 957 Abs. 2 OR)</td>
+<td>Einfache Erfassung von Einnahmen und Ausgaben, doppelt gebucht im Hintergrund</td>
+</tr>
+<tr>
+<td>Grundsätze</td>
+<td>Vollständig, wahrheitsgetreu, jede Buchung mit Beleg, nachprüfbar (Art. 957a OR)</td>
+<td>Nummerierte Belege, angehängte Belegdateien, Storno statt Löschen</td>
+</tr>
+<tr>
+<td>Aufbewahrung</td>
+<td>Bücher und Belege 10 Jahre (Art. 958f OR), elektronische Unterlagen unveränderbar nachweisbar (GeBüV)</td>
+<td>git-Geschichte, Abschluss-Tags, Integritätsprüfung</td>
+</tr>
+<tr>
+<td>Revision</td>
+<td>Ordentliche Revision nur bei 2 von: Bilanzsumme CHF 10 Mio., Umsatz CHF 20 Mio., 50 Vollzeitstellen (Art. 69b ZGB); sonst nach Statuten</td>
+<td>Rolle Revisor/in mit Lesezugriff, druckbare Jahresrechnung</td>
+</tr>
+<tr>
+<td>Austritt</td>
+<td>6 Monate auf Jahresende, Statuten dürfen verkürzen (Art. 70 ZGB)</td>
+<td>Online-Austritt mit automatisch berechnetem Datum</td>
+</tr>
+<tr>
+<td>Beiträge</td>
+<td>Nur wenn die Statuten sie vorsehen (Art. 71 ZGB)</td>
+<td>Beitragskategorien in den Einstellungen</td>
+</tr>
+<tr>
+<td>Generalversammlung</td>
+<td>Oberstes Organ; Beschlüsse mit der Mehrheit der anwesenden Mitglieder, soweit die Statuten nichts anderes sagen, nur über angekündigte Traktanden (Art. 64, 67 ZGB)</td>
+<td>Einladungsfrist und Mehr in den Einstellungen, Beschlüsse nur über angekündigte Traktanden, Protokoll in git</td>
+</tr>
+<tr>
+<td>Mitgliederverzeichnis</td>
+<td>Eingetragene Vereine: 5 Jahre nach Austritt aufbewahren (Art. 61a ZGB)</td>
+<td>Löschen erst nach Ablauf der Aufbewahrungsfrist</td>
+</tr>
+<tr>
+<td>Lohn</td>
+<td>Schriftliche Lohnabrechnung (Art. 323b OR), schriftliche Angaben zum Arbeitsverhältnis (Art. 330b OR), Sozialversicherungsbeiträge</td>
+<td>Lohnabrechnung als PDF in der Sprache der Person, als Beleg archiviert, 10 Jahre aufbewahrt; Erinnerung an die schriftlichen Angaben</td>
+</tr>
+<tr>
+<td>Auskunftsrecht</td>
+<td>Jede Person darf erfahren, was über sie gespeichert ist (Art. 25 DSG)</td>
+<td>Datenexport aller eigenen Daten in Selbstbedienung, auch aus ausgeschalteten Modulen</td>
+</tr>
+<tr>
+<td>Datenschutz</td>
+<td>Datenminimierung und Datensicherheit (DSG)</td>
+<td>Zugriff nur auf eigene Daten, Anmeldungen von Gästen nach dem Anlass gelöscht, Ereignisprotokoll nur mit Mitgliedernummern, gehashte Passwörter</td>
+</tr>
+</tbody>
+</table></div>
+<p>Details und Quellen: <a href="RESEARCH.md">RESEARCH.md</a>. Dies ist keine Rechtsberatung. Massgebend sind
+die Statuten des Vereins und das geltende Recht.</p>
+<h2 id="dieses-dokument-bearbeiten">Dieses Dokument bearbeiten</h2>
+<p>Diese Übersicht ist reines Markdown (<code>docs/FEATURES.de.md</code>). Nach dem Bearbeiten die HTML- und
+PDF-Fassung neu erstellen. Sie verwenden das Stylesheet der App (<code>docs/assets/docs.css</code>):</p>
+<pre><code>.venv/bin/pip install -e 'backend[docs]'
+.venv/bin/python docs/build_docs.py --no-shots   # nur HTML + PDF
+.venv/bin/python docs/build_docs.py              # auch alle Bildschirmfotos neu
+</code></pre>
+<p>Die Übersicht gibt es auf Englisch (<code>FEATURES.md</code>), Deutsch (<code>FEATURES.de.md</code>) und Französisch
+(<code>FEATURES.fr.md</code>); <code>--lang de</code> beschränkt den Build auf eine Sprache. Bilder verwenden ihren
+Markdown-Titel als Bildunterschrift: <code>![Alternativtext](screenshots/de/datei.png "Bildunterschrift")</code>.
+Die Bildschirmfotos stammen immer aus einem frisch erzeugten Demo-Verein in der Sprache des Dokuments.
+Die Screenshots zeigen die echte App (<code>frontend/dist</code>, vorher mit <code>npm run build</code> gebaut; <code>--no-build</code>
+behält den bestehenden Build). Dafür braucht es Chromium oder Chrome und für den PDF-Brief <code>pdftoppm</code>.</p>
+<p>Die Texte der Oberfläche liegen in <code>frontend/src/locale/fr.json</code>, <code>it.json</code> und <code>en.json</code> (Ausgangssprache ist
+Deutsch; die italienischen Texte sind noch nicht von einer Muttersprachlerin oder einem Muttersprachler
+geprüft; <code>npm run i18n</code> listet fehlende Übersetzungen), die Meldungen des Servers in
+<code>backend/src/zaeme/locale/</code> (<code>python -m zaeme.core.i18n</code>).</p>
+</main>
+</body>
+</html>

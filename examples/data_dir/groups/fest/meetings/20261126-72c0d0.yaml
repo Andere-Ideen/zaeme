@@ -1,0 +1,25 @@
+id: 20261126-72c0d0
+title: Sitzung Festkomitee
+status: planned
+agenda: |-
+  1. Programm
+  2. Helferliste
+  3. Budget
+created_by: M0003
+end: '2026-12-10T21:00'
+location: Vereinslokal
+replies:
+  M0002:
+    answer: 'yes'
+    at: '2026-11-26T23:09:00+01:00'
+    note: ''
+  M0003:
+    answer: 'yes'
+    at: '2026-11-26T23:09:00+01:00'
+    note: ''
+  M0005:
+    answer: maybe
+    at: '2026-11-26T23:09:00+01:00'
+    note: Komme etwas später
+sequence: 0
+start: '2026-12-10T19:30'

@@ -1,0 +1,4 @@
+.zaeme/
+*.tmp
+__pycache__/
+.*.picklecache

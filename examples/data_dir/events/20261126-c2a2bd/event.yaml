@@ -1,0 +1,15 @@
+id: 20261126-c2a2bd
+title: Sommerfest
+status: planned
+created: '2026-11-26T23:09:00+01:00'
+created_by: M0003
+description: Grill, Festwirtschaft und Platzkonzert des Musikvereins. Eintritt frei, Anmeldung für das Nachtessen.
+end: '2027-01-25T23:30'
+group: fest
+location: Festplatz Dorfmatte, Bern
+places: 120
+public: true
+sequence: 0
+signup_until: null
+start: '2027-01-25T17:00'
+waitlist: true

@@ -1,0 +1,42 @@
+# Sätze und Grenzen 2026 (Modul employment)
+based_on: defaults 2026
+copied: false
+sources:
+  admin: von Hand geändert am 26.11.2026
+  ahv_employee: Merkblatt 2.01, 1.1.2026
+  ahv_employer: Merkblatt 2.01, 1.1.2026
+  alv_ceiling: BSV, Beitragssätze 2026
+  alv_employee: BSV, Beitragssätze 2026
+  alv_employer: BSV, Beitragssätze 2026
+  bgsa_person: Merkblatt 2.07, 1.1.2026
+  bgsa_tax: Merkblatt 2.07, 1.1.2026
+  bgsa_total: Merkblatt 2.07, 1.1.2026
+  bu: von Hand geändert am 26.11.2026
+  bvg_threshold: BSV, BVG-Masszahlen 2025/26
+  fak: von Hand geändert am 26.11.2026
+  fak_threshold: Merkblatt 6.08, 1.1.2025
+  nbu: von Hand geändert am 26.11.2026
+  pensioner_allowance: Merkblatt 2.01, 1.1.2026
+  small_wage_limit: Art. 34d AHVV; Merkblatt 2.04, 1.1.2025
+  sport_uvg_limit: Art. 2 UVV; Merkblatt Swiss Olympic 2026
+  uvg_max: Merkblatt 6.05, 1.1.2025 (Wert 2025, unverändert gemeldet)
+values:
+  admin: '3'
+  ahv_employee: '5.3'
+  ahv_employer: '5.3'
+  alv_ceiling: '148200'
+  alv_employee: '1.1'
+  alv_employer: '1.1'
+  bgsa_person: '22680'
+  bgsa_tax: '5'
+  bgsa_total: '60480'
+  bu: '0.1'
+  bvg_threshold: '22680'
+  fak: '1.2'
+  fak_threshold: '7560'
+  nbu: '1.2'
+  pensioner_allowance: '16800'
+  small_wage_limit: '2500'
+  sport_uvg_limit: '10080'
+  uvg_max: '148200'
+year: 2026

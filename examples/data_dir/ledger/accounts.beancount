@@ -1,0 +1,139 @@
+; Kontenplan (angelehnt an Kontenrahmen KMU)
+
+2000-01-01 open Assets:1000-Kasse CHF
+  name: "Kasse"
+  role: "money"
+
+2000-01-01 open Assets:1020-Bank CHF
+  name: "Bank"
+  role: "money"
+
+2000-01-01 open Assets:1100-Forderungen-Mitglieder CHF
+  name: "Forderungen Mitglieder"
+  role: "receivable"
+
+2000-01-01 open Assets:1140-Uebrige-Forderungen CHF
+  name: "Übrige Forderungen"
+
+2000-01-01 open Assets:1300-Aktive-Rechnungsabgrenzung CHF
+  name: "Aktive Rechnungsabgrenzung"
+
+2000-01-01 open Assets:1500-Material-Und-Mobiliar CHF
+  name: "Material und Mobiliar"
+
+2000-01-01 open Liabilities:2000-Verbindlichkeiten CHF
+  name: "Verbindlichkeiten"
+  role: "payable"
+
+2000-01-01 open Liabilities:2300-Passive-Rechnungsabgrenzung CHF
+  name: "Passive Rechnungsabgrenzung"
+
+2000-01-01 open Liabilities:2600-Rueckstellungen CHF
+  name: "Rückstellungen"
+
+2000-01-01 open Equity:2800-Vereinsvermoegen CHF
+  name: "Vereinsvermögen"
+  role: "equity"
+
+2000-01-01 open Equity:2970-Ergebnisvortrag CHF
+  name: "Ergebnisvortrag"
+  role: "earnings"
+
+2000-01-01 open Income:3000-Mitgliederbeitraege CHF
+  name: "Mitgliederbeiträge"
+  role: "fees"
+
+2000-01-01 open Income:3100-Spenden-Und-Goennerbeitraege CHF
+  name: "Spenden und Gönnerbeiträge"
+  role: "donations"
+
+2000-01-01 open Income:3200-Sponsoring CHF
+  name: "Sponsoring"
+
+2000-01-01 open Income:3400-Ertraege-Anlaesse CHF
+  name: "Erträge Anlässe"
+
+2000-01-01 open Income:3600-Beitraege-Oeffentliche-Hand CHF
+  name: "Beiträge öffentliche Hand"
+
+2000-01-01 open Income:3800-Uebriger-Ertrag CHF
+  name: "Übriger Ertrag"
+  role: "other_income"
+
+2000-01-01 open Income:6950-Finanzertrag CHF
+  name: "Finanzertrag"
+
+2000-01-01 open Expenses:4000-Aufwand-Anlaesse CHF
+  name: "Aufwand Anlässe"
+
+2000-01-01 open Expenses:4400-Material CHF
+  name: "Material"
+
+2000-01-01 open Expenses:5000-Entschaedigungen CHF
+  name: "Entschädigungen"
+
+2000-01-01 open Expenses:6000-Raumaufwand-Und-Miete CHF
+  name: "Raumaufwand und Miete"
+
+2000-01-01 open Expenses:6300-Versicherungen CHF
+  name: "Versicherungen"
+
+2000-01-01 open Expenses:6500-Verwaltungsaufwand CHF
+  name: "Verwaltungsaufwand"
+
+2000-01-01 open Expenses:6570-Informatik CHF
+  name: "Informatik"
+
+2000-01-01 open Expenses:6600-Kommunikation-Und-Werbung CHF
+  name: "Kommunikation und Werbung"
+
+2000-01-01 open Expenses:6900-Finanzaufwand-Und-Bankspesen CHF
+  name: "Finanzaufwand und Bankspesen"
+
+2000-01-01 open Expenses:8900-Steuern CHF
+  name: "Steuern"
+
+2000-01-01 open Assets:1100-Forderungen-Mitglieder:M0004 CHF
+  name: "M0004 Dario Beispiel"
+
+2000-01-01 open Assets:1100-Forderungen-Mitglieder:M0005 CHF
+  name: "M0005 Erika Jung"
+
+2000-01-01 open Assets:1100-Forderungen-Mitglieder:M0002 CHF
+  name: "M0002 Beat Kassier"
+
+2000-01-01 open Assets:1100-Forderungen-Mitglieder:M0001 CHF
+  name: "M0001 Anna Muster"
+
+2000-01-01 open Assets:1100-Forderungen-Mitglieder:M0003 CHF
+  name: "M0003 Carla Revisorin"
+
+2000-01-01 open Liabilities:2000-Verbindlichkeiten:M0005 CHF
+  name: "M0005 Erika Jung"
+
+2000-01-01 open Expenses:5700-Sozialversicherungsaufwand CHF
+  name: "Sozialversicherungsaufwand"
+  role: "social_expense"
+
+2000-01-01 open Expenses:5800-Uebriger-Personalaufwand CHF
+  name: "Übriger Personalaufwand"
+  role: "staff_other"
+
+2000-01-01 open Liabilities:2270-Verbindlichkeiten-Sozialversicherungen CHF
+  name: "Verbindlichkeiten Sozialversicherungen"
+  role: "social_payable"
+
+2000-01-01 open Liabilities:2271-Unfallversicherung CHF
+  name: "Unfallversicherung"
+  role: "accident_payable"
+
+2000-01-01 open Liabilities:2272-Pensionskasse CHF
+  name: "Pensionskasse"
+  role: "pension_payable"
+
+2000-01-01 open Liabilities:2279-Quellensteuer CHF
+  name: "Quellensteuer"
+  role: "withholding_payable"
+
+2000-01-01 open Liabilities:2000-Verbindlichkeiten:P0001 CHF
+  name: "P0001 Hans Taktstock"

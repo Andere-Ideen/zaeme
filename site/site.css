@@ -1,0 +1,95 @@
+/* The Zäme website: the same colours as the app and the guides (docs/assets/docs.css) */
+:root {
+  --bg: #f5f3ef;
+  --surface: #ffffff;
+  --ink: #1f2328;
+  --muted: #5c6168;
+  --line: #e3e0da;
+  --accent: #c8102e;
+  --primary: #1d4e5f;
+  --primary-soft: #edf4f6;
+  --code: #f0eee9;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121519;
+    --surface: #1b1f25;
+    --ink: #e8e6e3;
+    --muted: #9aa0a8;
+    --line: #2e343d;
+    --primary: #5cb4ca;
+    --primary-soft: #1a2c33;
+    --code: #22272f;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 var(--font);
+}
+a { color: var(--primary); }
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.5rem;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem 16px;
+}
+.brand img { display: block; height: 40px; width: auto; }
+.menu, .langs { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.menu { flex: 1; }
+.menu a, .langs a { text-decoration: none; color: var(--ink); }
+.menu a:hover, .langs a:hover { color: var(--primary); }
+.menu a.on { color: var(--primary); font-weight: 600; }
+.langs a { color: var(--muted); font-size: .9rem; text-transform: uppercase; }
+.langs a.on { color: var(--ink); font-weight: 600; }
+
+.page {
+  max-width: 960px;
+  margin: 0 auto 3rem;
+  padding: 2.5rem 3rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+}
+@media (max-width: 720px) {
+  .page { margin: 0 16px 2rem; padding: 1.5rem 1.25rem; }
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 1.25rem; }
+h2 { font-size: 1.35rem; margin: 2rem 0 .5rem; }
+img { max-width: 100%; height: auto; }
+.page p > img { display: block; margin: 1.5rem auto; border: 1px solid var(--line); border-radius: 8px; }
+code { font-family: var(--mono); font-size: .9em; background: var(--code); padding: .1em .3em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border-bottom: 1px solid var(--line); padding: .4rem .6rem; text-align: left; }
+blockquote { margin: 1rem 0; padding: .5rem 1rem; border-left: 4px solid var(--primary); background: var(--primary-soft); }
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 960px;
+  margin: 0 auto 2rem;
+  padding: 0 16px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* news: the list and the date above a post */
+.news { list-style: none; padding: 0; }
+.news li { padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.news time, .date { display: block; color: var(--muted); font-size: .9rem; }
+.news a { font-size: 1.15rem; font-weight: 600; text-decoration: none; }
+.news p { margin: .25rem 0 0; }

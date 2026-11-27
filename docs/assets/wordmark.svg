@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 -13 157 37" role="img" aria-label="Zäme">
+  <style>
+    .ink { fill: #1f2328; } .line { stroke: #1f2328; } .new { fill: #c8102e; }
+    @media (prefers-color-scheme: dark) { .ink { fill: #e8e6e3; } .line { stroke: #e8e6e3; } .new { fill: #e5354f; } }
+  </style>
+  <g transform="translate(0 -18.9) scale(.75)">
+    <path class="line" d="M17 17H47L17 47H47" fill="none" stroke-width="5" stroke-linejoin="round"/>
+    <circle class="ink" cx="17" cy="17" r="7.5"/>
+    <circle class="ink" cx="47" cy="17" r="7.5"/>
+    <circle class="ink" cx="17" cy="47" r="7.5"/>
+    <circle class="new" cx="47" cy="47" r="7.5"/>
+  </g>
+  <g transform="translate(53 0)">
+    <path class="line" d="M0 0H14L0 20H14M41 0V20M41 10A10 10 0 1 1 21 10A10 10 0 1 1 41 10M48 20V0M48 7A7 7 0 0 1 62 7V20M62 7A7 7 0 0 1 76 7V20M83 10H103A10 10 0 1 0 100.07 17.07" fill="none" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2"/>
+    <circle class="ink" cx="26.5" cy="-7" r="2.7"/>
+    <circle class="new" cx="35.5" cy="-7" r="2.7"/>
+  </g>
+</svg>

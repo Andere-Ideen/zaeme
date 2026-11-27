@@ -1,0 +1,9 @@
+id: H0001
+name: Familie Beispiel-Jung
+contact: M0004
+created: '2026-11-26T23:09:01'
+members:
+  - id: M0004
+    since: '2026-11-26'
+  - id: M0005
+    since: '2026-11-26'

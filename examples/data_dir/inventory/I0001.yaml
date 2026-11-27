@@ -1,0 +1,12 @@
+id: I0001
+name: Trompete Yamaha YTR-2330
+category: Instrumente
+created: '2026-11-26T23:09:01'
+loans:
+  - member: M0004
+    since: '2026-07-29'
+location: Probelokal
+notes: ''
+serial: YTR-551208
+updated: '2026-11-26T23:09:01'
+value: '850.00'

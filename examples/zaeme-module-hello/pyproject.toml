@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zaeme-module-hello"
+version = "0.1.0"
+description = "Example Zäme module: the board writes a greeting, members see it on the start page"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "AGPL-3.0-or-later"
+# the Zäme versions this release was tested with; the module API version is checked at load time
+dependencies = ["zaeme>=0.2.0b0,<0.4"]
+
+[project.urls]
+Source = "https://example.org/zaeme-module-hello"
+
+# how Zäme finds the module: the name is the module's key
+[project.entry-points."zaeme.modules"]
+hello = "zaeme_hello:MODULE"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# the API catalogs and the frontend sources travel with the package (zaeme modules frontend copies them)
+[tool.setuptools.package-data]
+zaeme_hello = ["locale/*.json", "frontend/*.ts", "frontend/*.tsx", "frontend/locale/*.json", "frontend/tests/*.tsx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]      # the tests run without installing the package

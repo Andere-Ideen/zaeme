@@ -1,0 +1,15 @@
+.git
+.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/*.egg-info
+**/.pytest_cache
+demo-data
+examples
+docs
+.env
+.idea
+.vscode
+frontend/src/modules/external/*
+!frontend/src/modules/external/README.md

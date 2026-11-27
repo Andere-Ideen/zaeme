@@ -1,0 +1,164 @@
+; Buchungen 2026
+
+2026-01-01 * "Eröffnungsbilanz"
+  id: "2026-0001"
+  Assets:1020-Bank                     4200.00 CHF
+  Assets:1000-Kasse                     150.00 CHF
+  Equity:2800-Vereinsvermoegen        -4350.00 CHF
+
+2026-02-01 * "Dario Beispiel" "Mitgliederbeitrag 2026" #rechnung
+  id: "2026-0002"
+  kind: "invoice"
+  invoice: "R2026-0001"
+  member: "M0004"
+  reference: "RF3120260001"
+  due: "2026-03-31"
+  period: "2026"
+  Assets:1100-Forderungen-Mitglieder:M0004           50.00 CHF
+  Income:3000-Mitgliederbeitraege                   -50.00 CHF
+
+2026-02-01 * "Erika Jung" "Mitgliederbeitrag 2026" #rechnung
+  id: "2026-0003"
+  kind: "invoice"
+  invoice: "R2026-0002"
+  member: "M0005"
+  reference: "RF0420260002"
+  due: "2026-03-31"
+  period: "2026"
+  Assets:1100-Forderungen-Mitglieder:M0005           20.00 CHF
+  Income:3000-Mitgliederbeitraege                   -20.00 CHF
+
+2026-02-01 * "Beat Kassier" "Mitgliederbeitrag 2026" #rechnung
+  id: "2026-0004"
+  kind: "invoice"
+  invoice: "R2026-0003"
+  member: "M0002"
+  reference: "RF7420260003"
+  due: "2026-03-31"
+  period: "2026"
+  Assets:1100-Forderungen-Mitglieder:M0002           50.00 CHF
+  Income:3000-Mitgliederbeitraege                   -50.00 CHF
+
+2026-02-01 * "Anna Muster" "Mitgliederbeitrag 2026" #rechnung
+  id: "2026-0005"
+  kind: "invoice"
+  invoice: "R2026-0004"
+  member: "M0001"
+  reference: "RF4720260004"
+  due: "2026-03-31"
+  period: "2026"
+  Assets:1100-Forderungen-Mitglieder:M0001           50.00 CHF
+  Income:3000-Mitgliederbeitraege                   -50.00 CHF
+
+2026-02-01 * "Carla Revisorin" "Mitgliederbeitrag 2026" #rechnung
+  id: "2026-0006"
+  kind: "invoice"
+  invoice: "R2026-0005"
+  member: "M0003"
+  reference: "RF2020260005"
+  due: "2026-03-31"
+  period: "2026"
+  Assets:1100-Forderungen-Mitglieder:M0003           30.00 CHF
+  Income:3000-Mitgliederbeitraege                   -30.00 CHF
+
+2026-02-20 * "Zahlung R2026-0005"
+  id: "2026-0007"
+  kind: "payment"
+  invoice: "R2026-0005"
+  member: "M0003"
+  Assets:1020-Bank                                   30.00 CHF
+  Assets:1100-Forderungen-Mitglieder:M0003          -30.00 CHF
+
+2026-02-20 * "Zahlung R2026-0004"
+  id: "2026-0008"
+  kind: "payment"
+  invoice: "R2026-0004"
+  member: "M0001"
+  Assets:1020-Bank                                   50.00 CHF
+  Assets:1100-Forderungen-Mitglieder:M0001          -50.00 CHF
+
+2026-02-20 * "Zahlung R2026-0003"
+  id: "2026-0009"
+  kind: "payment"
+  invoice: "R2026-0003"
+  member: "M0002"
+  Assets:1020-Bank                                   50.00 CHF
+  Assets:1100-Forderungen-Mitglieder:M0002          -50.00 CHF
+
+2026-03-05 * "Gemeinde Bern" "Miete Probelokal Q1"
+  id: "2026-0010"
+  Expenses:6000-Raumaufwand-Und-Miete          600.00 CHF
+  Assets:1020-Bank                            -600.00 CHF
+
+2026-05-20 * "Konzert Eintritte" #projekt-konzert
+  id: "2026-0011"
+  Assets:1000-Kasse                     1280.00 CHF
+  Income:3400-Ertraege-Anlaesse        -1280.00 CHF
+
+2026-05-21 * "Noten und Material" #projekt-konzert
+  id: "2026-0012"
+  Expenses:4400-Material          245.50 CHF
+  Assets:1000-Kasse              -245.50 CHF
+
+2026-06-30 * "Bankspesen"
+  id: "2026-0013"
+  Expenses:6900-Finanzaufwand-Und-Bankspesen           12.00 CHF
+  Assets:1020-Bank                                    -12.00 CHF
+
+2026-07-01 * "Gertrud Gönner" "Spende Gönnerin"
+  id: "2026-0014"
+  kind: "donation"
+  donor: "D0001"
+  user: "beat"
+  Assets:1020-Bank                                  500.00 CHF
+  Income:3100-Spenden-Und-Goennerbeitraege         -500.00 CHF
+
+2026-09-15 * "Anna Muster" "Spende Jahreskonzert"
+  id: "2026-0015"
+  kind: "donation"
+  donor: "M0001"
+  user: "beat"
+  member: "M0001"
+  Assets:1020-Bank                                  100.00 CHF
+  Income:3100-Spenden-Und-Goennerbeitraege         -100.00 CHF
+
+2026-10-01 * "Bäckerei Beck AG" "Spende Jahreskonzert"
+  id: "2026-0016"
+  kind: "donation"
+  donor: "D0002"
+  user: "beat"
+  Assets:1020-Bank                                  150.00 CHF
+  Income:3100-Spenden-Und-Goennerbeitraege         -150.00 CHF
+
+2026-11-14 * "Erika Jung" "Spesen S2026-0001: Zugbillett Probeweekend Thun"
+  id: "2026-0017"
+  kind: "claim"
+  claim: "S2026-0001"
+  member: "M0005"
+  document: "documents/2026/expenses/S2026-0001_Quittung.jpg"
+  user: "beat"
+  Expenses:4000-Aufwand-Anlaesse                     32.40 CHF
+  Liabilities:2000-Verbindlichkeiten:M0005          -32.40 CHF
+
+2026-01-25 * "Hans Taktstock" "Lohn L2026-0001 01.01.2026–31.01.2026"
+  id: "2026-0018"
+  kind: "employment-wage"
+  payslip: "L2026-0001"
+  employment: "E0001"
+  person: "P0001"
+  user: "beat"
+  Expenses:5000-Entschaedigungen                                   400.00 CHF
+  Expenses:5700-Sozialversicherungsaufwand                          32.05 CHF
+  Liabilities:2270-Verbindlichkeiten-Sozialversicherungen          -57.25 CHF
+  Liabilities:2271-Unfallversicherung                               -0.40 CHF
+  Liabilities:2000-Verbindlichkeiten:P0001                        -374.40 CHF
+
+2026-01-25 * "Auszahlung Lohn L2026-0001"
+  id: "2026-0019"
+  kind: "employment-payment"
+  payslip: "L2026-0001"
+  employment: "E0001"
+  person: "P0001"
+  user: "beat"
+  Liabilities:2000-Verbindlichkeiten:P0001          374.40 CHF
+  Assets:1020-Bank                                 -374.40 CHF

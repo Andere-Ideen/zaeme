@@ -1,0 +1,58 @@
+# Zäme for one association: web app (Caddy), API, background worker, one data volume.
+#   cp .env.example .env    # adjust, then:
+#   docker compose up -d --build
+# Open http://localhost:8080 (or https://$ZAEME_DOMAIN when a domain is set, see .env.example).
+# Check a build end to end (own project and port, removed afterwards):  scripts/smoke.sh
+name: zaeme
+
+x-python: &python
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - zaeme-data:/data
+    - ./config:/config:ro
+  restart: unless-stopped
+
+services:
+  backend:
+    <<: *python
+    build: { context: ., dockerfile: docker/backend.Dockerfile, args: { MODULES_FILE: "${ZAEME_MODULES_FILE:-docker/modules.none.txt}" } }
+    environment:
+      # Only Caddy can reach the API (internal network). Private ranges rather than "*": the API then
+      # takes the last public address in X-Forwarded-For, which a client can't fake.
+      ZAEME_FORWARDED_ALLOW_IPS: "127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,fc00::/7"
+
+  worker:
+    <<: *python
+    build: { context: ., dockerfile: docker/worker.Dockerfile, args: { MODULES_FILE: "${ZAEME_MODULES_FILE:-docker/modules.none.txt}" } }
+    depends_on: [backend]
+    # the loop touches a heartbeat after each job and pass; stale after 5 minutes (see main.py)
+    healthcheck:
+      test: ["CMD", "zaeme-worker", "--health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
+
+  frontend:
+    build: { context: ., dockerfile: docker/frontend.Dockerfile, args: { MODULES_FILE: "${ZAEME_MODULES_FILE:-docker/modules.none.txt}" } }
+    environment:
+      # Caddy gets only what it needs, no secrets. Empty ZAEME_DOMAIN becomes ":80" here: Caddy's own
+      # default in the Caddyfile applies only when the variable is unset, and an empty site address
+      # stops Caddy from starting.
+      ZAEME_DOMAIN: ${ZAEME_DOMAIN:-:80}
+      ZAEME_TRUSTED_PROXIES: ${ZAEME_TRUSTED_PROXIES:-127.0.0.1/32}
+    ports:
+      - "${ZAEME_HTTP_PORT:-8080}:80"
+      # with ZAEME_DOMAIN set, publish 80 and 443 instead:
+      # - "80:80"
+      # - "443:443"
+    volumes:
+      - caddy-data:/data
+    depends_on: [backend]
+    restart: unless-stopped
+
+volumes:
+  zaeme-data:
+  caddy-data:

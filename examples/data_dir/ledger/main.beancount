@@ -1,0 +1,13 @@
+; Zäme – Buchhaltung des Vereins (beancount)
+; Diese Datei wird von der Applikation gepflegt; Buchungen liegen in years/.
+option "title" "Musikverein Zäme"
+option "operating_currency" "CHF"
+option "name_assets" "Assets"
+option "account_previous_earnings" "Equity:2970-Ergebnisvortrag"
+option "account_current_earnings" "Equity:2970-Ergebnisvortrag"
+option "account_previous_balances" "Equity:2800-Vereinsvermoegen"
+option "inferred_tolerance_default" "CHF:0.005"
+
+2000-01-01 commodity CHF
+include "accounts.beancount"
+include "years/*.beancount"

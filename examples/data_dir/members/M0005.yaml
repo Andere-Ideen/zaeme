@@ -1,0 +1,23 @@
+id: M0005
+first_name: Erika
+last_name: Jung
+status: active
+address_book:
+  fields:
+    - email
+  visibility: members
+category: jugend
+city: Bern
+country: CH
+created: '2026-11-26T23:09:00'
+custom:
+  instrument: Trompete
+  uniform: '15'
+email: erika@example.ch
+function: ''
+house_no: '14'
+iban: CH5604835012345678009
+joined: '2024-01-01'
+postcode: '3000'
+street: Bahnhofstrasse
+updated: '2026-11-26T23:09:01'

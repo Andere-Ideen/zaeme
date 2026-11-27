@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "types": ["vite/client"],
+    // external modules (src/modules/external/<key>/, docs/MODULES-AUTHORS.md) import Zäme's
+    // frontend surface as "zaeme"; a module linked with `zaeme modules frontend --link` resolves
+    // solid-js from here, not from its own repository
+    "preserveSymlinks": true,
+    "paths": {
+      "zaeme": ["./src/plugin-api.ts"],
+      "zaeme/testing": ["./tests/helpers.tsx"]
+    }
+  },
+  "include": ["src", "tests", "vite.config.ts"]
+}

@@ -1,0 +1,13 @@
+id: I0004
+name: Festzelt 6 × 12 m
+category: Material
+created: '2026-11-26T23:09:01'
+loans:
+  - member: M0001
+    since: '2026-10-17'
+    until: '2026-10-20'
+location: Lager Werkhof
+notes: Aufbau mit 6 Personen
+serial: FZ-2019
+updated: '2026-11-26T23:09:01'
+value: '1800.00'

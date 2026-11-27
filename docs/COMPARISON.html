@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zäme compared with other Swiss association software</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<main class="doc wide">
+<header class="doc-hero">
+<img class="doc-brand" src="assets/wordmark.svg" alt="Zäme">
+<h1 id="zame-compared-with-other-swiss-association-software">Zäme compared with other Swiss association software</h1>
+<p>An honest, side-by-side comparison of how Zäme stands against the cloud and desktop tools Swiss associations (<em>Vereine</em>) actually use for members, fees, governance, and bookkeeping — and what makes open, plain-text software different.</p>
+<p class="badges"><strong>Updated Nov 2026</strong> <code>10 tools compared</code> <code>19 optional modules</code> <code>AGPL-3.0 open source</code> <code>CHF 0 self-hosted</code></p>
+<p class="lang"><strong>English</strong> · <a href="COMPARISON.de.html">Deutsch</a> · <a href="COMPARISON.fr.html">Français</a> · <a href="FEATURES.html">Feature guide</a></p>
+</header>
+<blockquote class="note"><p>Researched 23 November 2026 from each vendor's public website, price pages and Swiss comparison lists (see <a href="#sources">Sources</a>); the rows <em>Letters and e-mails in each member's language</em> and <em>Calendars, address books and logins on open standards</em>, and the vendor cells of <em>Address books for phones and mail programs</em>, were researched on 26 November 2026. The Zäme column reflects the current feature set as of 26 November 2026. Vendor pages are marketing: a feature counts as present only if the vendor says so. Prices change often — check before quoting them.</p>
+</blockquote>
+<div class="toc">
+<ul>
+<li><a href="#products-compared">Products compared</a></li>
+<li><a href="#feature-matrix">Feature matrix</a><ul>
+<li><a href="#members-and-self-service">Members and self-service</a></li>
+<li><a href="#bookkeeping">Bookkeeping</a></li>
+<li><a href="#fees-invoices-and-payments">Fees, invoices and payments</a></li>
+<li><a href="#communication-events-documents">Communication, events, documents</a></li>
+<li><a href="#data-security-openness">Data, security, openness</a></li>
+</ul>
+</li>
+<li><a href="#where-zame-stands">Where Zäme stands</a><ul>
+<li><a href="#what-only-zame-does-or-does-best">What only Zäme does (or does best)</a></li>
+<li><a href="#what-zame-covers">What Zäme covers</a></li>
+<li><a href="#not-included">Not included</a></li>
+<li><a href="#left-to-other-tools-on-purpose">Left to other tools on purpose</a></li>
+</ul>
+</li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</div>
+<h2 id="products-compared">Products compared</h2>
+<p>Two kinds of tools compete for the same treasurer:</p>
+<ul>
+<li><strong>All-in-one association software</strong>: members, fees and books in one place
+  (ClubDesk, Webling, DigitalMembers, Fairgate, hitobito, Membear).</li>
+<li><strong>Bookkeeping software</strong> that associations use with a spreadsheet for members
+  (Banana, CashCtrl, bexio).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Company, seat</th>
+<th>Model</th>
+<th>Data hosted in</th>
+<th>UI languages</th>
+<th>CHF per year, ~100 members</th>
+</tr>
+</thead>
+<tbody>
+<tr class="zaeme-row">
+<td><strong>Zäme</strong></td>
+<td>open source (AGPL-3.0)</td>
+<td>web app (Docker), self-hosted or run by a hosting service</td>
+<td>wherever you run it</td>
+<td>DE, FR, IT, EN (IT not yet reviewed by a native speaker)</td>
+<td><strong>0</strong> self-hosted (plus your own server)</td>
+</tr>
+<tr>
+<td><a href="https://www.clubdesk.ch">ClubDesk</a></td>
+<td>reeweb ag, Basel</td>
+<td>cloud</td>
+<td>CH (vendor statement)</td>
+<td>DE, FR, IT</td>
+<td>0 up to 50 members (limited) · 156 (S, 100) · 240 (M, 250) · 432 (L, 500), incl. VAT</td>
+</tr>
+<tr>
+<td><a href="https://www.webling.ch">Webling</a></td>
+<td>uSystems GmbH, Winterthur</td>
+<td>cloud</td>
+<td>CH, two data centres in Zurich</td>
+<td>DE, FR, IT, EN</td>
+<td>0 up to 50 (no books, no email) · 178.80 (100) · 310.80 (250) · 478.80 (500)</td>
+</tr>
+<tr>
+<td><a href="https://digitalmembers.ch">DigitalMembers</a></td>
+<td>Truecode Engineering GmbH, Villigen AG</td>
+<td>cloud + native app</td>
+<td>Germany (Hetzner)</td>
+<td>DE, FR, IT, EN</td>
+<td>99 (30) · 149 (100) · 269 (300) · 419 (500), excl. VAT</td>
+</tr>
+<tr>
+<td><a href="https://www.fairgate.ch">Fairgate</a></td>
+<td>Fairgate AG, Dübendorf</td>
+<td>cloud, modular</td>
+<td>not stated</td>
+<td>DE, FR, IT, EN</td>
+<td>contacts free up to 100; finance module on quote (≈ 450 for 150 members, third-party estimate)</td>
+</tr>
+<tr>
+<td><a href="https://hitobito.com">hitobito</a></td>
+<td>Hitobito AG, Bern</td>
+<td>open source, self-hosted or cloud</td>
+<td>CH (cloud plan)</td>
+<td>multilingual (used trilingually by federations)</td>
+<td>0 self-hosted · 1 320 cloud (CHF 110/month, excl. VAT), no member limit</td>
+</tr>
+<tr>
+<td><a href="https://www.membear.ch">Membear</a></td>
+<td>siebenberge gmbh, CH</td>
+<td>cloud</td>
+<td>not stated</td>
+<td>DE, EN (site)</td>
+<td>0 (no member limit) · 90 with bookkeeping · 290 "Autopilot", incl. VAT</td>
+</tr>
+<tr>
+<td><a href="https://www.banana.ch">Banana Accounting</a></td>
+<td>Banana.ch SA, Ticino</td>
+<td>desktop program</td>
+<td>your computer</td>
+<td>8 languages</td>
+<td>0 (max. 70 entries) · 89 (Professional) · 179 (Advanced)</td>
+</tr>
+<tr>
+<td><a href="https://cashctrl.com">CashCtrl</a></td>
+<td>CashCtrl AG, Münchenstein</td>
+<td>cloud</td>
+<td>CH</td>
+<td>DE, EN (PDFs also FR, IT)</td>
+<td>0 (1 user) · PRO price not published on the page; NPO discount on request</td>
+</tr>
+<tr>
+<td><a href="https://www.bexio.com/de-CH/vereinssoftware">bexio</a></td>
+<td>bexio AG</td>
+<td>cloud + app</td>
+<td>CH (ISO 27001)</td>
+<td>DE, FR, IT, EN</td>
+<td>420 (Basic, 1 user, excl. VAT); 50 % first-year voucher for associations until 31.12.2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Swiss Olympic list of association software (July 2024) also names GestiClub, Insieme (Curion),
+Localclubs, Q3 Vereinssoftware, VereinWeb, VVV and, for team communication only, BeUnity, Klubraum
+and Unite. SportMember, Vereinsplaner, easyVerein and Campai are German/Danish/Austrian products
+that also sell in Switzerland. They are left out of the tables below because they are less used
+here or do not handle Swiss bookkeeping.</p>
+<h2 id="feature-matrix">Feature matrix</h2>
+<p class="legend">✓ yes · ◐ partly, or only in a higher plan · – no · ? the vendor does not say</p>
+<h3 id="members-and-self-service">Members and self-service</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th style="text-align: center;" class="zaeme-col">Zäme</th>
+<th style="text-align: center;">ClubDesk</th>
+<th style="text-align: center;">Webling</th>
+<th style="text-align: center;">DigitalMembers</th>
+<th style="text-align: center;">Fairgate</th>
+<th style="text-align: center;">hitobito</th>
+<th style="text-align: center;">Membear</th>
+<th style="text-align: center;">Banana</th>
+<th style="text-align: center;">CashCtrl</th>
+<th style="text-align: center;">bexio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Member register with categories and status</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark part">◐</td>
+</tr>
+<tr>
+<td>Custom member fields</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐</td>
+</tr>
+<tr>
+<td>Households / family memberships</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (one invoice per household, fee per household or per member)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Groups, teams, federation hierarchy</td>
+<td style="text-align: center;" class="mark part zaeme-col">◐ (working groups with leaders, automatic groups per category; no federation hierarchy)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Login for every member</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Members edit their own data</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓ (board approves)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Members see and pay their own invoices</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (with the archived originals; household members see the household's invoice read-only; with the modules also their donation receipts, payslips and loans)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Online membership application form</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (spam protection without third parties; consent to statutes and privacy recorded; accepted with the first fee invoice)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓ (with payment)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Online resignation with Art. 70 ZGB notice date</td>
+<td style="text-align: center;" class="mark yes zaeme-col"><strong>✓</strong></td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐ (form, no date rule)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Retention rule for former members (Art. 61a ZGB)</td>
+<td style="text-align: center;" class="mark yes zaeme-col"><strong>✓</strong></td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Self-service data export (Art. 25 DSG)</td>
+<td style="text-align: center;" class="mark yes zaeme-col"><strong>✓</strong> (JSON with everything every module keeps, also from switched-off modules)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Change history per member (who, when, what)</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark part">◐ (recent changes)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Native mobile app</td>
+<td style="text-align: center;" class="mark no zaeme-col">– (responsive web app for phones)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓ (for users)</td>
+</tr>
+<tr>
+<td>Digital membership card</td>
+<td style="text-align: center;" class="mark no zaeme-col">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>CSV import / export</td>
+<td style="text-align: center;" class="mark part zaeme-col">◐ / ✓ (import only on the server's command line, <code>zaeme import-members</code>, all or nothing; no import in the web app)</td>
+<td style="text-align: center;" class="mark yes">✓ / ✓</td>
+<td style="text-align: center;" class="mark yes">✓ / ✓</td>
+<td style="text-align: center;" class="mark unknown">? / ✓</td>
+<td style="text-align: center;" class="mark unknown">? / ✓</td>
+<td style="text-align: center;" class="mark unknown">? / ✓</td>
+<td style="text-align: center;" class="mark unknown">? / ✓</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark yes">✓ / ✓</td>
+<td style="text-align: center;" class="mark unknown">? / ✓</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="bookkeeping">Bookkeeping</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th style="text-align: center;" class="zaeme-col">Zäme</th>
+<th style="text-align: center;">ClubDesk</th>
+<th style="text-align: center;">Webling</th>
+<th style="text-align: center;">DigitalMembers</th>
+<th style="text-align: center;">Fairgate</th>
+<th style="text-align: center;">hitobito</th>
+<th style="text-align: center;">Membear</th>
+<th style="text-align: center;">Banana</th>
+<th style="text-align: center;">CashCtrl</th>
+<th style="text-align: center;">bexio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Double-entry bookkeeping</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Simple income/expense entry for volunteers</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Swiss KMU chart of accounts</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓ (own chart)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark yes">✓ (own chart)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Receipt attached to each entry</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (photos shrunk and stripped of location; issued invoices, reminders, donation receipts and payslips too)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓ (AI reading)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓ (photo/AI)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark part">◐</td>
+</tr>
+<tr>
+<td>Entries can't be edited, only reversed</td>
+<td style="text-align: center;" class="mark yes zaeme-col"><strong>✓</strong></td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark part">◐ (changes archived)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓ (storno)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Year-end closing locks the period</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Tamper-evident history (GeBüV)</td>
+<td style="text-align: center;" class="mark yes zaeme-col"><strong>✓</strong> (git, closing tags <code>abschluss-&lt;year&gt;</code>, integrity check <code>git fsck</code> + ledger)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark part">◐ (archive, Optima)</td>
+</tr>
+<tr>
+<td>Balance sheet + income statement with prior year</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Budget and budget vs. actual</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (module)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Cost centres / projects</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (beancount tags; result per project in the annual accounts and as CSV; also on bank import, expense claims, donations, employments)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐</td>
+</tr>
+<tr>
+<td>VAT (MWST)</td>
+<td style="text-align: center;" class="mark no zaeme-col">–</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐ (rate per article)</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Several sets of books (Mandanten)</td>
+<td style="text-align: center;" class="mark no zaeme-col">–</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Read-only auditor access</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐ (PDF dossier)</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark part">◐</td>
+</tr>
+<tr>
+<td>Open file format, usable with other tools</td>
+<td style="text-align: center;" class="mark yes zaeme-col"><strong>✓</strong> (beancount, YAML)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐ (own file)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="fees-invoices-and-payments">Fees, invoices and payments</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th style="text-align: center;" class="zaeme-col">Zäme</th>
+<th style="text-align: center;">ClubDesk</th>
+<th style="text-align: center;">Webling</th>
+<th style="text-align: center;">DigitalMembers</th>
+<th style="text-align: center;">Fairgate</th>
+<th style="text-align: center;">hitobito</th>
+<th style="text-align: center;">Membear</th>
+<th style="text-align: center;">Banana</th>
+<th style="text-align: center;">CashCtrl</th>
+<th style="text-align: center;">bexio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Swiss QR-bill</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>QR-IBAN with QR reference and IBAN with RF reference</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark part">◐ (QR-IBAN)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Annual fee run by category</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark part">◐ (recurring)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Partial payments</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Reminders (Mahnungen)</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (levels with fees, booked on the invoice)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓ (automatic)</td>
+<td style="text-align: center;" class="mark yes">✓ (with fees)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Bank file import (camt.053/054)</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (also camt.052 intraday; batch credits split per payment; a line is booked only once across overlapping exports; the file is kept as the voucher)</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓ (format ?)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark part">◐ (e-banking link)</td>
+</tr>
+<tr>
+<td>Automatic matching of payments to invoices</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (QR/RF reference, invoice number in the text, or amount and name; with the modules on, also the payouts of expense claims and payslips)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐ (rules)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐</td>
+</tr>
+<tr>
+<td>Invoices sent by e-mail</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (optional, SMTP, with retries)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Batch print for members without e-mail</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (one PDF, sorted by postcode)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓ (Swiss Post A-Mail)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Letters and e-mails in each member's language</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (DE, FR, IT, EN chosen per member: invoices, QR payment part, reminders, assembly invitations, donation receipts, payslips, e-mails)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark part">◐ (QR payment part language chosen)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark part">◐ (correspondence language per contact, one template per language)</td>
+<td style="text-align: center;" class="mark part">◐ (invoices, reminders and login e-mails)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark part">◐ (invoice texts)</td>
+<td style="text-align: center;" class="mark part">◐ (contacts multilingual; PDFs also FR, IT)</td>
+<td style="text-align: center;" class="mark yes">✓ (sales documents, reminders, payslips; terms translated by the user)</td>
+</tr>
+<tr>
+<td>TWINT / card payment</td>
+<td style="text-align: center;" class="mark no zaeme-col">–</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark yes">✓ (RaiseNow)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐ (bexio Pay)</td>
+</tr>
+<tr>
+<td>eBill / direct debit (LSV)</td>
+<td style="text-align: center;" class="mark no zaeme-col">–</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓ / ✓</td>
+<td style="text-align: center;" class="mark part">◐ (EBICS)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Donations and donation receipts</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (per donor, members and external donors; yearly receipt PDF with tax exemption text, issued with a number and archived as a voucher, reissue after corrections, batch print)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Expense claims and payout file (pain.001)</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (module: receipt photo, bills for work with hours × rate and an AHV note, logins for external people, approval booked as a liability to the member, pain.001 payout, the bank import books the payments, self-approval marked for the auditors)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐ (payables)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐</td>
+</tr>
+<tr>
+<td>TWINT (codes per group and event, payouts booked with fees)</td>
+<td style="text-align: center;" class="mark part zaeme-col">◐ (module: codes from the TWINT portal on the group's, event's and public event page and as a poster; the payout is entered per code with fee and project from TWINT's statement, the bank import books the credit to the clearing account; no automatic import from a payment provider)</td>
+<td style="text-align: center;" class="mark yes">✓ (TWINT club offer)</td>
+<td style="text-align: center;" class="mark yes">✓ (TWINT club offer)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓ (TWINT club offer)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Payroll for a few employees (AHV/ALV/UVG, small wages, payslips, wage declaration, Lohnausweis figures)</td>
+<td style="text-align: center;" class="mark part zaeme-col">◐ (module: payslips with AHV/IV/EO, ALV, UVG, FAK and the small-wage and culture rules, pain.001 payout with bank matching, AHV wage declaration PDF/CSV, salary-certificate figures; no ELM/Swissdec, no cantonal withholding-tax tables, no BVG computation)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="communication-events-documents">Communication, events, documents</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th style="text-align: center;" class="zaeme-col">Zäme</th>
+<th style="text-align: center;">ClubDesk</th>
+<th style="text-align: center;">Webling</th>
+<th style="text-align: center;">DigitalMembers</th>
+<th style="text-align: center;">Fairgate</th>
+<th style="text-align: center;">hitobito</th>
+<th style="text-align: center;">Membear</th>
+<th style="text-align: center;">Banana</th>
+<th style="text-align: center;">CashCtrl</th>
+<th style="text-align: center;">bexio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group e-mail to filtered members</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (circulars filtered by status, category and group, with opt-out; plus working groups and automatic groups)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Newsletter</td>
+<td style="text-align: center;" class="mark no zaeme-col">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐ (Mailchimp)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐</td>
+</tr>
+<tr>
+<td>SMS / push / WhatsApp</td>
+<td style="text-align: center;" class="mark no zaeme-col">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓ (SMS)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓ (SMS)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Address books for phones and mail programs</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (vCard per group, module, or on any CardDAV server with the groups' calendars via CalDAV; each member chooses who sees their details)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark part">◐ (own CardDAV server, not with 2FA)</td>
+<td style="text-align: center;" class="mark yes">✓ (CardDAV)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark part">◐ (vCard export)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐ (vCard export)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Mail-merge letters and labels</td>
+<td style="text-align: center;" class="mark no zaeme-col">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓ (labels)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Calendar and events with sign-up</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (module <code>events</code>: public events with sign-up also without login, places, waiting list, CSV list, confirmation mail, guests' data deleted after the event; group meetings with yes / no / maybe, weekly / monthly series, date polls, iCal feed, group calendars on any CalDAV server)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐</td>
+</tr>
+<tr>
+<td>Attendance lists</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (meetings and general assembly, PDF with signature column)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Courses and qualifications</td>
+<td style="text-align: center;" class="mark no zaeme-col">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>General assembly: invitation, attendance, votes, minutes</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (agenda, notice period, letter/e-mail, attendance list to sign, votes and elections, minutes in git)</td>
+<td style="text-align: center;" class="mark part">◐ (templates)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐ (wiki)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Inventory and lending (instruments, costumes, equipment)</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (module: serial number, value, location, loans to members with history, members see their own)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Document storage</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (receipts and every letter issued: invoices, reminders, donation receipts, payslips; module: statutes, regulations, minutes with versions, for the board or all members, also on <em>My data</em>; the statutes in force linked publicly and from the application form; general assembly invitations and minutes listed)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓ (Google Drive)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark part">◐</td>
+</tr>
+<tr>
+<td>Website builder</td>
+<td style="text-align: center;" class="mark no zaeme-col">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark part">◐ (WordPress plugin)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-security-openness">Data, security, openness</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th style="text-align: center;" class="zaeme-col">Zäme</th>
+<th style="text-align: center;">ClubDesk</th>
+<th style="text-align: center;">Webling</th>
+<th style="text-align: center;">DigitalMembers</th>
+<th style="text-align: center;">Fairgate</th>
+<th style="text-align: center;">hitobito</th>
+<th style="text-align: center;">Membear</th>
+<th style="text-align: center;">Banana</th>
+<th style="text-align: center;">CashCtrl</th>
+<th style="text-align: center;">bexio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open source</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (AGPL)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Self-hosting possible</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (Docker Compose, pinned images, healthchecks, smoke test; automatic HTTPS; or run by a hosting service through a provisioning interface, one instance per association)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓ (desktop)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark no">–</td>
+</tr>
+<tr>
+<td>Full backup with complete history, one click</td>
+<td style="text-align: center;" class="mark yes zaeme-col"><strong>✓</strong> (git bundle; plus push/pull to a private git remote after every save)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark part">◐ (year ZIP)</td>
+<td style="text-align: center;" class="mark yes">✓ (full download)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓ (self-hosted)</td>
+<td style="text-align: center;" class="mark yes">✓ (export)</td>
+<td style="text-align: center;" class="mark yes">✓ (file)</td>
+<td style="text-align: center;" class="mark yes">✓ (backups)</td>
+<td style="text-align: center;" class="mark part">◐ (export)</td>
+</tr>
+<tr>
+<td>Full audit trail of every change, with author</td>
+<td style="text-align: center;" class="mark yes zaeme-col"><strong>✓</strong></td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Role-based access</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (5 roles plus group leaders; a plain member sees only their own data, enforced by the API)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓ (per field)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓ (25 rights)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐</td>
+<td style="text-align: center;" class="mark part">◐</td>
+</tr>
+<tr>
+<td>Two-factor login</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (TOTP for every login, offered not required, recovery codes, reset by an administrator)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓ (+ passkeys)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Single sign-on (OpenID Connect)</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (module <code>oidc</code>: any standard provider or the hosting service's accounts, linked to Zäme logins, back-channel logout)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+<tr>
+<td>Calendars, address books and logins on open standards (iCal, vCard, CalDAV/CardDAV, OpenID Connect)</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (any standard server or provider, nothing product-specific; one-way sync, Zäme stays the source)</td>
+<td style="text-align: center;" class="mark part">◐ (iCal subscription and import)</td>
+<td style="text-align: center;" class="mark part">◐ (iCal; own CardDAV server, no sync to another server)</td>
+<td style="text-align: center;" class="mark part">◐ (CardDAV, OpenID Connect login; calendar only through Google)</td>
+<td style="text-align: center;" class="mark part">◐ (.ics download and import)</td>
+<td style="text-align: center;" class="mark part">◐ (iCal, vCard export, OpenID Connect provider)</td>
+<td style="text-align: center;" class="mark part">◐ (iCal feeds)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark part">◐ (vCard import/export)</td>
+<td style="text-align: center;" class="mark part">◐ (OpenID Connect for other apps)</td>
+</tr>
+<tr>
+<td>API</td>
+<td style="text-align: center;" class="mark part zaeme-col">◐ (typed JSON API with an OpenAPI schema; read-only API tokens with scope and expiry, module; plus the files)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓ (REST)</td>
+<td style="text-align: center;" class="mark yes">✓ (REST, webhooks)</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark part">◐ (read-only AI access)</td>
+<td style="text-align: center;" class="mark no">–</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+<td style="text-align: center;" class="mark yes">✓</td>
+</tr>
+<tr>
+<td>Own modules (extensions)</td>
+<td style="text-align: center;" class="mark yes zaeme-col">✓ (19 built-in optional modules switched on and off without losing data, plus extensions: Python packages with an entry point (routes, jobs, pages, translations), allowed by the operator, switched on by an administrator)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓ (wagons)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark yes">✓ (extensions)</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+<td style="text-align: center;" class="mark unknown">?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="where-zame-stands">Where Zäme stands</h2>
+<h3 id="what-only-zame-does-or-does-best">What only Zäme does (or does best)</h3>
+<ul class="highlights">
+<li><strong>Swiss association law built in</strong> Resignation dates under Art. 70 ZGB, 5-year former-member retention (Art. 61a ZGB), general assembly notice periods and Art. 67 ZGB majority rules, self-service data export (Art. 25 DSG), guests' event sign-ups deleted after the event (DSG), each member deciding who sees their contact details, and for paid staff the written payslip (Art. 323b CO) and written terms of employment (Art. 330b CO). No other compared product advertises all of these.</li>
+<li><strong>Books an auditor can trust</strong> Entries are append-only with reversals (<em>Storno</em>), every change is a git commit authored by the user, closed fiscal years are tagged, and <code>zaeme check</code> runs an integrity check (GeBüV Art. 3 &amp; 10).</li>
+<li><strong>Every outgoing letter kept as a voucher</strong> Each invoice, reminder, donation receipt and payslip is archived once as an immutable PDF exactly as issued, linked from its booking. Every general-assembly invitation is kept as sent. Alongside sits an append-only event log of deliveries (member IDs only, no message bodies).</li>
+<li><strong>Zero lock-in, open formats</strong> Plain YAML files (readable and editable by hand, comments kept) and <a href="https://beancount.github.io/">beancount</a> files usable with Fava and <code>bean-query</code>, one-click <code>git bundle</code> backup, push/pull to any private git remote, AGPL-3.0 licence, and Docker Compose self-hosting anywhere in Switzerland.</li>
+<li><strong>Open standards, no vendor tie-in</strong> iCal feeds, vCard address books, one-way sync to any CalDAV/CardDAV server, sign-in through any OpenID Connect provider, a typed OpenAPI interface, and extensions as plain Python packages. Nothing is tied to one product.</li>
+<li><strong>Free at any club size</strong> No member caps, no paid tiers, and no per-member pricing (compared with CHF 150–500/year for typical cloud plans).</li>
+<li><strong>Swiss paperwork details nailed</strong> Window-envelope PDFs (left or right window) in DE/FR/IT/EN with QR payment parts, postcode-sorted batch printing, reminder fees on the same QR reference, letters in each member's language, pain.001 payouts of expense claims and wages, tax-exempt donation receipts, and the AHV wage declaration and salary-certificate figures with the small-wage and culture-association rules. The camt.052/053/054 import recognises invoice payments and also the payouts of expense claims and payslips.</li>
+</ul>
+<h3 id="what-zame-covers">What Zäme covers</h3>
+<p>Besides members and bookkeeping, Zäme covers:</p>
+<ul>
+<li><strong>Finances &amp; fees</strong>: camt.052/053/054 bank import, window-envelope PDF letters and batch printing, reminders with fees, fiscal-year budgets with variance, projects / cost centres, expense claims with ISO 20022 <code>pain.001</code> payout files, donations with yearly PDF receipts, and a small payroll for the few people an association pays.</li>
+<li><strong>Members, communication &amp; governance</strong>: optional SMTP e-mail and filtered circulars with opt-out, spam-protected online applications, households with consolidated family fee runs, custom member fields, two-factor login (TOTP) and password resets, working groups with meetings, meeting series, date polls, iCal feeds and calendars and address books on any CalDAV/CardDAV server, public events with sign-up for non-members (places, waiting list, guests' data deleted after the event), the general assembly module (agenda, notice period, attendance, votes &amp; minutes in git), an inventory with lending to members, association documents with versions, Italian UI/letters/e-mails, single sign-on with OpenID Connect (any standard provider or the hosting service, back-channel logout), read-only API tokens with scope and expiry, the 19 optional modules switched on and off without losing data, and extensions outside the source tree. A hosting service can run an instance and supply the CalDAV/CardDAV server and the OpenID Connect login.</li>
+</ul>
+<p>The web interface requires JavaScript (a Solid 2 single-page app on a typed JSON API).</p>
+<h3 id="not-included">Not included</h3>
+<p>Compared with larger commercial suites, Zäme does not offer:</p>
+<ul>
+<li>VAT (MWST) reports (beancount can hold VAT accounts; membership fees are exempt)</li>
+<li>online payment gateways (cards, TWINT at sign-up); the QR-bill covers fee collection, TWINT codes from the TWINT portal are supported</li>
+<li>eBill and direct debit (LSV)</li>
+<li>marketing newsletters and SMS, mail-merge letters and labels</li>
+<li>courses and qualifications, a federation hierarchy, several sets of books</li>
+<li>member import in the web app (it is on the command line)</li>
+<li>writing through the API, webhooks</li>
+<li>payroll beyond the small case (ELM/Swissdec, cantonal withholding-tax tables, BVG computation)</li>
+<li>a native mobile app</li>
+</ul>
+<h3 id="left-to-other-tools-on-purpose">Left to other tools on purpose</h3>
+<ul>
+<li><strong>A website builder</strong> or a <strong>native mobile app</strong>: ClubDesk and DigitalMembers have years of head
+  start, and most clubs already have a website. A good mobile layout (which Zäme has) and
+  embeddable links such as the application form are enough.</li>
+<li><strong>Chat and team communication</strong>: Klubraum, BeUnity and Unite are free and better at it.</li>
+<li><strong>Payroll beyond a few employees</strong>: ELM/Swissdec transmission, cantonal withholding-tax tables,
+  pension plans and sick pay stay with bexio, KLARA or a fiduciary. The module <code>employment</code> covers
+  the common small case (a conductor, a trainer, a cleaner) and says when to move on.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p>Vendor pages read on 23 November 2026:</p>
+<ul>
+<li>ClubDesk: <a href="https://www.clubdesk.ch/de/startseite">start page</a>, <a href="https://www.clubdesk.ch/de/preise">prices</a>, <a href="https://www.clubdesk.ch/de/mitgliederverwaltung">members</a>, <a href="https://www.clubdesk.ch/de/rechnungen-und-vereinsbuchhaltung">invoices &amp; bookkeeping</a>, <a href="https://www.clubdesk.ch/de/spendenverwaltung">donations</a>, <a href="https://www.clubdesk.ch/de/vereinskalender">calendar</a>, <a href="https://www.clubdesk.ch/de/vereinssoftware-vergleich">comparison</a></li>
+<li>Webling: <a href="https://www.webling.ch/funktionen">features</a>, <a href="https://www.webling.ch/angebote">plans</a>, <a href="https://www.webling.ch/buchfuehrung">bookkeeping</a>, <a href="https://www.webling.ch/rechnungen">invoices</a>, <a href="https://www.webling.ch/kommunikation">communication</a>, <a href="https://www.webling.ch/kalenderfunktionen">calendar</a></li>
+<li>DigitalMembers: <a href="https://digitalmembers.ch/en/">home</a>, <a href="https://digitalmembers.ch/en/club-software">club software</a>, <a href="https://digitalmembers.ch/en/pricing">pricing</a></li>
+<li>Fairgate: <a href="https://www.fairgate.ch">home</a>, <a href="https://fairgate.ch/angebot/">offer</a>, <a href="https://fairgate.ch/highlights/">highlights</a>, <a href="https://fairgate.ch/finanzen/">finance</a>, <a href="https://fairgate.ch/instant-payment/">instant payment</a></li>
+<li>hitobito: <a href="https://hitobito.com/">home</a>, <a href="https://hitobito.com/de/produkt/key-features/rechnungen-und-zahlungen">invoices &amp; payments</a>, <a href="https://hitobito.com/de/preise">prices</a>, <a href="https://hitobito.com/de/produkt/hitobito/open-source">open source</a></li>
+<li>Membear: <a href="https://www.membear.ch/en">home</a>, <a href="https://www.membear.ch/en/competitors">competitors</a> (vendor-made price estimates)</li>
+<li>Banana: <a href="https://www.banana.ch">home</a>, <a href="https://www.banana.ch/en/node/11569">associations</a>, <a href="https://www.banana.ch/en/buy">buy</a></li>
+<li>CashCtrl: <a href="https://cashctrl.com">home</a>, <a href="https://cashctrl.com/de/info/plans">plans</a>, <a href="https://cashctrl.com/de/info/pro">PRO</a></li>
+<li>bexio: <a href="https://www.bexio.com/de-CH/vereinssoftware">association software</a>, <a href="https://www.bexio.com/de-CH/pakete-preise">packages &amp; prices</a></li>
+<li>Overviews: <a href="https://vereinsfinanzen.ch/software/">vereinsfinanzen.ch – Vereinssoftware Schweiz im Vergleich 2026</a>, <a href="https://academy.swissolympic.ch/asset/download/67fddc2b73faefa6800416b3">Swiss Olympic – Zusammenstellung Vereinssoftwares (July 2024)</a>, <a href="https://www.postfinance.ch/en/business/company-type/associations/association-software.html">PostFinance – association software partners</a></li>
+<li>Zäme itself: <a href="FEATURES.html">Feature guide</a>, <a href="RESEARCH.md">legal research</a></li>
+</ul>
+<p>Read on 26 November 2026 for the rows on letters in each member's language, open standards and address books:</p>
+<ul>
+<li>ClubDesk: <a href="https://www.clubdesk.ch/de/vereinskalender">calendar</a></li>
+<li>Webling: <a href="https://support.webling.ch/hc/de/articles/360000083203-Changelog-Was-ist-neu">changelog</a>, <a href="https://www.webling.ch/faq">FAQ</a></li>
+<li>DigitalMembers: <a href="https://digitalmembers.ch/de/integrationen">integrations</a></li>
+<li>Fairgate: <a href="https://support.fairgate.ch/de/kb/articles/vorlagen-2">templates</a>, <a href="https://support.fairgate.ch/de/kb/articles/kalender">calendar</a></li>
+<li>hitobito: <a href="https://github.com/hitobito/hitobito/blob/master/CHANGELOG.md">changelog</a></li>
+<li>Membear: <a href="https://www.membear.ch/de/docs/veranstaltungen/uebersicht">events</a></li>
+<li>Banana: <a href="https://www.banana.ch/doc/en/node/9644">invoice language</a>, <a href="https://www.banana.ch/en">home</a></li>
+<li>CashCtrl: <a href="https://cashctrl.com/de/info/free/people">people</a></li>
+<li>bexio: <a href="https://www.bexio.com/en-CH/contact-management">contact management</a>, <a href="https://docs.bexio.com/">API docs</a></li>
+</ul>
+</main>
+</body>
+</html>

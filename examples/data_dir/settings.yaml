@@ -1,0 +1,107 @@
+# Einstellungen des Vereins (Zäme). Änderungen am besten in der App vornehmen.
+name: Musikverein Zäme
+applications_open: false
+assembly_majority: present
+assembly_notice_days: 20
+bank_accounts:
+  CH5209000000250012345: Assets:1020-Bank
+categories:
+  aktiv:
+    fee: '50.00'
+    label: Aktivmitglied
+  ehren:
+    fee: '0.00'
+    label: Ehrenmitglied
+  familie:
+    fee: '80.00'
+    household: true
+    label: Familienmitgliedschaft
+  jugend:
+    fee: '20.00'
+    label: Jugendmitglied
+  passiv:
+    fee: '30.00'
+    label: Passivmitglied
+city: Bern
+closed_through: null
+commercial_register: false
+country: CH
+currency: CHF
+donation_exemption: Der Musikverein Zäme ist von der Steuerverwaltung des Kantons Bern wegen Gemeinnützigkeit von der Steuerpflicht befreit (Verfügung vom 1. März 2020). Spenden können nach den Vorschriften von Bund und Kanton vom steuerbaren Einkommen abgezogen werden.
+donation_signer: Beat Kassier, Kassier
+email: vorstand@example.ch
+employment:
+  accident_insurer: Beispiel Versicherung AG, Police 12.345
+  canton: BE
+  compensation_office: Ausgleichskasse des Kantons Bern
+  employer_kind: culture
+  signer: Beat Kassier, Kassier
+envelope_window: right
+event_signup_retention_days: 30
+fiscal_year_start_month: 1
+git_auto_push: false
+git_remote: ''
+house_no: '1'
+iban: CH4431999123000889012
+language: de
+member_fields:
+  - key: instrument
+    label: Instrument
+    member_editable: true
+    member_visible: true
+    options:
+      - Trompete
+      - Klarinette
+      - Posaune
+      - Schlagzeug
+    type: choice
+  - key: uniform
+    label: Uniform-Nr.
+    member_editable: false
+    member_visible: true
+    options: []
+    type: text
+member_retention_years: 5
+modules:
+  addressbooks: true
+  applications: false
+  assembly: true
+  bank: true
+  budget: true
+  documents: true
+  donations: true
+  employment: true
+  events: true
+  expenses: true
+  groups: true
+  households: true
+  inventory: true
+  invoices: true
+  mail: true
+  oidc: true
+  reminders: true
+  tokens: true
+  twint: true
+postcode: '3000'
+privacy_url: ''
+projects:
+  - key: konzert
+    active: true
+    label: Jahreskonzert
+  - key: sommerfest
+    active: true
+    label: Sommerfest
+resignation_notice_months: 6
+statutes_url: /api/documents/statutes
+street: Dorfstrasse
+supporter_levels:
+  - key: goenner
+    amount: '100.00'
+    label: Gönner/in
+    months: 12
+    project: ''
+  - key: patron
+    amount: '500.00'
+    label: Patronat
+    months: 12
+    project: ''

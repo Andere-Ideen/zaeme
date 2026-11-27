@@ -1,0 +1,53 @@
+# Serves the single-page app and proxies the API, so both share one origin (session cookie
+# SameSite=Strict, no CORS).
+#   ZAEME_DOMAIN   unset or ":80" (compose.yaml turns an empty value into ":80"; an empty but set
+#                  variable would stop Caddy): plain HTTP on :80, for a reverse proxy in front (meta service,
+#                  Traefik, nginx …). A domain name (verein.example.ch): Caddy gets a Let's Encrypt
+#                  certificate itself (publish ports 80 and 443).
+#   ZAEME_BACKEND  address of the API container (default backend:8000)
+#   ZAEME_TRUSTED_PROXIES  address ranges of a reverse proxy in front whose X-Forwarded-For Caddy
+#                  passes on (e.g. "private_ranges" or "10.0.0.0/8"). Default: nobody, so a client
+#                  can't fake its address. Without it, behind a proxy every visitor has the proxy's
+#                  address, and the login and application limits per address hit everyone at once.
+{
+	admin off
+	servers {
+		trusted_proxies static {$ZAEME_TRUSTED_PROXIES:127.0.0.1/32}
+	}
+}
+
+{$ZAEME_DOMAIN::80} {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy {$ZAEME_BACKEND:backend:8000}
+	}
+	handle /healthz {
+		reverse_proxy {$ZAEME_BACKEND:backend:8000}
+	}
+
+	handle {
+		root * /srv
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		@pages not path /assets/*
+		header @pages Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+
+	# The API sends its own stricter headers; these apply to the app (set only when missing).
+	header {
+		?Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		?X-Content-Type-Options nosniff
+		?Referrer-Policy same-origin
+		?Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# HSTS only over HTTPS, i.e. when Caddy holds the certificate itself (ZAEME_DOMAIN set). Plain
+	# HTTP behind a reverse proxy (ZAEME_DOMAIN empty) gets none: there the proxy sets it. One year,
+	# without includeSubDomains: other services of the association may live on sibling hosts.
+	@https protocol https
+	header @https ?Strict-Transport-Security "max-age=31536000"
+}

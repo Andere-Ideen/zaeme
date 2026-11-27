@@ -1,0 +1,14 @@
+id: S2026-0001
+status: approved
+account: Expenses:4000-Aufwand-Anlaesse
+amount: '32.40'
+date: '2026-11-14'
+decided: '2026-11-26T23:09:01'
+decided_by: beat
+member: M0005
+receipt: documents/2026/expenses/S2026-0001_Quittung.jpg
+receipt_name: quittung.png
+submitted: '2026-11-26T23:09:01'
+submitted_by: erika
+text: Zugbillett Probeweekend Thun
+txn: 2026-0017

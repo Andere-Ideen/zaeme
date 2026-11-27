@@ -1,0 +1,17 @@
+id: M0002
+first_name: Beat
+last_name: Kassier
+status: active
+category: aktiv
+city: Bern
+country: CH
+created: '2026-11-26T23:09:00'
+custom:
+  instrument: Klarinette
+  uniform: '12'
+email: beat@example.ch
+function: Kassier
+house_no: '11'
+joined: '2024-01-01'
+postcode: '3000'
+street: Bahnhofstrasse

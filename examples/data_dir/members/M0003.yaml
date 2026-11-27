@@ -1,0 +1,14 @@
+id: M0003
+first_name: Carla
+last_name: Revisorin
+status: active
+category: passiv
+city: Bern
+country: CH
+created: '2026-11-26T23:09:00'
+email: carla@example.ch
+function: Revisorin
+house_no: '12'
+joined: '2025-01-01'
+postcode: '3000'
+street: Bahnhofstrasse

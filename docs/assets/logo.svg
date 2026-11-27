@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Zäme logo: a Z drawn as a chain of four linked points, the last one red">
+  <style>
+    .ink { fill: #1f2328; } .link { stroke: #1f2328; } .new { fill: #c8102e; }
+    @media (prefers-color-scheme: dark) { .ink { fill: #e8e6e3; } .link { stroke: #e8e6e3; } .new { fill: #e5354f; } }
+  </style>
+  <path class="link" d="M17 17H47L17 47H47" fill="none" stroke-width="5" stroke-linejoin="round"/>
+  <circle class="ink" cx="17" cy="17" r="7.5"/>
+  <circle class="ink" cx="47" cy="17" r="7.5"/>
+  <circle class="ink" cx="17" cy="47" r="7.5"/>
+  <circle class="new" cx="47" cy="47" r="7.5"/>
+</svg>

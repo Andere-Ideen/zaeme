@@ -1,0 +1,40 @@
+anna:
+  active: true
+  created: '2026-11-26T23:09:00'
+  member_id: M0001
+  password_hash: scrypt:32768:8:1$I68-14elObZst_6b$835c1a2691655681a7457fb93329842ccfc00cb21d2f2eb410ef4d27ca8356dca492cbb85df346a3f0ca5b5d12ced716a18e1befb20cb3c047f1ff80172dba48
+  roles:
+    - admin
+    - board
+    - member
+beat:
+  active: true
+  created: '2026-11-26T23:09:00'
+  member_id: M0002
+  password_hash: scrypt:32768:8:1$VKIOQJm0dgpRC7R1$a51c68a34df8b1510a6f08d25f2b6a5994fb7a908e2f7c0f4ce55e5a15b5bd44f8c8ca7f3b9f5813fdce5073ddc1474d253f58be75ab21721ff80f181d92a0f6
+  roles:
+    - board
+    - member
+    - treasurer
+carla:
+  active: true
+  created: '2026-11-26T23:09:00'
+  member_id: M0003
+  password_hash: scrypt:32768:8:1$fmhbnm0eRVx-DfJZ$ff067122b90ddfcad742b72ddf19265b65032e6a30c550ba81c1feafe368d39136a28fb5eabc21a93e85799f2f749302e1f602b72a98bd77458c9dd987cd0e8f
+  roles:
+    - auditor
+    - member
+dario:
+  active: true
+  created: '2026-11-26T23:09:00'
+  member_id: M0004
+  password_hash: scrypt:32768:8:1$hIsvXms7tPRqLASc$d317b2b4da1fe5e43ce357c629a0a503c68018661faace9cfac2a7c7c45ed8bc7d158ec792bf65b86e94c95a22b8b0db30fee8ee66dcc7ffb22520f0d976b00f
+  roles:
+    - member
+erika:
+  active: true
+  created: '2026-11-26T23:09:00'
+  member_id: M0005
+  password_hash: scrypt:32768:8:1$cmrQQRl1GTm2m6i5$852ba0ef8ab2aa8742e5f5dd0b9451dfb4d41c01d406edc32df96ff7d1c13ad53e56ac940448ba1c177c428e7cce3eac8d763ff0e8c5b1b1352602e685e33ba8
+  roles:
+    - member

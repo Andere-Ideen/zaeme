@@ -1,0 +1,26 @@
+id: 20261126-75eae7
+title: Abschlussessen
+status: poll
+agenda: ''
+created_by: M0003
+end: null
+location: Vereinslokal
+options:
+  - id: o1
+    end: null
+    start: '2026-12-26T19:00'
+  - id: o2
+    end: null
+    start: '2026-12-28T19:00'
+  - id: o3
+    end: null
+    start: '2027-01-02T19:00'
+replies: {}
+sequence: 0
+start: null
+votes:
+  M0002:
+    - o1
+    - o3
+  M0005:
+    - o3

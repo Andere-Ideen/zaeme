@@ -1,0 +1,65 @@
+# Zäme instance configuration. Copy to config/zaeme.yaml (mounted read-only into the containers).
+# Every key can be overridden by an environment variable ZAEME_<KEY> (nested keys with "__",
+# e.g. ZAEME_SMTP__HOST) or in .env; the environment wins over this file.
+# Secrets (secret_key, provision_token, smtp.password, dav.password, oidc.client_secret) belong in .env, not here.
+# The association's own settings (name, address, IBAN, categories) are NOT here: they live in
+# settings.yaml inside the data repository and are edited in the app.
+
+# public address, used in invitation links
+base_url: https://verein.example.ch
+
+session_max_age: 28800   # seconds (8 hours)
+log_level: info
+
+worker:
+  interval: 5            # seconds between queue checks
+  housekeeping_every: 3600
+
+smtp:                    # optional e-mail sending; password via ZAEME_SMTP__PASSWORD
+  host: ""               # empty: no e-mail, letters are printed
+  port: 587
+  user: ""
+  sender: ""             # From address; default: the association's e-mail
+  starttls: true
+  ssl: false             # true for implicit TLS on port 465
+  dry_run: false         # true: write .eml files to <data>/.zaeme/outbox/ instead of sending
+
+provider:                # module "addressbooks": groups, address books, calendars and list addresses
+  kind: none             # none: to a connected CalDAV/CardDAV server, if any | files: into a folder instead
+  path: ""               # files: target folder; empty: <data>/.zaeme/provider/
+  domain: ""             # the association's mail domain, for list addresses (vorstand@<domain>)
+  sync_every: 3600       # seconds; changes are also synced about half a minute after they are saved
+
+dav:                     # a CalDAV/CardDAV server; without url, an administrator connects one in the app
+  url: ""                # set here (hosting): the page shows it read-only; password in .env (ZAEME_DAV__PASSWORD)
+  carddav_url: ""        # only when CardDAV lives at another address
+  username: ""
+  auto_create: true      # a calendar and an address book per group
+  allow_private: false   # true: also servers in a private network or on localhost (Radicale on the LAN)
+  allow_http: false      # true: also unencrypted http:// (always allowed to localhost)
+  timeout: 20            # seconds per request
+  max_bytes: 5000000     # largest answer read
+
+oidc:                    # login with OpenID Connect (module oidc); without issuer, the board or a hosting service sets it up
+  issuer: ""             # set here: the page shows it read-only; secret in .env (ZAEME_OIDC__CLIENT_SECRET)
+  client_id: ""
+  scopes: openid email profile
+  label: ""              # the button "Anmelden mit <label>"; default: the issuer's host
+  password_login: true   # false: logins linked to the provider can't use their password (unlinked ones can)
+  match_email: false     # link on the first login by a verified e-mail address (exactly one active login)
+  token_auth: ""         # client_secret_basic | client_secret_post | none; "": by the secret
+  allow_private: false   # true: also providers in a private network or on localhost
+  allow_http: false      # true: also unencrypted http:// (always allowed to localhost)
+  allow_hs256: false     # true: also ID tokens signed with the client secret (else RS256/PS256/ES256 only)
+  timeout: 10            # seconds per request (the login waits for it)
+  max_bytes: 1000000     # largest answer read
+
+# First start only: create the association and its first admin when the data volume is empty.
+# Without seed values the instance waits for POST /api/instance/provision.
+seed:
+  name: ""
+  language: de
+  first_name: ""
+  last_name: ""
+  email: ""
+  username: admin

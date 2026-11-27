@@ -1,0 +1,2 @@
+{"employment": "E0001", "id": "36821fc4f401", "kind": "employment-started", "person": "P0001", "ts": "2026-11-26T23:09:01+01:00", "user": "beat"}
+{"employment": "E0001", "id": "8a365fc79810", "kind": "employment-payslip-booked", "payslip": "L2026-0001", "person": "P0001", "ts": "2026-11-26T23:09:01+01:00", "user": "beat"}

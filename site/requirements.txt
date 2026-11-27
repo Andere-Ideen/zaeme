@@ -1,0 +1,4 @@
+# The website build (site/build.py) in the pages job of .gitlab-ci.yml: exact versions.
+# pyyaml as in docker/constraints.txt, markdown as for docs/build_docs.py (backend[docs]).
+markdown==3.11.3
+pyyaml==6.0.4

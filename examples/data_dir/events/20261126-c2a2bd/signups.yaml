@@ -1,0 +1,19 @@
+signups:
+  - id: '82e50615'
+    name: Dario Beispiel
+    status: confirmed
+    at: '2026-11-26T23:09:00+01:00'
+    email: dario@example.ch
+    lang: ''
+    member: M0004
+    note: ''
+    people: 2
+  - id: 676b428a
+    name: Hans Gast
+    status: confirmed
+    at: '2026-11-26T23:09:00+01:00'
+    email: gast@example.org
+    lang: ''
+    member: ''
+    note: ''
+    people: 4

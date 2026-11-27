@@ -1,0 +1,200 @@
+id: A2026-01
+title: Generalversammlung 2026
+status: closed
+agenda:
+  - id: t1
+    title: Begrüssung
+    kind: info
+    majority: ''
+    text: ''
+  - id: t2
+    title: Wahl der Stimmenzähler/innen
+    kind: election
+    majority: ''
+    text: ''
+  - id: t3
+    title: Protokoll der letzten Generalversammlung
+    kind: vote
+    majority: ''
+    text: ''
+  - id: t4
+    title: Jahresbericht des Vorstands
+    kind: vote
+    majority: ''
+    text: ''
+  - id: t5
+    title: Jahresrechnung und Bericht der Rechnungsrevisor/innen
+    kind: vote
+    majority: ''
+    text: ''
+  - id: t6
+    title: Entlastung des Vorstands
+    kind: vote
+    majority: ''
+    text: ''
+  - id: t7
+    title: Budget und Mitgliederbeiträge
+    kind: vote
+    majority: ''
+    text: ''
+  - id: t8
+    title: Wahlen
+    kind: election
+    majority: ''
+    text: ''
+  - id: t9
+    title: Anträge
+    kind: vote
+    majority: ''
+    text: ''
+  - id: t10
+    title: Verschiedenes
+    kind: info
+    majority: ''
+    text: ''
+attendance:
+  guests: 2
+  present:
+    - M0001
+    - M0002
+    - M0003
+    - M0004
+    - M0006
+closed: '2026-11-26T23:09:01+01:00'
+created: '2026-11-26T23:09:01+01:00'
+created_by: anna
+decisions:
+  t2:
+    abstain: 0
+    majority: present
+    'no': 0
+    note: ''
+    recorded: '2026-11-26T23:09:01+01:00'
+    recorded_by: anna
+    result: accepted
+    text: Dario Beispiel
+    'yes': 5
+  t3:
+    abstain: 1
+    majority: present
+    'no': 0
+    note: ''
+    recorded: '2026-11-26T23:09:01+01:00'
+    recorded_by: anna
+    result: accepted
+    text: ''
+    'yes': 4
+  t4:
+    abstain: 1
+    majority: present
+    'no': 0
+    note: ''
+    recorded: '2026-11-26T23:09:01+01:00'
+    recorded_by: anna
+    result: accepted
+    text: ''
+    'yes': 4
+  t5:
+    abstain: 1
+    majority: present
+    'no': 0
+    note: ''
+    recorded: '2026-11-26T23:09:01+01:00'
+    recorded_by: anna
+    result: accepted
+    text: ''
+    'yes': 4
+  t6:
+    abstain: 1
+    majority: present
+    'no': 0
+    note: ''
+    recorded: '2026-11-26T23:09:01+01:00'
+    recorded_by: anna
+    result: accepted
+    text: ''
+    'yes': 4
+  t7:
+    abstain: 1
+    majority: present
+    'no': 0
+    note: ''
+    recorded: '2026-11-26T23:09:01+01:00'
+    recorded_by: anna
+    result: accepted
+    text: ''
+    'yes': 4
+  t8:
+    abstain: 0
+    majority: present
+    'no': 0
+    note: ''
+    recorded: '2026-11-26T23:09:01+01:00'
+    recorded_by: anna
+    result: accepted
+    text: Anna Muster (Präsidentin), Beat Kassier (Kassier), Carla Revisorin (Revisorin)
+    'yes': 5
+  t9:
+    abstain: 1
+    majority: present
+    'no': 0
+    note: ''
+    recorded: '2026-11-26T23:09:01+01:00'
+    recorded_by: anna
+    result: accepted
+    text: ''
+    'yes': 4
+end: '2026-09-27T22:00'
+invitations:
+  - by: anna
+    date: '2026-09-02T10:00:00+01:00'
+    document: documents/2026/assembly/A2026-01-einladung.md
+    emailed:
+      - M0001
+      - M0002
+      - M0003
+      - M0004
+      - M0005
+    items:
+      - t1
+      - t2
+      - t3
+      - t4
+      - t5
+      - t6
+      - t7
+      - t8
+      - t9
+      - t10
+    letters:
+      - M0006
+    notice_days: 20
+    sequence: 0
+    start: '2026-09-27T19:30'
+    titles:
+      t1: Begrüssung
+      t10: Verschiedenes
+      t2: Wahl der Stimmenzähler/innen
+      t3: Protokoll der letzten Generalversammlung
+      t4: Jahresbericht des Vorstands
+      t5: Jahresrechnung und Bericht der Rechnungsrevisor/innen
+      t6: Entlastung des Vorstands
+      t7: Budget und Mitgliederbeiträge
+      t8: Wahlen
+      t9: Anträge
+kind: ordinary
+location: Restaurant Krone, Bern
+minutes:
+  approved: '2026-10-04'
+  approved_by: anna
+  path: documents/2026/assembly/A2026-01-protokoll.md
+  saved: '2026-11-26T23:09:01+01:00'
+  saved_by: anna
+note: Anschliessend offeriert der Verein einen Apéro.
+replies:
+  M0005:
+    answer: 'no'
+    date: '2026-11-26T23:09:01+01:00'
+    note: Bin in den Ferien
+sequence: 0
+start: '2026-09-27T19:30'

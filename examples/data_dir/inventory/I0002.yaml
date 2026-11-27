@@ -1,0 +1,12 @@
+id: I0002
+name: Uniform Grösse M
+category: Uniformen
+created: '2026-11-26T23:09:01'
+loans:
+  - member: M0005
+    since: '2026-05-10'
+location: Kleiderschrank Probelokal
+notes: ''
+serial: U-12
+updated: '2026-11-26T23:09:01'
+value: '320.00'

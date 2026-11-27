@@ -1,0 +1,9 @@
+# Modules developed outside Zäme, for the Docker images (build argument MODULES_FILE, compose:
+# ZAEME_MODULES_FILE in .env). This default installs none. Your own file (e.g. config/modules.txt,
+# ignored by git) lists each package pinned with its hashes, and its extra dependencies too:
+#
+#   zaeme-module-hello==0.1.0 --hash=sha256:…
+#
+# (pip-compile --generate-hashes makes such a file). Installing is not enough: the operator also
+# allows each module (ZAEME_MODULES__EXTERNAL=hello), then the board switches it on.
+# See docs/MODULES-AUTHORS.md, "For operators".

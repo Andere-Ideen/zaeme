@@ -1,0 +1,26 @@
+id: DOK0001
+title: Statuten
+created: '2026-11-26T23:09:01'
+date: '2025-03-20'
+kind: statutes
+updated: '2026-11-26T23:09:01'
+versions:
+  - name: Statuten 2020.pdf
+    by: M0001
+    date: '2020-03-15'
+    file: v1.pdf
+    'n': 1
+    note: Gründungsversammlung
+    size: 1895
+    uploaded: '2026-11-26T23:09:01'
+    user: anna
+  - name: Statuten 2025.pdf
+    by: M0001
+    date: '2025-03-20'
+    file: v2.pdf
+    'n': 2
+    note: 'Revision an der GV 2025: neuer Art. 4 Austritt'
+    size: 1995
+    uploaded: '2026-11-26T23:09:01'
+    user: anna
+visibility: members

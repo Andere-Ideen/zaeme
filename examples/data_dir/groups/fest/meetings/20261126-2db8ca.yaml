@@ -1,0 +1,14 @@
+id: 20261126-2db8ca
+title: Höck Festkomitee
+status: planned
+agenda: ''
+created_by: M0003
+end: '2026-12-03T21:30'
+location: Vereinslokal
+repeat:
+  freq: monthly-day
+  skip: []
+  until: '2027-06-04'
+replies: {}
+sequence: 0
+start: '2026-12-03T20:00'
