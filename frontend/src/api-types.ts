@@ -2868,6 +2868,9 @@ export interface components {
     };
     InviteInfo: {
       username: string;
+      linked: boolean;
+      provider: string;
+      password_login: boolean;
     };
     InviteRedeemed: {
       username: string;
@@ -3986,6 +3989,8 @@ export interface components {
       member_id: string;
       username: string;
       invite_link: string;
+      invite_needed: boolean;
+      password_login: boolean;
     };
     PublicEvent: {
       id: string;

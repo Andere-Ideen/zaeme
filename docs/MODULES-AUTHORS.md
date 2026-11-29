@@ -1,19 +1,17 @@
 # Writing a Zäme module
 
-A guide for people who build a module for Zäme outside its source tree, as a Python package of
-their own, and for the operators who install one. How modules fit into Zäme is in
-[ARCHITECTURE.md](ARCHITECTURE.md#modules-and-the-registry); the smallest complete module is
-[examples/zaeme-module-hello](../examples/zaeme-module-hello/).
+For people who build a Zäme module as a Python package of their own, and for the operators who
+install one. How modules fit into Zäme: [ARCHITECTURE.md](ARCHITECTURE.md#modules-and-the-registry).
+The smallest complete module: [examples/zaeme-module-hello](../examples/zaeme-module-hello/).
 
 [TOC]
 
 ## 1. What a module is
 
-Members and bookkeeping are Zäme's core. Everything else is a **module**: invoices, reminders,
-groups, the general assembly … Zäme ships sixteen of them (the *built-in* modules,
-`backend/src/zaeme/modules/<key>/`). A module from somewhere else (an *external* module, shown as
-*Erweiterung*) is a Python package that Zäme finds through an entry point. Both are described by
-the same `Module` object and go through the same registry (`zaeme/core/modules.py`).
+Members and bookkeeping are Zäme's core; everything else is a **module**. The *built-in* modules
+live in `backend/src/zaeme/modules/<key>/`, each with a README (a good model for yours). An
+*external* module (shown as *Erweiterung*) is a Python package that Zäme finds through an entry
+point. Both are described by the same `Module` object and go through the same registry.
 
 Two switches decide whether a module runs, and both have to be on:
 
@@ -22,10 +20,10 @@ Two switches decide whether a module runs, and both have to be on:
 2. **The board** switches it on in *Einstellungen → Module*. An external module is always off
    until then, also in data directories from before modules existed.
 
-A module is trusted code. It runs in the API and worker processes and can read everything:
-member files, the ledger, `.zaeme/` and the environment. Python can't sandbox that, so the
-*Module* page shows the board who wrote the module (package, version, source) and which
-permissions it adds before they switch it on.
+A module is trusted code: it runs in the API and worker processes and can read everything
+(member files, the ledger, `.zaeme/`, the environment). Python can't sandbox that, so the
+*Module* page shows the board the package, version, source and added permissions before they
+switch it on.
 
 ## 2. The layout
 
@@ -35,6 +33,7 @@ Start by copying `examples/zaeme-module-hello`:
 zaeme-module-hello/
   pyproject.toml            # entry point, package data, dependency on a range of Zäme versions
   LICENSE                   # AGPL-3.0-or-later (see Releasing)
+  REUSE.toml  LICENSES/     # copyright and licence of every file (REUSE 3.3: `reuse lint`)
   src/zaeme_hello/
     __init__.py             # MODULE = Module(...): strings only
     core.py  api.py  hooks.py  tasks.py
@@ -132,8 +131,7 @@ catches gross mismatches at install time.
 
 ## 4. The rules that bind modules too
 
-The same rules as for Zäme itself (see [CONTRIBUTING.md](../CONTRIBUTING.md)); the ones that matter
-for a module:
+The same rules as for Zäme itself ([CONTRIBUTING.md](../CONTRIBUTING.md)); for a module:
 
 * **One change, one commit.** Write only inside `with ctx.write("…"):` (the message in German, it
   is the audit trail); everything is rolled back on an exception. Record files are YAML through
@@ -161,9 +159,9 @@ permissions: their scopes are core's read permissions (`members.read`, `finance.
 reads one of your GET routes only when it asks for one of these (`require("finance.read")`,
 `reader(…)`).
 
-What a module cannot do: add a role (the roles are fixed; map your permissions to them, a new
-role is a change to Zäme), bring npm packages of its own, be installed from the web app (the
-operator installs code), or be loaded without a restart (switching it on and off is instant).
+What a module cannot do: add a role (map your permissions to the fixed ones), bring npm packages
+of its own, be installed from the web app, or be loaded without a restart (switching it on and off
+is instant).
 
 ## 5. Swiss law and privacy: the hooks
 
@@ -183,20 +181,19 @@ If your module stores anything about a member, implement the hooks in the module
 `personal_data`, `delete_blockers`, `forget_member`, `keep_until` and `reverse_guard` run **also
 while the module is switched off**: its data is still there, so the duties stay.
 
-Data your module keeps outside git (under `.zaeme/`, like a login link or a feed token) is not
-rolled back when the deletion is: a later module's hook or the commit itself can still fail. So
-`forget_member` changes only record files itself and returns the cleanup of local files as a
-callable, which core runs once the deletion is committed (`lambda: forget_local(repo, member_id)`;
-take `ctx.repo` into a variable first). A failure there is logged; the deletion stays.
+Data outside git (under `.zaeme/`) is not rolled back with a failed deletion. So `forget_member`
+changes only record files itself and returns the cleanup of local files as a callable, which core
+runs once the deletion is committed (`lambda: forget_local(repo, member_id)`; take `ctx.repo` into
+a variable first). A failure there is logged; the deletion stays.
 
 What happens when they fail: an export is still delivered and names your module in `incomplete`
 (a legal right is never blocked by a module); a deletion is refused and rolled back (half deleted
 is worse than not yet); a storno is refused; `after_write` and `housekeeping` failures are logged.
 
-Switching off never deletes data. Uninstalling doesn't either: files under `<key>/`, the settings
-under `<key>:`, bookings and events stay, and retention (Art. 958f OR) doesn't depend on what is
-installed. While an uninstalled or broken module has data in `<key>/`, a member deletion is
-refused (its `forget_member` can't run) and the export says it is incomplete.
+Neither switching off nor uninstalling deletes data: files under `<key>/`, the settings under
+`<key>:`, bookings and events stay (retention, Art. 958f OR, doesn't depend on what is installed).
+While an uninstalled or broken module has data in `<key>/`, a member deletion is refused and the
+export says it is incomplete.
 
 ## 6. Settings and configuration
 
@@ -213,8 +210,8 @@ refused (its `forget_member` can't run) and the export says it is incomplete.
 ## 7. Translations
 
 German is the source language, also for modules: **du** in German, **vous** and Swiss terms in
-French (comité, caissier·ère, CO/CC/LPD), **Lei** and Swiss terms in Italian. Placeholders are named
-(`_("Gruss an %(name)s", name=n)`), never string building inside the call.
+French (comité, caissier·ère, CO/CC/LPD), **Lei** and Swiss terms in Italian. Placeholders are
+named (`_("Gruss an %(name)s", name=n)`).
 
 * **API**: `_, N_ = translator("hello")` in your code. The lookup is your catalog
   (`locale/<lang>.json`) first, then Zäme's, then the German text: reuse Zäme's texts without
@@ -256,20 +253,18 @@ export default defineModule({
 | `me`, `memberEdit` | sections on *Meine Daten* and the board's member page (prop `memberId`) |
 | `settings` | sections on *Einstellungen*, each with its own form and route |
 
-Zäme renders your slots only while the module is on, each inside its own error boundary: a bug in
-your card shows an error in its place, the rest of the page works. Use `lazy()` for pages, so
-they become separate chunks.
+Zäme renders your slots only while the module is on, each inside its own error boundary. Use
+`lazy()` for pages, so they become separate chunks.
 
 **Typed calls.** Generate your own types from your routes:
 `scripts/api-types.sh --module hello` (in a Zäme checkout, with your package installed) writes
 `frontend/api-types.ts`. Then `const api = typedApi<import("./api-types").paths>()` gives
 `api.get("/api/hello/dashboard")` with full types, no `any`.
 
-**How it gets into the app.** Zäme builds one SPA per instance. Before the build,
-`zaeme modules frontend <zaeme>/frontend` copies the frontend of every allowed module into
-`frontend/src/modules/external/<key>/` (ignored by git), and Vite bundles it with the app: same
-origin, same CSP, one copy of Solid. With `--link` it symlinks instead, which is what you want
-while developing.
+**How it gets into the app.** Before the build, `zaeme modules frontend <zaeme>/frontend` copies
+the frontend of every allowed module into `frontend/src/modules/external/<key>/` (ignored by git),
+and Vite bundles it with the app: same origin, same CSP, one copy of Solid. `--link` symlinks
+instead, for development.
 
 ## 9. When something is wrong
 
@@ -320,11 +315,15 @@ A CI job for your module: install Zäme and your package, run your pytest and
   LGPL-3.0, MIT, BSD, Apache-2.0). Under AGPL §13 the users of an instance must be offered the
   source of the modules it runs too: Zäme lists every loaded module with its `source_url` in
   *Hilfe → Über Zäme* and on `/api/instance`. This is our reading of the licence, not legal advice.
+* **Copyright**: once your module is a project of its own, the example's `REUSE.toml` names Andere Ideen and the Zäme contributors for what
+  you copied from it; add your own line (`SPDX-FileCopyrightText = ["2026 Andere Ideen and the Zäme
+  contributors", "<year> <you>"]`) and, if you choose another licence for your files, its text in
+  `LICENSES/`. `reuse lint` in the module's folder checks it ([REUSE 3.3](https://reuse.software/spec-3.3/)).
 * Publish hashes (operators install with `--require-hashes`), sign your releases and keep a changelog.
 
 ## 12. For operators
 
-* **Install** the package next to Zäme, in the API's and the worker's environment
+* **Install** the package in the API's and the worker's environment
   (`pip install zaeme-module-hello==0.1.0`). With Docker: a requirements file with hashes,
   e.g. `config/modules.txt` (`pip-compile --generate-hashes`), and in `.env`
   `ZAEME_MODULES_FILE=config/modules.txt`; `docker compose up -d --build` builds the backend,
@@ -337,9 +336,8 @@ A CI job for your module: install Zäme and your package, run your pytest and
 * **Restart** the API and the worker after installing, upgrading or removing a package. Switching
   a module on and off on the *Module* page needs no restart.
 * **Check**: `zaeme modules list` shows every module, broken ones with the reason, and installed
-  ones that are not allowed. `/api/instance` lists the loaded external modules (key, version,
-  source, broken or not) for a hosting service.
+  ones that are not allowed. `/api/instance` lists the allowed external modules for a hosting
+  service ([HOSTING.md](HOSTING.md#endpoints-for-the-service)).
 * **Uninstall** without losing data: remove the package and restart. Its data, settings and the
-  board's switch stay in the data directory and come back when it is installed again; the
-  *Module* page lists it as no longer installed. Before you uninstall a module for good, ask
-  whether its data must be kept (Art. 958f OR): it stays in the repository in any case.
+  board's switch stay and come back when it is installed again; the *Module* page lists it as no
+  longer installed.

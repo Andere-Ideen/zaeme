@@ -479,6 +479,7 @@
  "Dieser Import ist abgelaufen oder wurde bereits gebucht.": "Questa importazione è scaduta o è già stata registrata.",
  "Dieses Konto ist bereits mit einem anderen Login verknüpft.": "Questo account è già collegato a un altro login.",
  "Dieses Login meldet sich mit %(label)s an, nicht mit dem Passwort.": "Questo login accede con %(label)s, non con la password.",
+ "Dieses Login meldet sich mit %(label)s an. Ein Passwort für Zäme lässt sich dafür nicht festlegen.": "Questo login accede con %(label)s. Non è possibile impostare una password per Zäme.",
  "Dieses Mitglied hat bereits ein Login": "Questo socio ha già un accesso",
  "Dieses Modul ist ausgeschaltet.": "Questo modulo è disattivato.",
  "Dieses Traktandum stand nicht in der Einladung; darüber kann die Versammlung nicht beschliessen (Art. 67 Abs. 3 ZGB).": "Questa trattanda non figurava nella convocazione; l'assemblea non può decidere in merito (art. 67 cpv. 3 CC).",

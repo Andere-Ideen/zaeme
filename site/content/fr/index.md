@@ -1,37 +1,32 @@
 ---
 title: La gestion d'association pour les associations suisses
 menu: Accueil
-description: Membres, factures QR, comptabilité et assemblée générale dans un logiciel libre. Toutes les données sous forme de fichiers dans un dépôt git.
+description: Membres, factures, comptabilité et assemblée générale au même endroit. Gratuit, simple, et vos données restent les vôtres.
 order: 1
 ---
 
-Zäme libère le comité des tâches administratives, qu'il s'agisse d'une fanfare, d'un club sportif, d'un chœur ou d'une association d'utilité publique. Les membres se connectent eux-mêmes, la caissière comptabilise avec des formulaires simples, et tout est enregistré en texte clair dans un dépôt git : traçable, conservé en sécurité et sans dépendance envers un fournisseur.
+Zäme allège le travail du comité : fanfare, club sportif, chœur ou toute autre association. Les membres tiennent leurs données à jour eux-mêmes, la caisse comptabilise en quelques clics, et le comité sait toujours qui a changé quoi.
 
 ![L'aperçu du comité](/docs/screenshots/fr/02-dashboard-admin.png)
 
-## Ce que Zäme sait faire
+## Ce que fait Zäme
 
-* **Membres** avec leur propre login : adresses, catégories, champs personnalisés, démission selon l'art. 70 CC, extrait des données selon l'art. 25 LPD.
-* **Comptabilité** en partie double (beancount) avec le plan comptable PME. Les écritures ne sont jamais modifiées, mais extournées.
-* **Factures QR**, rappels et import des fichiers bancaires (camt), qui attribue les paiements aux factures.
-* **Assemblée générale** avec convocation, ordre du jour, votes et procès-verbal selon les règles de majorité du CC.
-* **Modules optionnels** : notes de frais, dons avec attestation, ménages, budget, groupes et dates, événements avec inscription, inventaire, documents, salaires, connexion avec OpenID Connect et plus encore.
-* **Quatre langues** : allemand, français, italien et anglais.
+* **Membres** avec leur propre login
+* **Comptabilité et comptes annuels** à la suisse
+* **Factures avec bulletin de versement QR** et rappels
+* **Assemblée générale, groupes, événements, notes de frais, dons** et plus, activés quand vous en avez besoin
+* En français, allemand, italien et anglais
 
-Toutes les fonctions sont présentées avec des images dans le [guide des fonctionnalités](/docs/FEATURES.fr.html). Ce qui distingue Zäme des autres solutions figure dans la [comparaison](/docs/COMPARISON.fr.html).
+Chaque page en images dans le [guide](/docs/FEATURES.fr.html).
 
 ## Pour qui ?
 
-* [Pour le comité](/fr/board.html) : membres, logins, assemblée générale, groupes et protection des données.
-* [Pour la caisse](/fr/treasurer.html) : écritures, factures, import bancaire, notes de frais et comptes annuels.
-* [Pour les membres](/fr/members.html) : son propre login, payer ses factures, les dates et ses propres données.
+* [Pour le comité](/fr/board.html)
+* [Pour la caisse](/fr/treasurer.html)
+* [Pour les membres](/fr/members.html)
 
-D'autres réponses se trouvent dans les [questions fréquentes](/fr/faq.html).
+## Vos données restent les vôtres
 
-## Pourquoi git ?
+Les données vous appartiennent, et vous décidez où elles se trouvent. Chaque modification est conservée, rien ne peut être changé en douce. [Pourquoi de simples fichiers ?](/fr/data.html)
 
-Chaque modification est un commit avec nom et date. L'histoire de l'association reste ainsi complète et infalsifiable (OLICO, art. 958f CO). Une sauvegarde est un `git clone`, et l'association peut emporter ses données à tout moment.
-
-## Logiciel libre
-
-Zäme est publié sous la licence AGPL-3.0-or-later. Vous pouvez l'exploiter vous-même ou le faire héberger par un prestataire. La marche à suivre se trouve sous [Installer](/fr/install.html).
+Zäme est gratuit. Confiez-le à un service d'hébergement ou exploitez-le vous-même : [Commencer](/fr/install.html).

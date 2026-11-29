@@ -10,7 +10,9 @@ as the starting point for your own module; the guide is [docs/MODULES-AUTHORS.md
 * `locale/`: API texts · `frontend/`: the pages, menu entry, dashboard and help cards (TypeScript, Solid 2)
 * `tests/`: pytest with `zaeme.testing`; `frontend/tests/`: vitest with `zaeme/testing`
 
-Licence: AGPL-3.0-or-later, like Zäme (a module runs in Zäme's process).
+Licence: AGPL-3.0-or-later, like Zäme (a module runs in Zäme's process). `REUSE.toml` and
+`LICENSES/` record copyright and licence for every file ([REUSE 3.3](https://reuse.software/spec-3.3/));
+add your name there when you start your own module from this one.
 
 ## Try it in a Zäme checkout
 

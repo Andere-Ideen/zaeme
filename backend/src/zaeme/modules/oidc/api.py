@@ -230,6 +230,7 @@ def callback(body: OidcCallback, ctx: Ctx = Depends(ctx_dep)):
         return dict(session_info(ctx), totp_required=True, return_to=return_to)
     _start_session(ctx, name)
     ctx.session["oidc"] = zsid
+    core.use_up_links(ctx.repo, ctx.config, ctx.users, name)
     return dict(session_info(ctx), return_to=return_to)
 
 

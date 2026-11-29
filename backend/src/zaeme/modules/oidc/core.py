@@ -666,6 +666,34 @@ def password_refused(repo: DataRepo, config, username: str) -> str | None:
     return c.button
 
 
+def provider_for(repo: DataRepo, config, user: dict | None, member: dict | None = None) -> Client | None:
+    """The client this login signs in with: a usable client and the login's link to that
+    provider, made for the same member ID, for an active login of a member who has not left (what
+    ``login_for`` requires). None otherwise: the invitation page then asks for a password as
+    before. The caller checks the module is on."""
+    if not user or not user.get("active") or (member or {}).get("status") in INACTIVE:
+        return None
+    c = usable(repo, config)
+    ln = link_of(repo, user["username"])
+    if c is None or not ln or ln.get("issuer") != c.issuer or ln.get("member_id") != user.get("member_id"):
+        return None
+    return c
+
+
+def use_up_links(repo: DataRepo, config, users, username: str) -> None:
+    """After a sign-in through the provider: with password login off, an open invitation or
+    reset link of this login has done its work (it can't set a password, it only leads to
+    the provider), so it ends here, in one commit. With password login on it stays until it
+    expires or sets a password: it is the only way for a login without a password to get its
+    fallback one (changing it on "Meine Daten" needs the old one)."""
+    if password_refused(repo, config, username) is None:
+        return
+    u = users.get(username) or {}
+    if u.get("invite") or u.get("reset"):
+        with repo.write(f"Einladungslink erledigt (Anmeldung mit OpenID Connect) [{username}]"):
+            users.end_links(username)
+
+
 def logout(repo: DataRepo, config, zsid: str, base: str | None) -> str:
     """End Zäme's record of an OIDC session; the provider's logout URL for the browser, or ""."""
     entry = end_session(repo, zsid)

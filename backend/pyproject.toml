@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zaeme"
-version = "0.2.0-beta"
+version = "0.2.1-beta"
 description = "Zäme – association (Verein) management for Swiss associations: JSON API with beancount bookkeeping and git storage"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -33,7 +33,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pytest-xdist>=3.6", "httpx>=0.27"]
+# reuse: the licence check of scripts/check.sh (REUSE.toml, LICENSES/)
+dev = ["pytest>=8", "pytest-xdist>=3.6", "httpx>=0.27", "reuse>=5"]
 docs = ["markdown>=3.5"]
 
 [project.scripts]

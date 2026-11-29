@@ -1,33 +1,20 @@
 ---
-title: Installieren
-menu: Installieren
-description: Zäme mit Docker Compose selbst betreiben oder von einem Hostinganbieter betreiben lassen.
-order: 2
+title: Loslegen
+menu: Loslegen
+description: Lasst Zäme von einem Hosting-Dienst betreiben oder betreibt es selbst.
+order: 3
 ---
 
-Zäme läuft auf jedem Server mit Docker, auch auf einem kleinen virtuellen Server. Eine Instanz gehört genau einem Verein.
+Zäme ist gratis. Ein Zäme gehört zu einem Verein.
 
-## Mit Docker Compose
+## Betreiben lassen
 
-```bash
-git clone https://gitlab.com/andere-ideen/zaeme.git && cd zaeme
-cp .env.example .env          # Adresse und erstes Admin-Login eintragen
-docker compose up -d --build  # Zäme auf http://localhost:8080
-docker compose logs backend   # zeigt den Einladungslink für das erste Admin-Login
-```
+Ein Hosting-Dienst betreibt Zäme für euch, mit Updates und Backups. Ihr meldet euch einfach an.
 
-Danach richtest du unter *Verwaltung → Einstellungen* den Verein ein und schaltest unter *Verwaltung → Module* die Funktionen ein, die ihr braucht.
+## Selbst betreiben
 
-## Backup
+Wer einen kleinen Server hat, kann Zäme selbst betreiben. Die Schritte stehen im [README](https://gitlab.com/andere-ideen/zaeme/-/blob/main/README.md) und, für einen Server im Internet, in der [Hosting-Anleitung](https://gitlab.com/andere-ideen/zaeme/-/blob/main/docs/HOSTING.md) (Englisch).
 
-Die Daten des Vereins sind ein git-Repository. Unter *Verwaltung → Daten & Backup* lädst du ein `git bundle` herunter oder verbindest ein entferntes Repository, auf das Zäme jede Änderung überträgt.
+## Zuerst anschauen
 
-## Ausprobieren
-
-`zaeme demo` legt einen Demo-Verein mit Beispieldaten an. Die Logins sind `anna`, `beat`, `carla`, `dario` und `erika` mit dem Passwort `demo-passwort-1`.
-
-## Mehr dazu
-
-* [README mit allen Befehlen](https://gitlab.com/andere-ideen/zaeme/-/blob/main/README.md)
-* [Betrieb für viele Vereine (Hosting)](https://gitlab.com/andere-ideen/zaeme/-/blob/main/docs/HOSTING.md)
-* [Architektur](https://gitlab.com/andere-ideen/zaeme/-/blob/main/docs/ARCHITECTURE.md)
+Der [Funktionsüberblick](/docs/FEATURES.de.html) zeigt jede Seite mit Bildern.

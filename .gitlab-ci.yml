@@ -41,8 +41,9 @@ check:
       files: [docker/constraints.txt, frontend/package-lock.json]
     paths: [.cache/pip, .cache/npm, .cache/node]
   before_script:
-    # poppler-utils: pdftotext, for the steps of scripts/check.sh that read the PDFs in docs/
-    - apt-get update && apt-get install -y --no-install-recommends git poppler-utils && rm -rf /var/lib/apt/lists/*
+    # poppler-utils: pdftotext, for the steps of scripts/check.sh that read the PDFs in docs/;
+    # libmagic1: for reuse, the licence check (it tells binary from text files with it)
+    - apt-get update && apt-get install -y --no-install-recommends git poppler-utils libmagic1 && rm -rf /var/lib/apt/lists/*
     - mkdir -p .cache/node
     - >-
       [ -f "$NODE_TGZ" ] || python -c "import sys, urllib.request; urllib.request.urlretrieve(sys.argv[1], sys.argv[2])"

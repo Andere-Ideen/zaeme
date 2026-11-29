@@ -10,6 +10,9 @@ import pytest
 # no signing, no hooks from ~/.gitconfig. A test that commits by hand passes its own identity.
 os.environ["GIT_CONFIG_GLOBAL"] = os.devnull
 os.environ["GIT_CONFIG_NOSYSTEM"] = "1"
+# nor settings the shell hands down (git -c … in GIT_CONFIG_PARAMETERS, e.g. safe.bareRepository)
+for name in ("GIT_CONFIG_PARAMETERS", "GIT_CONFIG_COUNT"):
+    os.environ.pop(name, None)
 
 from zaeme.cli import main as cli_main
 from zaeme.core.repo import DataRepo

@@ -3,6 +3,28 @@
 Every release of Zäme, newest first. The version is the same for the API (`backend`), the worker
 and the SPA (`frontend`).
 
+## 0.2.1-beta
+
+A smaller release with two themes: a workflow optimized for the integration with zaeme.io, our
+upcoming hosting service for Zäme, and a first big cleanup of the documentation.
+
+* **Integration with zaeme.io** (and any hosting service that is also the login provider): an
+  association set up with OpenID Connect starts with one way in, the provider account.
+* **Documentation cleaned up.** Much of it was written with AI help and said too much, too often.
+  It is now about half as long and says each thing once: every module has its own README with the
+  details, the guide is a short how-to per area, and the website explains in plain words why your
+  data are plain files with a full history (new page *Your data*). Not every trace of the old
+  style is gone yet; we keep working on it.
+* **Invitations of logins linked to OpenID Connect** lead to the provider: the page says the login
+  is already linked and shows "Log in with *label*" first. A Zäme password is an optional, folded
+  emergency access (only for when the provider fails, and for export and moving to self-hosting),
+  or, with password login off, not offered at all (the API refuses it with `409`, and the link
+  ends with the first sign-in through the provider). The provisioning answer adds
+  `invite_needed` and `password_login` for hosting services; `invite_link` stays.
+* **Copyright and licences** follow the REUSE specification 3.3: `REUSE.toml` states copyright and
+  licence for every file, `LICENSES/` holds the texts. The DejaVu Sans font now also names the
+  licence of its Arev glyphs (`LICENSE-Arev.txt`), which was missing.
+
 ## 0.2.0-beta
 
 The first public release, a beta: try it with your association's data, and keep your current

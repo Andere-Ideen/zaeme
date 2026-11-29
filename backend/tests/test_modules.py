@@ -165,7 +165,7 @@ def test_forgot_password_mails_a_short_link_and_reveals_nothing(demo):
     (job,) = [j for j in demo.jobs.pending() if j.payload.get("ref", {}).get("password_reset")]
     link = next(w for w in job.payload["body"].split() if "/invite/" in w)
     token = link.rsplit("/", 1)[-1]
-    assert c.get(f"/api/auth/invite/{token}").json() == {"username": "dario"}
+    assert c.get(f"/api/auth/invite/{token}").json() ["username"] == "dario"
     expires = dt.datetime.fromisoformat(Users(demo).get("dario")["reset"]["expires"])
     assert expires - dt.datetime.now() <= dt.timedelta(hours=2, minutes=1)
     # the old password still works until the new one is set

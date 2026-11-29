@@ -1,49 +1,32 @@
-# Example data directory
+# Examples
 
-`data_dir/` is a complete Zäme data directory for the fictional association
-"Musikverein Zäme" (German). It contains six members, five logins, membership
-fee invoices, payments and bookings for 2026, a working group with messages and
-meetings, a budget and two custom member fields. All modules are on except the
-online application. All persons are invented.
+## Example data directory
 
-Copy it before use, so the example in this repository stays unchanged:
+`data_dir/` is the German demo association "Musikverein Zäme" (`zaeme demo`): six invented
+members, five logins, fee invoices, payments and bookings for 2026, a working group, a budget and
+two custom member fields. All modules are on except the online application. The logins are those
+of the demo (see the [quick start](../README.md#local-development)).
 
-```bash
-cp -r examples/data_dir ~/zaeme-example
-.venv/bin/zaeme serve ~/zaeme-example        # API on http://127.0.0.1:8000
-cd frontend && npm run dev                    # app on http://localhost:5173
-```
-
-On first start Zäme creates a git repository inside the copy (commit
-"Datenverzeichnis übernommen"), so every later change is versioned there and
-never ends up in the surrounding project repository.
-
-Logins (password `demo-passwort-1` for all):
-
-| Login | Role |
-|---|---|
-| `anna` | admin, board |
-| `beat` | treasurer |
-| `carla` | auditor |
-| `dario`, `erika` | plain members |
-
-You can also look at the files directly: `bean-check data_dir/ledger/main.beancount`
-validates the books, and `members/*.yaml` shows what is stored per member.
-
-To regenerate it (for example after a format change):
+Copy it before use, so the example here stays unchanged:
 
 ```bash
-rm -rf examples/data_dir
-.venv/bin/zaeme demo examples/data_dir
-rm -rf examples/data_dir/.git examples/data_dir/.zaeme
+cp -r examples/data_dir ~/zaeme-example && .venv/bin/zaeme serve ~/zaeme-example
 ```
 
-A French or English version comes from `zaeme demo --lang fr` / `--lang en`.
+On first start Zäme creates a git repository inside the copy, so later changes are never committed
+into the surrounding repository. You can also read the files directly:
+`bean-check data_dir/ledger/main.beancount` validates the books.
 
-# Example module
+To regenerate it after a format change:
 
-`zaeme-module-hello/` is the smallest module developed outside Zäme's source tree: a Python
-package with an entry point that adds routes, a worker job, settings, translations and SPA pages
-(the board writes a greeting, members see it on the start page). Start your own module from it;
-the guide is [docs/MODULES-AUTHORS.md](../docs/MODULES-AUTHORS.md). Its tests run from its folder
-without installing it: `cd examples/zaeme-module-hello && ../../.venv/bin/pytest`.
+```bash
+rm -rf examples/data_dir && .venv/bin/zaeme demo examples/data_dir && rm -rf examples/data_dir/.git examples/data_dir/.zaeme
+```
+
+## Example module
+
+`zaeme-module-hello/` is the smallest module outside Zäme's source tree: a Python package that
+adds routes, a worker job, settings, translations and SPA pages (the board writes a greeting,
+members see it on the start page). Start your own module from it with the guide
+[docs/MODULES-AUTHORS.md](../docs/MODULES-AUTHORS.md). Its tests:
+`cd examples/zaeme-module-hello && ../../.venv/bin/pytest`.

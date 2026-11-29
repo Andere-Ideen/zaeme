@@ -34,7 +34,7 @@ from ...core.i18n import _
 from ...core.repo import DataRepo
 from ...core.setup import create_association
 from ...modules.oidc import core as oidc
-from ..deps import get_services
+from ..deps import get_services, is_local_host
 from ..schemas import Out
 
 router = APIRouter(tags=["instance"])
@@ -109,6 +109,8 @@ class Provisioned(Out):
     member_id: str
     username: str
     invite_link: str
+    invite_needed: bool                # false: the first login signs in with the provider (oidc + oidc_link)
+    password_login: bool               # the first login can also use a password (set with invite_link)
 
 
 class DavManaged(Out):
@@ -210,12 +212,21 @@ def provision(request: Request, body: Provision):
         _set_dav(repo, config, body.dav)
     if body.oidc:
         _set_oidc(repo, config, body.oidc)
+    user = Users(repo).get((body.username or "admin").strip().lower())
     if body.oidc_link:
-        _link(repo, Users(repo).get((body.username or "admin").strip().lower()), body.oidc_link)
+        _link(repo, user, body.oidc_link)
     request.app.state.services = None  # picked up on the next request
     base = config.base_url or str(request.base_url)
+    # the same rules as the invitation page: linked to a usable provider whose sign-in can start
+    # (it needs the public address), so the invitation is not needed to get in; with password
+    # login on it sets an optional fallback password, with it off it only leads to the provider
+    on = "oidc" in modules.enabled(repo.settings, config)
+    public = bool(config.base_url) or is_local_host(request.url.hostname)
+    client = oidc.provider_for(repo, config, user, member) if on and public else None
+    refused = oidc.password_refused(repo, config, user["username"]) if on else None
     return {"member_id": member["id"], "username": body.username,
-            "invite_link": f"{base.rstrip('/')}/invite/{invite}"}
+            "invite_link": f"{base.rstrip('/')}/invite/{invite}",
+            "invite_needed": client is None, "password_login": refused is None}
 
 
 def _set_dav(repo: DataRepo, config, account: DavAccount) -> str:

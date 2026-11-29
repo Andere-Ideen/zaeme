@@ -730,3 +730,175 @@ def test_the_module_is_off_for_old_and_new_data(tmp_path):
 def test_sign_helper_makes_unsigned_tokens():
     token = sign({"a": 1}, "none", None, None)
     assert token.endswith(".") and token.count(".") == 2
+
+
+# ---------------------------------------------------------------- invitations of linked logins
+def invite(demo, name="anna"):
+    with demo.write(f"Einladung [{name}]"):
+        return core_users(demo).new_invite(name)
+
+
+def test_an_invitation_without_a_link_asks_for_a_password_as_before(demo, idp):
+    """No provider, the module off, or a login without a link: the page is the old one."""
+    token = invite(demo)
+    expected = {"username": "anna", "linked": False, "provider": "", "password_login": True}
+    assert Client(make_app(demo.path)).get(f"/api/auth/invite/{token}").json() == expected
+    link(demo)
+    assert Client(oidc_app(demo, on=False)).get(f"/api/auth/invite/{token}").json() == expected
+    app = oidc_app(demo, password_login=False, label="Vereinskonto")
+    other = invite(demo, "beat")
+    assert Client(app).get(f"/api/auth/invite/{other}").json() == {**expected, "username": "beat"}
+    r = Client(app).post(f"/api/auth/invite/{other}", {"password": "Beat-Passwort-1", "password2": "Beat-Passwort-1"})
+    assert r.status_code == 200 and Client(app).login("beat", "Beat-Passwort-1").status_code == 200
+
+
+def test_a_linked_invitation_with_password_login_on_offers_an_optional_password(demo, idp):
+    link(demo)
+    app = oidc_app(demo, label="Vereinskonto")
+    token = invite(demo)
+    assert Client(app).get(f"/api/auth/invite/{token}").json() == {
+        "username": "anna", "linked": True, "provider": "Vereinskonto", "password_login": True}
+    # signing in with the provider leaves the link: it is the way to the fallback password
+    assert flow(Client(app), idp).status_code == 200
+    c = Client(app)
+    assert c.get(f"/api/auth/invite/{token}").json()["linked"]
+    r = c.post(f"/api/auth/invite/{token}", {"password": "Anna-Ersatz-123", "password2": "Anna-Ersatz-123"})
+    assert r.status_code == 200
+    assert Client(app).login("anna", "Anna-Ersatz-123").status_code == 200
+    assert c.get(f"/api/auth/invite/{token}").status_code == 404   # used up by the password
+
+
+def test_a_linked_invitation_with_password_login_off_sets_no_password(demo, idp):
+    link(demo)
+    app = oidc_app(demo, password_login=False, label="Vereinskonto")
+    token = invite(demo)
+    before = core_users(demo).get("anna")["password_hash"]
+    c = Client(app)
+    assert c.get(f"/api/auth/invite/{token}").json() == {
+        "username": "anna", "linked": True, "provider": "Vereinskonto", "password_login": False}
+    body = {"password": "Anna-Neu-12345", "password2": "Anna-Neu-12345"}
+    r = c.post(f"/api/auth/invite/{token}", body)
+    assert r.status_code == 409 and "Vereinskonto" in r.json()["message"] and "nicht festlegen" in r.json()["message"]
+    r = c.post(f"/api/auth/invite/{token}", body, headers={"Accept-Language": "en"})
+    assert r.status_code == 409
+    assert r.json()["message"] == "This login signs in with Vereinskonto. A password for Zäme can't be set for it."
+    assert core_users(demo).get("anna")["password_hash"] == before
+    # the link still leads to the provider until the first sign-in there, which uses it up (one commit)
+    assert c.get(f"/api/auth/invite/{token}").status_code == 200
+    assert flow(Client(app), idp).status_code == 200
+    assert c.get(f"/api/auth/invite/{token}").status_code == 404
+    assert "invite" not in core_users(demo).get("anna")
+    subject = demo.git("log", "-1", "--format=%s").strip()
+    assert subject == "Einladungslink erledigt (Anmeldung mit OpenID Connect) [anna]"
+    assert token not in demo.git("log", "-1", "-p")
+    # a later sign-in has nothing to use up: no further commit
+    head = demo.git("rev-parse", "HEAD").strip()
+    assert flow(Client(app), idp).status_code == 200
+    assert demo.git("rev-parse", "HEAD").strip() == head
+
+
+def test_with_two_factor_the_link_ends_after_the_code(demo, idp):
+    link(demo)
+    app = oidc_app(demo, password_login=False)
+    t = Totp(demo)
+    secret = t.start("anna")
+    t.enable("anna", secret, 0)
+    token = invite(demo)
+    c = Client(app)
+    r = flow(c, idp)
+    assert r.json()["totp_required"]
+    assert Client(app).get(f"/api/auth/invite/{token}").status_code == 200   # not signed in yet
+    c.csrf = r.json()["csrf"]
+    assert c.post("/api/auth/totp", {"code": code_at(secret, int(time.time() // 30))}).status_code == 200
+    assert Client(app).get(f"/api/auth/invite/{token}").status_code == 404
+
+
+def test_an_older_invitation_shows_a_link_made_later(demo, idp):
+    """Members added later: the page reads the link when it is opened, not when the link was made."""
+    app = oidc_app(demo, password_login=False, label="Vereinskonto")
+    token = invite(demo, "beat")
+    c = Client(app)
+    assert not c.get(f"/api/auth/invite/{token}").json()["linked"]
+    r = c.c.put("/api/instance/oidc/links/beat", json={"issuer": ISSUER, "sub": "user-beat"}, headers=HOSTING)
+    assert r.status_code == 200
+    assert c.get(f"/api/auth/invite/{token}").json() == {
+        "username": "beat", "linked": True, "provider": "Vereinskonto", "password_login": False}
+    # a member who has left can't sign in with the provider: the page doesn't send them there
+    from zaeme.core.members import Members
+    with demo.write("Austritt"):
+        Members(demo).update("M0002", {"status": "resigned"}, board=True)
+    assert not c.get(f"/api/auth/invite/{token}").json()["linked"]
+    with demo.write("Wieder aktiv"):
+        Members(demo).update("M0002", {"status": "active"}, board=True)
+    assert c.get(f"/api/auth/invite/{token}").json()["linked"]
+    # a link to a former member's login does not count for the new member under that name
+    u = core_users(demo).get("beat")
+    core.set_link(demo, "beat", "M9999", ISSUER, "user-beat", "hosting")
+    assert u["member_id"] != "M9999"
+    assert not c.get(f"/api/auth/invite/{token}").json()["linked"]
+
+
+@pytest.mark.parametrize("oidc_part, linked, expected", [
+    ({"password_login": False}, True, {"invite_needed": False, "password_login": False}),
+    ({"password_login": True}, True, {"invite_needed": False, "password_login": True}),
+    ({}, True, {"invite_needed": False, "password_login": True}),            # zäme's default: password login on
+    (None, True, {"invite_needed": True, "password_login": True}),            # a link, but no client yet
+    ({"password_login": False}, False, {"invite_needed": True, "password_login": True}),
+])
+def test_provisioning_says_whether_the_invitation_is_needed(tmp_path, idp, oidc_part, linked, expected):
+    app = make_app(tmp_path / "new", secret_key=KEY, provision_token="tok")
+    payload = {"name": "Neuer Verein", "first_name": "Ana", "last_name": "Neu", "username": "ana"}
+    if oidc_part is not None:
+        payload["oidc"] = {"issuer": ISSUER, "client_id": CLIENT_ID, "client_secret": SECRET, **oidc_part}
+    if linked:
+        payload["oidc_link"] = {"issuer": ISSUER, "sub": "hosted-ana"}
+    r = Client(app).c.post("/api/instance/provision", json=payload, headers=HOSTING)
+    assert r.status_code == 201, r.text
+    out = r.json()
+    assert out["invite_link"].startswith("http://localhost/invite/")   # always there, for older services
+    assert {k: out[k] for k in expected} == expected
+    token = out["invite_link"].rsplit("/", 1)[-1]
+    info = Client(app).get(f"/api/auth/invite/{token}").json()
+    assert info["linked"] == (not expected["invite_needed"])
+    assert info["password_login"] == expected["password_login"]
+
+
+def test_provisioning_without_a_provider_needs_the_invitation(tmp_path):
+    app = make_app(tmp_path / "new", provision_token="tok")
+    r = Client(app).c.post("/api/instance/provision", headers=HOSTING,
+                           json={"name": "V", "first_name": "Ana", "last_name": "Neu", "username": "ana"})
+    assert r.status_code == 201 and r.json()["invite_needed"] and r.json()["password_login"]
+
+
+def test_without_a_public_address_the_invitation_asks_for_a_password(tmp_path, idp):
+    """The provider's sign-in needs ZAEME_BASE_URL (or this computer): without it a link can't be
+    used, so the answer and the page don't send the person there."""
+    from fastapi.testclient import TestClient
+    app = make_app(tmp_path / "new", secret_key=KEY, provision_token="tok")
+    raw = TestClient(app, base_url="https://verein.example.ch")
+    payload = {"name": "V", "first_name": "Ana", "last_name": "Neu", "username": "ana",
+               "oidc": {"issuer": ISSUER, "client_id": CLIENT_ID, "client_secret": SECRET},
+               "oidc_link": {"issuer": ISSUER, "sub": "hosted-ana"}}
+    r = raw.post("/api/instance/provision", json=payload, headers=HOSTING)
+    assert r.status_code == 201 and r.json()["invite_needed"] and r.json()["password_login"]
+    token = r.json()["invite_link"].rsplit("/", 1)[-1]
+    assert not raw.get(f"/api/auth/invite/{token}").json()["linked"]
+    # with the public address the same link leads to the provider
+    app = make_app(tmp_path / "new", secret_key=KEY, provision_token="tok", base_url="https://verein.example.ch")
+    assert TestClient(app, base_url="https://verein.example.ch").get(f"/api/auth/invite/{token}").json()["linked"]
+
+
+def test_a_link_that_cant_sign_in_with_password_login_off_is_a_dead_end(demo, idp):
+    """A member who has left (or a broken client): the provider refuses them and so does the
+    password; the page says to ask the board, and no password is stored."""
+    from zaeme.core.members import Members
+    link(demo, "beat", "user-beat")
+    app = oidc_app(demo, password_login=False, label="Vereinskonto")
+    token = invite(demo, "beat")
+    with demo.write("Austritt"):
+        Members(demo).update("M0002", {"status": "resigned"}, board=True)
+    c = Client(app)
+    assert c.get(f"/api/auth/invite/{token}").json() == {
+        "username": "beat", "linked": False, "provider": "Vereinskonto", "password_login": False}
+    r = c.post(f"/api/auth/invite/{token}", {"password": "Beat-Passwort-1", "password2": "Beat-Passwort-1"})
+    assert r.status_code == 409

@@ -197,6 +197,18 @@ class Users:
         self._save(users)
         return name
 
+    def end_links(self, username: str) -> bool:
+        """End the login's open invitation and reset links without setting a password; True when
+        there was one."""
+        users = self._load()
+        u = users.get(username)
+        if not u or not (u.get("invite") or u.get("reset")):
+            return False
+        u.pop("invite", None)
+        u.pop("reset", None)
+        self._save(users)
+        return True
+
     def set_password(self, username: str, old: str | None, new: str) -> None:
         users = self._load()
         u = users.get(username)

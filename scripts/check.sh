@@ -34,6 +34,19 @@ out=$(PYTHONPATH=examples/zaeme-module-hello/src "$PY" -m zaeme.core.i18n --modu
 step "Docker pins (docker/constraints.txt matches the .venv; scripts/smoke.sh parses)"
 "$PY" scripts/pin-python.py --check || fail "Docker pins: run .venv/bin/python scripts/pin-python.py"
 sh -n scripts/smoke.sh || fail "scripts/smoke.sh"
+step "copyright and licences (REUSE 3.3: REUSE.toml and LICENSES/ cover every tracked file)"
+# a copy of the tracked files as they are on disk: untracked files of the checkout don't count
+tmp=$(mktemp -d)
+git ls-files -z >"$tmp.files" || { rm -rf "$tmp" "$tmp.files"; fail "licences: needs a git checkout (git ls-files)"; }
+"$PY" -c 'import os, shutil, sys
+paths = [p for p in open(sys.argv[1], "rb").read().decode().split("\0") if os.path.isfile(p)]
+for path in paths:
+    os.makedirs(os.path.join(sys.argv[2], os.path.dirname(path)), exist_ok=True)
+    shutil.copy2(path, os.path.join(sys.argv[2], path))
+sys.exit(0 if paths else "no tracked files")' "$tmp.files" "$tmp" || { rm -rf "$tmp" "$tmp.files"; fail "licences"; }
+"$PY" -m reuse --root "$tmp" lint >"$tmp.out" 2>&1 \
+  || { cat "$tmp.out"; rm -rf "$tmp" "$tmp.files" "$tmp.out"; fail "licences (reuse lint, see above: REUSE.toml or LICENSES/)"; }
+rm -rf "$tmp" "$tmp.files" "$tmp.out"
 step "frontend"
 cd frontend
 [ -d node_modules ] || npm ci --no-audit --no-fund

@@ -93,7 +93,7 @@ def test_push_job_pushes_to_the_backup_remote(demo, tmp_path):
     demo.set_remote(str(remote))
     assert [j.kind for j in demo.jobs.pending()] == ["push"]
     run_once(demo, cfg_for(demo))
-    head = subprocess.run(["git", "rev-parse", "main"], cwd=remote, capture_output=True, text=True).stdout.strip()
+    head = subprocess.run(["git", "--git-dir", str(remote), "rev-parse", "main"], capture_output=True, text=True).stdout.strip()
     assert head == demo.git("rev-parse", "HEAD").strip()
     assert demo.last_push_error is None and not demo.jobs.pending()
 

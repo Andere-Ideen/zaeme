@@ -479,6 +479,7 @@
  "Dieser Import ist abgelaufen oder wurde bereits gebucht.": "This import has expired or has already been booked.",
  "Dieses Konto ist bereits mit einem anderen Login verknüpft.": "This account is already linked to another login.",
  "Dieses Login meldet sich mit %(label)s an, nicht mit dem Passwort.": "This login signs in with %(label)s, not with the password.",
+ "Dieses Login meldet sich mit %(label)s an. Ein Passwort für Zäme lässt sich dafür nicht festlegen.": "This login signs in with %(label)s. A password for Zäme can't be set for it.",
  "Dieses Mitglied hat bereits ein Login": "This member already has a login",
  "Dieses Modul ist ausgeschaltet.": "This module is switched off.",
  "Dieses Traktandum stand nicht in der Einladung; darüber kann die Versammlung nicht beschliessen (Art. 67 Abs. 3 ZGB).": "This item was not in the invitation; the assembly cannot decide on it (Art. 67 para. 3 Swiss Civil Code).",

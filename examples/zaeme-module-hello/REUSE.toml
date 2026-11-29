@@ -1,0 +1,11 @@
+# Copyright and licence of this example module (REUSE specification 3.3,
+# https://reuse.software/spec-3.3/; the licence text is in LICENSES/). It counts once the module is
+# a project of its own (inside Zäme's repository, Zäme's REUSE.toml speaks for these files). When
+# you start your own module from this folder, keep this line for what you copied and add your name.
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Andere Ideen and the Zäme contributors"
+SPDX-License-Identifier = "AGPL-3.0-or-later"

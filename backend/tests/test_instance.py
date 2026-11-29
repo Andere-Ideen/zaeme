@@ -50,7 +50,7 @@ def test_unprovisioned_instance_is_provisioned_once(tmp_path):
     assert repo.settings["name"] == "Turnverein Test" and repo.settings["language"] == "fr"
     assert c.get("/api/instance").json()["provisioned"]
     token = link.rsplit("/", 1)[-1]
-    assert c.get(f"/api/auth/invite/{token}").json() == {"username": "ida"}
+    assert c.get(f"/api/auth/invite/{token}").json() == {"username": "ida", "linked": False, "provider": "", "password_login": True}
 
 
 def test_provisioning_is_off_without_token(tmp_path):

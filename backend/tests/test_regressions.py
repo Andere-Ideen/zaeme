@@ -518,7 +518,7 @@ def test_forgot_password_keeps_the_boards_link_and_limits_the_account(client_for
     run_reset_jobs(demo)
     resets = [j for j in demo.jobs.pending() if j.payload.get("ref", {}).get("password_reset")]
     assert len(resets) == 5                              # one account, one budget
-    assert c.get(f"/api/auth/invite/{token}").json() == {"username": "dario"}   # the board's link still works
+    assert c.get(f"/api/auth/invite/{token}").json()["username"] == "dario"   # the board's link still works
     login = json.loads(client_for("dario").get("/api/me/export.json").content)["login"]
     assert "reset" not in login and "invite" not in login
     # the mailed link works too, and setting the password ends both

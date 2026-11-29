@@ -85,6 +85,9 @@ class LogoutResult(Session, Partial):
 
 class InviteInfo(Out):
     username: str
+    linked: bool             # the login signs in with the provider (module oidc): the page leads there
+    provider: str            # the provider's button label; "" when the login has no link
+    password_login: bool     # a password can be set and used; false: this login signs in with the provider only
 
 
 class InviteRedeemed(Out):
@@ -238,6 +241,7 @@ def login_code(body: Code, ctx: Ctx = Depends(ctx_dep)):
     info = _start_session(ctx, username)
     if zsid:   # the first step was the OpenID provider: the session can end by its logout
         ctx.session["oidc"] = zsid
+        oidc.use_up_links(ctx.repo, ctx.config, ctx.users, username)
     return info
 
 
@@ -293,7 +297,16 @@ def invite_info(token: str, ctx: Ctx = Depends(ctx_dep)):
     username = ctx.users.find_invite(token)
     if not username:
         raise HTTPException(404, _("Der Link ist ungültig oder abgelaufen"))
-    return {"username": username}
+    user = ctx.users.get(username)
+    member = ctx.members.get(user.get("member_id")) if user and user.get("member_id") else None
+    # linked: the provider's sign-in can start here (it needs the instance's public address)
+    client = (oidc.provider_for(ctx.repo, ctx.config, user, member)
+              if ctx.has("oidc") and ctx.public_base() is not None else None)
+    # neither linked nor a password (the client or the link can't be used, password login off):
+    # the page sends the person to the board, the same dead end the sign-in page has
+    refused = oidc.password_refused(ctx.repo, ctx.config, username) if ctx.has("oidc") else None
+    return {"username": username, "linked": client is not None, "provider": client.button if client else refused or "",
+            "password_login": refused is None}
 
 
 @router.post("/auth/invite/{token}", response_model=InviteRedeemed)
@@ -301,6 +314,10 @@ def invite_redeem(token: str, body: NewPassword, ctx: Ctx = Depends(ctx_dep)):
     username = ctx.users.find_invite(token)
     if not username:
         raise HTTPException(404, _("Der Link ist ungültig oder abgelaufen"))
+    provider = oidc.password_refused(ctx.repo, ctx.config, username) if ctx.has("oidc") else None
+    if provider:   # the password could never sign in: don't store one
+        raise HTTPException(409, _("Dieses Login meldet sich mit %(label)s an. Ein Passwort für Zäme lässt sich "
+                                   "dafür nicht festlegen.", label=provider))
     if body.password != body.password2:
         raise AuthError(_("Die Passwörter stimmen nicht überein"))
     with ctx.repo.write(f"Passwort gesetzt (Einladung) [{username}]"):

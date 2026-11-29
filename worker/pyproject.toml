@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zaeme-worker"
-version = "0.2.0-beta"
+version = "0.2.1-beta"
 description = "Zäme background worker: job queue (push, housekeeping, later e-mail) on the shared data volume"
 readme = "README.md"
 requires-python = ">=3.12"

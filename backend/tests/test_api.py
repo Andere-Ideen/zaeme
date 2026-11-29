@@ -259,7 +259,9 @@ def test_admin_creates_member_and_invite_flow(client_for, demo):
     assert link.startswith("http://localhost/invite/")
     token = link.rsplit("/", 1)[-1]
     newbie = client_for()
-    assert newbie.get(f"/api/auth/invite/{token}").json() == {"username": "gina"}
+    # without a provider: a password to choose, as always
+    assert newbie.get(f"/api/auth/invite/{token}").json() == {"username": "gina", "linked": False, "provider": "",
+                                                              "password_login": True}
     r = newbie.post(f"/api/auth/invite/{token}", {"password": "Gina-Passwort-1", "password2": "Gina-Passwort-2"})
     assert r.status_code == 422
     r = newbie.post(f"/api/auth/invite/{token}", {"password": "Gina-Passwort-1", "password2": "Gina-Passwort-1"})

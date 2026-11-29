@@ -101,3 +101,9 @@ def test_the_check_job_can_read_pdfs():
     for name, job in d.items():
         if isinstance(job, dict) and any("publish/" in line for line in job.get("script", [])):
             assert installs(job), name
+
+
+def test_the_check_job_can_run_the_licence_check():
+    """scripts/check.sh runs reuse, which tells text from binary files with libmagic."""
+    assert any("apt-get install" in line and "libmagic1" in line for line in ci()["check"]["before_script"])
+    assert "reuse --root" in (ROOT / "scripts" / "check.sh").read_text()

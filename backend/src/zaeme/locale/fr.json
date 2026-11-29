@@ -479,6 +479,7 @@
  "Dieser Import ist abgelaufen oder wurde bereits gebucht.": "Cet import a expiré ou a déjà été comptabilisé.",
  "Dieses Konto ist bereits mit einem anderen Login verknüpft.": "Ce compte est déjà associé à un autre login.",
  "Dieses Login meldet sich mit %(label)s an, nicht mit dem Passwort.": "Ce login se connecte avec %(label)s, pas avec le mot de passe.",
+ "Dieses Login meldet sich mit %(label)s an. Ein Passwort für Zäme lässt sich dafür nicht festlegen.": "Ce login se connecte avec %(label)s. Il n'est pas possible de lui définir un mot de passe pour Zäme.",
  "Dieses Mitglied hat bereits ein Login": "Ce membre a déjà un accès",
  "Dieses Modul ist ausgeschaltet.": "Ce module est désactivé.",
  "Dieses Traktandum stand nicht in der Einladung; darüber kann die Versammlung nicht beschliessen (Art. 67 Abs. 3 ZGB).": "Ce point ne figurait pas dans la convocation ; l'assemblée ne peut pas en décider (art. 67 al. 3 CC).",
